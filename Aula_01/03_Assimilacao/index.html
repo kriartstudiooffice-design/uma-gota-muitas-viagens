@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descobre o que aprendeste — Ficha digital | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<style>
+body{background:linear-gradient(180deg,#dff0fb 0,#eef6fb 320px,#f5efe3 100%);min-height:100vh}
+.topo{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);box-shadow:0 2px 12px rgba(11,59,102,.12)}
+.topo .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:.8rem;padding:.5rem 1rem;flex-wrap:wrap}
+.topo .t{margin-right:auto;line-height:1.05}
+.topo .t small{display:block;font-weight:700;color:var(--texto-suave);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.topo .t strong{font-family:var(--f-titulo);font-size:1.25rem;color:var(--oceano)}
+.barra-prog{flex:1 1 200px;max-width:330px}
+.barra-prog .lab{font-size:.85rem;font-weight:700;color:var(--oceano)}
+.barra-prog .trilho{height:12px;background:#dce8f1;border-radius:99px;overflow:hidden}
+.barra-prog .enc{height:100%;width:0;background:linear-gradient(90deg,var(--pingo),var(--gota));border-radius:99px;transition:width .5s}
+.wrap{max-width:1000px;margin:0 auto;padding:1rem}
+.cab{display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;background:#fff;border-radius:24px;box-shadow:var(--sombra);padding:1.2rem 1.4rem;overflow:hidden;position:relative}
+.cab h1{font-size:2.2rem;margin:.1rem 0}
+.cab .sub{font-weight:700;color:var(--gota);font-family:var(--f-titulo);font-size:1.15rem}
+.cab .trio{display:flex;align-items:flex-end}
+.cab .trio img{width:110px;margin-left:-18px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.ident{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.7rem;margin-top:.9rem;grid-column:1/-1}
+.ident label{font-weight:800;font-size:.85rem;color:var(--texto-suave);display:block}
+.ident input{width:100%;border:2px solid #d3e2ee;border-radius:10px;padding:.45rem .6rem;font-weight:700;background:#fbfdff}
+@media (max-width:720px){.cab{grid-template-columns:1fr}.cab .trio{justify-content:center}.ident{grid-template-columns:1fr 1fr}}
+.ex{background:#fff;border-radius:22px;box-shadow:var(--sombra);padding:1.2rem 1.4rem;margin:1.1rem 0}
+.ex>header{display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem}
+.ex>header .n{width:42px;height:42px;border-radius:50%;background:var(--pingo);color:#fff;font-family:var(--f-titulo);font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center;flex:none}
+.ex>header h2{margin:0;font-size:1.45rem}
+.ex>header .pts{margin-left:auto;font-weight:800;color:var(--texto-suave);font-size:.9rem;white-space:nowrap}
+.ex .instr{margin:.1rem 0 .8rem;font-size:1.05rem}
+.acoes{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap}
+select{border:2px solid #c8dbe8;border-radius:10px;padding:.4rem 2rem .4rem .6rem;font-weight:800;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%230B3B66' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right .6rem center;-webkit-appearance:none;appearance:none;color:var(--oceano);cursor:pointer;min-height:44px}
+select.ok,input.ok{border-color:var(--certo);background-color:var(--certo-fundo)}
+select.ko,input.ko{border-color:var(--tentar);background-color:var(--tentar-fundo)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+@media (max-width:720px){.g3{grid-template-columns:1fr}}
+.fig{margin:0;background:var(--nevoa);border-radius:16px;padding:.5rem;text-align:center}
+.fig img{border-radius:12px;display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.fig figcaption{font-weight:800;margin:.4rem 0 .2rem;font-family:var(--f-titulo);color:var(--oceano)}
+.fig select{width:100%}
+.defs{display:grid;gap:.45rem;margin-bottom:.9rem}
+.def{display:flex;gap:.6rem;align-items:flex-start;background:var(--nevoa);border-radius:12px;padding:.55rem .8rem;font-weight:600}
+.def b{font-family:var(--f-titulo);font-size:1.15rem;color:var(--pingo);min-width:1.4em}
+.assoc{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+@media (max-width:720px){.assoc{grid-template-columns:1fr}}
+.assoc label{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#fff;border:2px solid #e0eaf2;border-radius:14px;padding:.5rem .7rem;font-family:var(--f-titulo);font-weight:800;font-size:1.12rem;color:var(--oceano)}
+.frase{font-size:1.15rem;line-height:2.4;margin:.2rem 0}
+.vf{display:grid;gap:.55rem}
+.vf .it{display:grid;grid-template-columns:auto 1fr auto;gap:.7rem;align-items:center;border:2px solid #e0eaf2;border-radius:14px;padding:.55rem .8rem}
+.vf .it .k{font-family:var(--f-titulo);font-weight:800;color:var(--pingo);font-size:1.1rem}
+.vf .bt{display:flex;gap:.35rem}
+.vf .bt button{border:2px solid #c8dbe8;background:#fff;border-radius:10px;min-width:48px;min-height:44px;font-family:var(--f-titulo);font-weight:800;font-size:1.05rem;cursor:pointer;color:var(--oceano)}
+.vf .bt button[aria-pressed=true]{background:var(--pingo);border-color:var(--pingo);color:#fff}
+.vf .it.ok{border-color:var(--certo);background:var(--certo-fundo)}
+.vf .it.ko{border-color:var(--tentar);background:var(--tentar-fundo)}
+.vf .fbi{grid-column:1/-1;font-weight:700;font-size:.95rem;margin:0}
+.vf .it.ok .fbi{color:var(--certo)} .vf .it.ko .fbi{color:var(--tentar)}
+.esq{position:relative;border-radius:16px;overflow:hidden;container-type:inline-size;aspect-ratio:16/9;background:#cfe6f5}
+.esq img{width:100%;height:100%;object-fit:cover;display:block}
+.esq svg.setas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zona{position:absolute;transform:translate(-50%,-50%);min-width:21cqw;min-height:5.4cqw;border:3px dashed #fff;background:rgba(11,59,102,.55);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--f-titulo);font-weight:800;font-size:max(13px,2.1cqw);cursor:pointer;padding:.1em .5em}
+.zona.alvo{background:rgba(30,99,214,.85);border-style:solid}
+.zona.cheia{background:#fff;color:var(--oceano);border-style:solid;border-color:#fff}
+.zona.ok{background:var(--certo-fundo);border-color:var(--certo);color:var(--certo)}
+.zona.ko{background:var(--tentar-fundo);border-color:var(--tentar);color:var(--tentar)}
+.fichas{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem;min-height:52px}
+.ficha-p{user-select:none;touch-action:none;cursor:grab;background:#fff;border:2px solid #c8dbe8;border-radius:12px;padding:.5rem 1rem;font-family:var(--f-titulo);font-weight:800;font-size:1.1rem;color:var(--oceano);box-shadow:var(--sombra-leve)}
+.ficha-p.sel{border-color:var(--sol);box-shadow:0 0 0 4px rgba(233,164,31,.35)}
+.ficha-p.arr{position:fixed;z-index:999;pointer-events:none;transform:rotate(-3deg)}
+.sit{display:grid;grid-template-columns:240px 1fr;gap:1rem;align-items:start;border:2px solid #e0eaf2;border-radius:16px;padding:.8rem;margin-bottom:.8rem}
+@media (max-width:720px){.sit{grid-template-columns:1fr}}
+.sit img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.sit h3{font-size:1.15rem;margin:.1rem 0 .4rem}
+textarea{width:100%;min-height:92px;border:2px solid #c8dbe8;border-radius:12px;padding:.6rem .7rem;font-size:1rem;resize:vertical;background:#fbfdff}
+.orient{display:none;background:#fff8e8;border-left:6px solid var(--sol);border-radius:12px;padding:.6rem .9rem;margin-top:.6rem;font-size:.98rem}
+.orient.vis{display:block}
+.orient b{color:#8a5a00}
+.prof{display:flex;align-items:center;gap:.5rem;margin-top:.5rem;font-size:.9rem;color:var(--texto-suave);font-weight:700}
+.res{background:linear-gradient(135deg,#0B3B66,#1E63D6);color:#fff;border-radius:24px;padding:1.4rem;margin:1.4rem 0 2rem;box-shadow:var(--sombra)}
+.res h2{color:#fff}
+.res .placar{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.res .grande{font-family:var(--f-titulo);font-size:3rem;font-weight:800;line-height:1}
+.res table{width:100%;border-collapse:collapse;margin-top:.8rem;background:rgba(255,255,255,.1);border-radius:12px;overflow:hidden}
+.res td,.res th{padding:.4rem .6rem;text-align:left;border-bottom:1px solid rgba(255,255,255,.2)}
+.res .btn.sec{background:#fff}
+.persona-dica{display:flex;gap:.6rem;align-items:center;margin-top:.6rem}
+.persona-dica img{width:64px}
+.nota{font-size:.85rem;color:var(--texto-suave)}
+.so-imp{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  .topo,.acoes,.res .acoes,.fichas,.prof input,.nao-imp{display:none!important}
+  .so-imp{display:block}
+  .ex,.cab,.res{box-shadow:none;border:1px solid #ccd;break-inside:avoid;page-break-inside:avoid}
+  .res{background:#fff;color:#000}.res h2{color:#000}.res td,.res th{border-color:#ccc}
+  .wrap{max-width:none;padding:0}
+  .orient{display:block!important}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="topo"><div class="in">
+  <a class="btn sec btn-ico" href="../../index.html#aula1" title="Voltar ao portefólio" aria-label="Voltar ao portefólio da Aula 1">⌂</a>
+  <div class="t"><small>Aula 1 · Assimilação</small><strong>Descobre o que aprendeste</strong></div>
+  <div class="barra-prog" aria-live="polite"><div class="lab" id="progLab">0 de 7 exercícios verificados</div><div class="trilho" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progBar"><div class="enc" id="progEnc"></div></div></div>
+  <button class="btn sec" id="bImpTopo" title="Imprimir ou guardar em PDF">🖨 Imprimir</button>
+</div></div>
+
+<div class="wrap">
+<section class="cab">
+  <div>
+    <span class="etiqueta">Ciências Naturais · 5.º ano</span>
+    <h1>Uma gota, muitas viagens</h1>
+    <div class="sub">Ficha de trabalho · Aula 1 — O início da aventura</div>
+    <p class="nota" style="margin:.4rem 0 0">Lê com atenção cada exercício. Podes verificar cada exercício quando terminares e voltar a tentar.</p>
+  </div>
+  <div class="trio" aria-hidden="true">
+    <img src="../../Recursos/Personagens/web/pingo_feliz_em_pe.webp" alt="">
+    <img src="../../Recursos/Personagens/web/gota_feliz_em_pe.webp" alt="">
+    <img src="../../Recursos/Personagens/web/pinguinha_feliz_em_pe.webp" alt="">
+  </div>
+  <div class="ident">
+    <div><label for="iNome">Nome</label><input id="iNome" autocomplete="off"></div>
+    <div><label for="iTurma">Turma</label><input id="iTurma" autocomplete="off"></div>
+    <div><label for="iData">Data</label><input id="iData" type="date"></div>
+  </div>
+  <p class="nota" style="grid-column:1/-1;margin:.2rem 0 0">Os teus dados ficam apenas neste dispositivo: não são enviados para nenhum servidor.</p>
+</section>
+
+<!-- EXERCÍCIO 1 -->
+<section class="ex" id="ex1" data-max="3">
+  <header><span class="n">1</span><h2>Identifica os processos</h2><span class="pts">3 pontos</span></header>
+  <p class="instr">Observa as imagens. Escolhe o processo do ciclo da água representado em cada uma.</p>
+  <div class="g3">
+    <figure class="fig"><img src="../../Recursos/Ilustracoes/web/ex1_evaporacao.webp" alt="Imagem A: o Sol ilumina o oceano; setas tracejadas sobem da superfície da água, representando a passagem da água a vapor."><figcaption>Imagem A</figcaption>
+      <select data-c="evap" aria-label="Processo da imagem A"><option value="">Escolhe…</option><option value="evap">Evaporação</option><option value="cond">Condensação</option><option value="prec">Precipitação</option></select></figure>
+    <figure class="fig"><img src="../../Recursos/Ilustracoes/web/ex1_condensacao.webp" alt="Imagem B: uma nuvem com um círculo de ampliação que mostra muitas gotículas de água muito pequenas."><figcaption>Imagem B</figcaption>
+      <select data-c="cond" aria-label="Processo da imagem B"><option value="">Escolhe…</option><option value="evap">Evaporação</option><option value="cond">Condensação</option><option value="prec">Precipitação</option></select></figure>
+    <figure class="fig"><img src="../../Recursos/Ilustracoes/web/ex1_precipitacao.webp" alt="Imagem C: uma nuvem cinzenta sobre montanhas e um vale, com chuva a cair."><figcaption>Imagem C</figcaption>
+      <select data-c="prec" aria-label="Processo da imagem C"><option value="">Escolhe…</option><option value="evap">Evaporação</option><option value="cond">Condensação</option><option value="prec">Precipitação</option></select></figure>
+  </div>
+  <div class="fbx" aria-live="polite"></div>
+  <div class="acoes"><button class="btn" data-ver>✓ Verificar</button><button class="btn sec" data-rep>↺ Repetir</button></div>
+</section>
+
+<!-- EXERCÍCIO 2 -->
+<section class="ex" id="ex2" data-max="3">
+  <header><span class="n">2</span><h2>Faz a correspondência</h2><span class="pts">3 pontos</span></header>
+  <p class="instr">Associa cada conceito à sua definição. Atenção: há uma definição a mais!</p>
+  <div class="defs">
+    <div class="def"><b>A</b><span>Passagem da água do estado líquido ao estado gasoso (vapor de água).</span></div>
+    <div class="def"><b>B</b><span>Passagem da água do estado sólido ao estado líquido.</span></div>
+    <div class="def"><b>C</b><span>Queda de água das nuvens para a superfície terrestre, sob a forma de chuva, neve ou granizo.</span></div>
+    <div class="def"><b>D</b><span>Passagem do vapor de água ao estado líquido, formando pequenas gotículas, quando o ar húmido arrefece.</span></div>
+  </div>
+  <div class="assoc">
+    <label>Evaporação <select data-c="A" aria-label="Definição de evaporação"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+    <label>Condensação <select data-c="D" aria-label="Definição de condensação"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+    <label>Precipitação <select data-c="C" aria-label="Definição de precipitação"><option value="">–</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+  </div>
+  <div class="fbx" aria-live="polite"></div>
+  <div class="acoes"><button class="btn" data-ver>✓ Verificar</button><button class="btn sec" data-rep>↺ Repetir</button></div>
+</section>
+
+<!-- EXERCÍCIO 3 -->
+<section class="ex" id="ex3" data-max="4">
+  <header><span class="n">3</span><h2>Mudanças de estado físico</h2><span class="pts">4 pontos</span></header>
+  <p class="instr">Completa as frases, escolhendo a opção correta em cada espaço.</p>
+  <p class="frase">Na <b>evaporação</b>, a água passa do estado
+    <select data-c="liquido" aria-label="Evaporação: estado inicial"><option value="">______</option><option value="solido">sólido</option><option value="liquido">líquido</option><option value="gasoso">gasoso</option></select>
+    para o estado
+    <select data-c="gasoso" aria-label="Evaporação: estado final"><option value="">______</option><option value="solido">sólido</option><option value="liquido">líquido</option><option value="gasoso">gasoso</option></select>.</p>
+  <p class="frase">Na <b>condensação</b>, a água passa do estado
+    <select data-c="gasoso" aria-label="Condensação: estado inicial"><option value="">______</option><option value="solido">sólido</option><option value="liquido">líquido</option><option value="gasoso">gasoso</option></select>
+    para o estado
+    <select data-c="liquido" aria-label="Condensação: estado final"><option value="">______</option><option value="solido">sólido</option><option value="liquido">líquido</option><option value="gasoso">gasoso</option></select>.</p>
+  <div class="fbx" aria-live="polite"></div>
+  <div class="acoes"><button class="btn" data-ver>✓ Verificar</button><button class="btn sec" data-rep>↺ Repetir</button></div>
+</section>
+
+<!-- EXERCÍCIO 4 -->
+<section class="ex" id="ex4" data-max="5">
+  <header><span class="n">4</span><h2>Verdadeiro ou falso?</h2><span class="pts">5 pontos</span></header>
+  <p class="instr">Classifica cada afirmação como verdadeira (V) ou falsa (F).</p>
+  <div class="vf" id="vf"></div>
+  <div class="fbx" aria-live="polite"></div>
+  <div class="acoes"><button class="btn" data-ver>✓ Verificar</button><button class="btn sec" data-rep>↺ Repetir</button></div>
+</section>
+
+<!-- EXERCÍCIO 5 -->
+<section class="ex" id="ex5" data-max="3">
+  <header><span class="n">5</span><h2>Completa o esquema</h2><span class="pts">3 pontos</span></header>
+  <p class="instr">Arrasta cada palavra para o espaço certo do esquema (ou toca na palavra e depois no espaço).</p>
+  <div class="esq" id="esq">
+    <img src="../../Recursos/Cenarios/web/paisagem_ciclo_agua.webp" alt="Paisagem com oceano, Sol, nuvens, montanhas e rio, com três setas: uma a subir do oceano, uma junto a uma nuvem e outra a descer de uma nuvem sobre as montanhas.">
+    <svg class="setas" viewBox="0 0 1600 900" aria-hidden="true">
+      <defs><marker id="pt" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+      <g id="setasEsq" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"></g>
+    </svg>
+    <button class="zona" data-z="0" data-c="evap" aria-label="Espaço 1 (seta que sobe do oceano), vazio">1</button>
+    <button class="zona" data-z="1" data-c="cond" aria-label="Espaço 2 (junto à nuvem), vazio">2</button>
+    <button class="zona" data-z="2" data-c="prec" aria-label="Espaço 3 (seta que desce da nuvem), vazio">3</button>
+  </div>
+  <div class="fichas" id="fichasEsq" aria-label="Palavras por colocar"></div>
+  <div class="fbx" aria-live="polite"></div>
+  <div class="acoes"><button class="btn" data-ver>✓ Verificar</button><button class="btn sec" data-rep>↺ Repetir</button></div>
+</section>
+
+<!-- EXERCÍCIO 6 -->
+<section class="ex" id="ex6" data-max="2">
+  <header><span class="n">6</span><h2>A ciência no dia a dia</h2><span class="pts">2 pontos + explicação</span></header>
+  <p class="instr">Identifica o processo que ocorre em cada situação e explica, por palavras tuas, o que acontece à água.</p>
+  <div class="sit">
+    <img src="../../Recursos/Ilustracoes/web/camisola_a_secar.webp" alt="Uma camisola azul molhada, pendurada num estendal ao ar livre, a pingar.">
+    <div>
+      <h3>a) Uma camisola molhada colocada a secar.</h3>
+      <label>Processo: <select data-c="evap" aria-label="Processo da situação a"><option value="">Escolhe…</option><option value="evap">Evaporação</option><option value="cond">Condensação</option><option value="prec">Precipitação</option></select></label>
+      <label class="sr-only" for="t6a">Explicação da situação a</label>
+      <textarea id="t6a" placeholder="Explica o que acontece à água da camisola…" style="margin-top:.5rem"></textarea>
+      <div class="orient" data-or><b>Resposta orientadora:</b> Evaporação. A água líquida que está na camisola recebe energia (do Sol e do ar) e passa ao estado gasoso — vapor de água —, que se mistura com o ar. Por isso, a camisola fica seca.</div>
+    </div>
+  </div>
+  <div class="sit">
+    <img src="../../Recursos/Ilustracoes/web/copo_agua_fria.webp" alt="Um copo de vidro com água e cubos de gelo, com muitas gotas de água na parte de fora.">
+    <div>
+      <h3>b) A formação de gotas de água no exterior de um copo com água muito fria.</h3>
+      <label>Processo: <select data-c="cond" aria-label="Processo da situação b"><option value="">Escolhe…</option><option value="evap">Evaporação</option><option value="cond">Condensação</option><option value="prec">Precipitação</option></select></label>
+      <label class="sr-only" for="t6b">Explicação da situação b</label>
+      <textarea id="t6b" placeholder="Explica de onde vêm as gotas…" style="margin-top:.5rem"></textarea>
+      <div class="orient" data-or><b>Resposta orientadora:</b> Condensação. O vapor de água que existe no ar arrefece quando toca na superfície fria do copo e passa ao estado líquido, formando gotas na parte de fora. A água não atravessa o vidro.</div>
+    </div>
+  </div>
+  <p class="nota">A escolha do processo é corrigida automaticamente. A explicação é apreciada pelo professor (compara-a com a resposta orientadora, que aparece depois de verificares).</p>
+  <div class="fbx" aria-live="polite"></div>
+  <div class="acoes"><button class="btn" data-ver>✓ Verificar</button><button class="btn sec" data-rep>↺ Repetir</button></div>
+</section>
+
+<!-- EXERCÍCIO 7 -->
+<section class="ex" id="ex7" data-max="0">
+  <header><span class="n">7</span><h2>Para pensar…</h2><span class="pts">apreciação do professor</span></header>
+  <p class="instr" style="font-size:1.12rem"><b>«Se a água está constantemente a circular na natureza, será que todas as gotas realizam exatamente o mesmo percurso? Justifica a tua resposta.»</b></p>
+  <label class="sr-only" for="t7">Resposta à questão de reflexão</label>
+  <textarea id="t7" placeholder="Escreve aqui a tua resposta e a tua justificação…" style="min-height:120px"></textarea>
+  <div class="persona-dica nao-imp"><img src="../../Recursos/Personagens/web/gota_pensativo_pensar.webp" alt="Gota, pensativa"><div class="balao">Pensa nos sítios onde cada uma de nós caiu: uma rocha, o solo, as raízes de uma árvore…</div></div>
+  <div class="orient" data-or><b>Resposta orientadora:</b> Não. A água circula continuamente, mas cada gota pode seguir percursos diferentes. Depois da precipitação, umas gotas podem escorrer à superfície até um rio, outras podem infiltrar-se no solo e outras podem ser absorvidas pelas raízes das plantas. O percurso depende, por exemplo, do local onde a gota cai (rocha, solo, plantas) e das condições do ambiente.</div>
+  <div class="fbx" aria-live="polite"></div>
+  <div class="acoes"><button class="btn" data-ver>✓ Registar resposta</button><button class="btn sec" data-rep>↺ Repetir</button></div>
+</section>
+
+<section class="res" id="resultado" aria-live="polite">
+  <h2>Resultado final</h2>
+  <div id="resCorpo"><p>Verifica os exercícios e carrega em «Ver resultado final».</p></div>
+  <div class="acoes">
+    <button class="btn verde" id="bRes">★ Ver resultado final</button>
+    <button class="btn sec" id="bImp">🖨 Imprimir / guardar em PDF</button>
+    <button class="btn sec" id="bTudo">↺ Repetir a ficha toda</button>
+  </div>
+</section>
+<p class="nota so-imp">Ficha digital «Descobre o que aprendeste» — Uma gota, muitas viagens · Aula 1.</p>
+</div>
+
+<script src="../../Recursos/Cenarios/posicoes.js"></script>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NOMES={evap:"Evaporação",cond:"Condensação",prec:"Precipitação"};
+const estado={}; // exId -> {pts,max,verificado}
+// identificação (guardada apenas localmente)
+const st={get(k,d){try{const v=localStorage.getItem("ugmv_f_"+k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem("ugmv_f_"+k,v)}catch(e){}}};
+["iNome","iTurma","iData"].forEach(id=>{const el=$("#"+id); el.value=st.get(id,""); el.oninput=()=>st.set(id,el.value)});
+if(!$("#iData").value){const d=new Date(),z=n=>String(n).padStart(2,"0");$("#iData").value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`}
+// Exercício 4 — V/F
+const VF=[
+ ["O Sol fornece energia que favorece a evaporação da água.",true,"Verdadeiro. A energia do Sol aquece a água e favorece a sua passagem ao estado gasoso.","Atenção: esta afirmação é verdadeira. A energia do Sol aquece a água e favorece a evaporação."],
+ ["As nuvens são constituídas apenas por vapor de água.",false,"Falso — muito bem! As nuvens são formadas por pequenas gotículas de água e/ou cristais de gelo. O vapor de água é invisível.","Esta afirmação é falsa. As nuvens são formadas por pequenas gotículas de água e/ou cristais de gelo; o vapor de água é invisível."],
+ ["A precipitação pode ocorrer sob a forma de chuva, neve ou granizo.",true,"Verdadeiro. Chuva (água líquida), neve e granizo (água no estado sólido) são formas de precipitação.","Esta afirmação é verdadeira. Chuva, neve e granizo são formas de precipitação."],
+ ["Durante a evaporação, a água deixa de existir.",false,"Falso — muito bem! A água continua a existir, mas no estado gasoso (vapor de água), que é invisível.","Esta afirmação é falsa. A água não desaparece: passa ao estado gasoso (vapor de água), que é invisível."],
+ ["Na condensação, o vapor de água pode transformar-se em água líquida.",true,"Verdadeiro. Quando o ar húmido arrefece, parte do vapor de água passa ao estado líquido e formam-se gotículas.","Esta afirmação é verdadeira. Na condensação, o vapor de água passa ao estado líquido."]];
+$("#vf").innerHTML=VF.map((v,i)=>`<div class="it" data-i="${i}"><span class="k">${i+1}.</span><span>${v[0]}</span><span class="bt" role="group" aria-label="Afirmação ${i+1}"><button aria-pressed="false" data-v="1">V</button><button aria-pressed="false" data-v="0">F</button></span><p class="fbi"></p></div>`).join("");
+$$("#vf .bt button").forEach(b=>b.onclick=()=>{$$("button",b.parentNode).forEach(x=>x.setAttribute("aria-pressed",x===b));const it=b.closest(".it");it.classList.remove("ok","ko");$(".fbi",it)?.replaceChildren();progresso()});
+// Exercício 5 — esquema (posições em % do esquema, sobre a paisagem)
+const ESQ=window.ESQ_POS||{zonas:[[17,40],[40,9],[73,22]],setas:["M 270 640 C 230 540, 300 470, 260 380","M 560 150 C 600 120, 680 120, 720 150","M 1170 260 L 1170 470"]};
+$("#setasEsq").innerHTML=ESQ.setas.map(d=>`<path d="${d}" marker-end="url(#pt)" stroke-dasharray="${d.includes('C 600')?'2 22':'none'}"/>`).join("");
+$$(".zona").forEach((z,i)=>{z.style.left=ESQ.zonas[i][0]+"%";z.style.top=ESQ.zonas[i][1]+"%"});
+let colocado=[null,null,null], selec=null;
+function fichas5(){
+  const rest=["evap","cond","prec"].filter(k=>!colocado.includes(k)).sort((a,b)=>({cond:0,prec:1,evap:2}[a]-{cond:0,prec:1,evap:2}[b]));
+  $("#fichasEsq").innerHTML=rest.map(k=>`<div class="ficha-p" tabindex="0" role="button" data-k="${k}">${NOMES[k]}</div>`).join("")||'<span class="nota">Todas as palavras estão colocadas.</span>';
+  $$(".zona").forEach((z,i)=>{z.classList.remove("ok","ko");z.classList.toggle("cheia",!!colocado[i]);z.textContent=colocado[i]?NOMES[colocado[i]]:String(i+1);z.setAttribute("aria-label",`Espaço ${i+1}, ${colocado[i]?NOMES[colocado[i]]:"vazio"}`)});
+  $$(".ficha-p").forEach(f=>{
+    f.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel(f)}};
+    f.onpointerdown=e=>{e.preventDefault();const r=f.getBoundingClientRect();const g=f.cloneNode(true);g.classList.add("arr");document.body.appendChild(g);const dx=e.clientX-r.left,dy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let mv=false;
+      const m=ev=>{if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>6)mv=true;g.style.left=ev.clientX-dx+"px";g.style.top=ev.clientY-dy+"px";$$(".zona").forEach(z=>{const b=z.getBoundingClientRect();z.classList.toggle("alvo",ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top&&ev.clientY<b.bottom)})};m(e);
+      const u=ev=>{document.removeEventListener("pointermove",m);document.removeEventListener("pointerup",u);g.remove();const a=$$(".zona").find(z=>z.classList.contains("alvo"));$$(".zona").forEach(z=>z.classList.remove("alvo"));
+        if(mv&&a){selec=f.dataset.k;por(+a.dataset.z)}else if(!mv)sel(f)};
+      document.addEventListener("pointermove",m);document.addEventListener("pointerup",u)};
+  });
+}
+function sel(f){selec=selec===f.dataset.k?null:f.dataset.k;$$(".ficha-p").forEach(x=>x.classList.toggle("sel",x.dataset.k===selec))}
+function por(i){ if(!selec){ if(colocado[i]){colocado[i]=null;fichas5();progresso()} return } const a=colocado.indexOf(selec); if(a>=0)colocado[a]=null; colocado[i]=selec; selec=null; fichas5(); progresso() }
+$$(".zona").forEach(z=>z.onclick=()=>por(+z.dataset.z));
+fichas5();
+// ---------- verificação ----------
+function fb(ex,ok,txt){$(".fbx",ex).innerHTML=`<div class="feedback ${ok?"ok":"ko"}">${txt}</div>`}
+const verificar={
+  ex1(ex){let p=0;$$("select",ex).forEach(s=>{const b=s.value===s.dataset.c;s.classList.toggle("ok",b);s.classList.toggle("ko",!b);p+=b});
+    fb(ex,p===3,p===3?"✓ Muito bem! A: evaporação (a água sobe como vapor); B: condensação (formam-se gotículas na nuvem); C: precipitação (a água cai das nuvens).":`Acertaste ${p} de 3. Pista: na evaporação a água sobe sob a forma de vapor; na condensação formam-se gotículas; na precipitação a água cai das nuvens. Corrige os campos a laranja.`);return p},
+  ex2(ex){let p=0;$$("select",ex).forEach(s=>{const b=s.value===s.dataset.c;s.classList.toggle("ok",b);s.classList.toggle("ko",!b);p+=b});
+    fb(ex,p===3,p===3?"✓ Excelente! Evaporação → A; Condensação → D; Precipitação → C. A definição B descreve outra mudança de estado (a fusão), que não estudámos nesta aula.":`Acertaste ${p} de 3. Lembra-te: a evaporação e a condensação são mudanças de estado opostas; a precipitação é a queda de água das nuvens. A definição B não corresponde a nenhum dos três conceitos.`);return p},
+  ex3(ex){let p=0;$$("select",ex).forEach(s=>{const b=s.value===s.dataset.c;s.classList.toggle("ok",b);s.classList.toggle("ko",!b);p+=b});
+    fb(ex,p===4,p===4?"✓ Perfeito! Na evaporação: líquido → gasoso. Na condensação: gasoso → líquido. São processos inversos.":`Acertaste ${p} de 4. Pista: na evaporação forma-se vapor de água (gás); na condensação formam-se gotículas (líquido).`);return p},
+  ex4(ex){let p=0;$$(".it",ex).forEach((it,i)=>{const sel=$("button[aria-pressed=true]",it);const v=sel?sel.dataset.v==="1":null;const b=v===VF[i][1];it.classList.toggle("ok",b);it.classList.toggle("ko",!b);$(".fbi",it).textContent=sel?(b?"✓ "+VF[i][2]:"✗ "+VF[i][3]):"Escolhe V ou F.";p+=b});
+    fb(ex,p===5,p===5?"✓ Todas certas! Lê as explicações para reforçar o que aprendeste.":`Acertaste ${p} de 5. Lê as explicações de cada afirmação.`);return p},
+  ex5(ex){let p=0;$$(".zona",ex).forEach((z,i)=>{const b=colocado[i]===z.dataset.c;z.classList.toggle("ok",b);z.classList.toggle("ko",!!colocado[i]&&!b);p+=b});
+    fb(ex,p===3,p===3?"✓ Esquema completo! A água evapora do oceano, condensa formando nuvens e cai como precipitação.":`Acertaste ${p} de 3. Pista: a seta que sobe do oceano representa a passagem a vapor; junto à nuvem formam-se gotículas; a seta que desce da nuvem representa a queda de água. Toca numa palavra colocada para a retirar.`);return p},
+  ex6(ex){let p=0;$$("select",ex).forEach(s=>{const b=s.value===s.dataset.c;s.classList.toggle("ok",b);s.classList.toggle("ko",!b);p+=b});$$("[data-or]",ex).forEach(o=>o.classList.add("vis"));
+    const vazio=$$("textarea",ex).some(t=>t.value.trim().length<10);
+    fb(ex,p===2,(p===2?"✓ Identificaste corretamente os dois processos. ":`Identificaste ${p} de 2 processos. `)+"Compara agora as tuas explicações com as respostas orientadoras."+(vazio?" Não te esqueças de escrever as tuas explicações.":""));return p},
+  ex7(ex){$$("[data-or]",ex).forEach(o=>o.classList.add("vis"));const t=$("#t7").value.trim();
+    fb(ex,t.length>=20,t.length>=20?"✓ Resposta registada. Compara-a com a resposta orientadora. O professor vai apreciá-la.":"Escreve uma resposta com uma justificação (pelo menos uma frase completa).");return 0}
+};
+$$(".ex").forEach(ex=>{
+  $("[data-ver]",ex).onclick=()=>{const p=verificar[ex.id](ex);estado[ex.id]={pts:p,max:+ex.dataset.max,verificado:true};progresso()};
+  $("[data-rep]",ex).onclick=()=>repetir(ex);
+});
+function repetir(ex){
+  $$("select",ex).forEach(s=>{s.value="";s.classList.remove("ok","ko")});
+  $$(".it",ex).forEach(it=>{it.classList.remove("ok","ko");$$("button",it).forEach(b=>b.setAttribute("aria-pressed","false"));$(".fbi",it).textContent=""});
+  $$("[data-or]",ex).forEach(o=>o.classList.remove("vis"));
+  if(ex.id==="ex5"){colocado=[null,null,null];selec=null;fichas5()}
+  $(".fbx",ex).innerHTML=""; delete estado[ex.id]; progresso();
+}
+function progresso(){
+  const n=Object.keys(estado).length;
+  $("#progLab").textContent=`${n} de 7 exercícios verificados`; $("#progEnc").style.width=(n/7*100)+"%"; $("#progBar").setAttribute("aria-valuenow",n);
+}
+$("#bRes").onclick=()=>{
+  const ids=["ex1","ex2","ex3","ex4","ex5","ex6"]; let tot=0,max=0,linhas="";
+  const tit={ex1:"1. Identifica os processos",ex2:"2. Faz a correspondência",ex3:"3. Mudanças de estado físico",ex4:"4. Verdadeiro ou falso",ex5:"5. Completa o esquema",ex6:"6. A ciência no dia a dia (processos)"};
+  ids.forEach(id=>{const e=estado[id];const m=+$("#"+id).dataset.max;max+=m;if(e){tot+=e.pts}linhas+=`<tr><td>${tit[id]}</td><td>${e?e.pts+" / "+m:"não verificado"}</td></tr>`});
+  const t7=$("#t7").value.trim(), t6a=$("#t6a").value.trim(), t6b=$("#t6b").value.trim();
+  linhas+=`<tr><td>6. Explicações (a e b)</td><td>${t6a&&t6b?"respondidas — apreciação do professor":"por responder"}</td></tr><tr><td>7. Questão de reflexão</td><td>${t7?"respondida — apreciação do professor":"por responder"}</td></tr>`;
+  const pc=Math.round(tot/max*100);
+  const msg=pc>=90?"Excelente! Dominas os três processos.":pc>=70?"Muito bem! Revê apenas os pontos em que hesitaste.":pc>=50?"Bom trabalho! Revê a paisagem interativa e tenta outra vez.":"Continua a praticar: revê o vídeo e a paisagem interativa e repete os exercícios.";
+  const nome=$("#iNome").value.trim();
+  $("#resCorpo").innerHTML=`<div class="placar"><div class="grande">${tot} / ${max}</div><div><b>${nome?nome+", ":""}${msg}</b><br><span>Questões objetivas corrigidas automaticamente (${pc}%). As explicações e a reflexão são apreciadas pelo professor.</span></div></div><table><thead><tr><th>Exercício</th><th>Resultado</th></tr></thead><tbody>${linhas}</tbody></table>
+  <div class="so-imp"><p><b>Nome:</b> ${esc(nome)} · <b>Turma:</b> ${esc($("#iTurma").value)} · <b>Data:</b> ${esc($("#iData").value)}</p><p><b>6 a)</b> ${esc(t6a)||"—"}</p><p><b>6 b)</b> ${esc(t6b)||"—"}</p><p><b>7.</b> ${esc(t7)||"—"}</p></div>`;
+  $("#resultado").scrollIntoView({behavior:"smooth"});
+};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function imprimir(){ if(!$("#resCorpo table")) $("#bRes").click(); setTimeout(()=>{ try{ window.print() }catch(e){} },300) }
+$("#bImp").onclick=imprimir; $("#bImpTopo").onclick=imprimir;
+let armTudo=null;
+$("#bTudo").onclick=()=>{ if(!armTudo){ $("#bTudo").textContent="Confirmar: apagar todas as respostas?"; armTudo=setTimeout(()=>{armTudo=null;$("#bTudo").textContent="↺ Repetir a ficha toda"},4000); return } clearTimeout(armTudo); armTudo=null; $("#bTudo").textContent="↺ Repetir a ficha toda"; $$(".ex").forEach(repetir); $$("textarea").forEach(t=>t.value=""); $("#resCorpo").innerHTML="<p>Verifica os exercícios e carrega em «Ver resultado final».</p>"; window.scrollTo({top:0,behavior:"smooth"}) };
+progresso();
+</script>
+</body>
+</html>

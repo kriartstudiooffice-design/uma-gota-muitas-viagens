@@ -1,0 +1,42 @@
+CÓDIGOS DE INCORPORAÇÃO — Uma gota, muitas viagens (Aula 1)
+Endereço base: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/
+
+1. Apresentação completa (equivalente ao Genially)
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/index.html
+Código: <iframe src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/index.html" width="1600" height="900" style="border:0;width:100%;height:100%" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="Uma gota, muitas viagens"></iframe>
+
+2. Vídeo — leitor com legendas e capítulos (Motivação)
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/01_Motivacao/index.html
+Código: <iframe src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/01_Motivacao/index.html" width="1280" height="800" style="border:0;width:100%;height:100%" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="Uma gota, muitas viagens"></iframe>
+
+3. Vídeo — ficheiro MP4 direto
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/01_Motivacao/video.mp4
+Código: <video src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/01_Motivacao/video.mp4" width="100%" height="100%" controls playsinline></video>
+
+4. Paisagem interativa (Desenvolvimento)
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/02_Desenvolvimento/index.html
+Código: <iframe src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/02_Desenvolvimento/index.html" width="1280" height="780" style="border:0;width:100%;height:100%" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="Uma gota, muitas viagens"></iframe>
+
+5. Ficha digital interativa (Assimilação)
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/03_Assimilacao/index.html
+Código: <iframe src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/03_Assimilacao/index.html" width="1280" height="800" style="border:0;width:100%;height:100%" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="Uma gota, muitas viagens"></iframe>
+
+6. Jogo «A missão das três gotas» (Revisão)
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/04_Revisao/index.html
+Código: <iframe src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/04_Revisao/index.html" width="1280" height="780" style="border:0;width:100%;height:100%" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="Uma gota, muitas viagens"></iframe>
+
+7. Ficha de trabalho em PDF
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/03_Assimilacao/ficha_trabalho.pdf
+Código: <iframe src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/03_Assimilacao/ficha_trabalho.pdf" width="900" height="1100" style="border:0;width:100%;height:100%" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="Uma gota, muitas viagens"></iframe>
+
+8. Proposta de correção em PDF
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/03_Assimilacao/proposta_correcao.pdf
+Código: <iframe src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/03_Assimilacao/proposta_correcao.pdf" width="900" height="1100" style="border:0;width:100%;height:100%" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="Uma gota, muitas viagens"></iframe>
+
+9. Planificação da Aula 1 em PDF
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Professor/Planificacao_Aula_01.pdf
+Código: <iframe src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Professor/Planificacao_Aula_01.pdf" width="900" height="1100" style="border:0;width:100%;height:100%" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="Uma gota, muitas viagens"></iframe>
+
+10. Fichas de análise dos recursos em PDF
+Ligação: https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Professor/Analise_dos_recursos.pdf
+Código: <iframe src="https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Professor/Analise_dos_recursos.pdf" width="900" height="1100" style="border:0;width:100%;height:100%" allow="fullscreen; autoplay" allowfullscreen loading="lazy" title="Uma gota, muitas viagens"></iframe>

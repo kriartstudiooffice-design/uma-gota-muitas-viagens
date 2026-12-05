@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A missão das três gotas — Jogo de revisão | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#0B3B66}
+#jogo{position:fixed;inset:0;display:flex;flex-direction:column}
+header.barra{display:flex;align-items:center;gap:.7rem;padding:.5rem .9rem;background:rgba(255,255,255,.95);box-shadow:0 2px 12px rgba(0,0,0,.18);z-index:5;flex-wrap:wrap}
+.barra .tit{margin-right:auto;line-height:1.05}
+.barra .tit small{display:block;font-weight:700;color:var(--texto-suave);font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .tit strong{font-family:var(--f-titulo);font-size:1.3rem;color:var(--oceano)}
+.chip{display:flex;align-items:center;gap:.4rem;background:var(--nevoa);border-radius:999px;padding:.3rem .8rem;font-weight:800;color:var(--oceano);font-size:.95rem}
+main{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#palco{position:relative;aspect-ratio:16/9;width:min(100vw,calc((100vh - 62px)*16/9));container-type:inline-size;overflow:hidden}
+.ecra{position:absolute;inset:0;display:none}
+.ecra.ativo{display:block}
+.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,59,102,.15),rgba(11,59,102,.55))}
+/* início */
+#inicio .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:2cqw}
+#inicio h1{color:#fff;font-size:max(30px,5.4cqw);text-shadow:0 4px 18px rgba(0,0,0,.35);margin:0}
+#inicio .sub{font-family:var(--f-titulo);font-weight:700;font-size:max(16px,2cqw);text-shadow:0 2px 10px rgba(0,0,0,.4);max-width:60cqw}
+#inicio .trio{display:flex;align-items:flex-end;margin:1cqw 0}
+#inicio .trio img{width:max(90px,13cqw);filter:drop-shadow(0 10px 12px rgba(0,0,0,.3));animation:flut 3s ease-in-out infinite}
+#inicio .trio img:nth-child(2){animation-delay:-1s}#inicio .trio img:nth-child(3){animation-delay:-2s}
+@keyframes flut{50%{transform:translateY(-1.2cqw)}}
+#inicio .bts{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+#inicio .bts .btn{font-size:max(16px,1.7cqw)}
+/* mapa */
+#mapa svg.trilho{position:absolute;inset:0;width:100%;height:100%}
+.est{position:absolute;transform:translate(-50%,-50%);width:max(34px,4cqw);height:max(34px,4cqw);border-radius:50%;background:#fff;border:4px solid var(--pingo);display:flex;align-items:center;justify-content:center;font-family:var(--f-titulo);font-weight:800;color:var(--oceano);font-size:max(14px,1.7cqw);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.est.feita{background:var(--folha);border-color:#fff;color:#fff}
+.est.atual{animation:brilho 1.4s ease-in-out infinite}
+@keyframes brilho{50%{box-shadow:0 0 0 8px rgba(255,255,255,.55)}}
+.nivel-et{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.93);border-radius:14px;padding:.25em .8em;font-family:var(--f-titulo);font-weight:800;color:var(--oceano);font-size:max(12px,1.35cqw);white-space:nowrap;box-shadow:var(--sombra-leve)}
+#ficha{position:absolute;transform:translate(-50%,-92%);transition:left 1.2s cubic-bezier(.5,0,.3,1),top 1.2s cubic-bezier(.5,0,.3,1);display:flex;align-items:flex-end;pointer-events:none;z-index:3}
+#ficha img{width:max(34px,5.2cqw);margin-left:-1.6cqw;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+#ficha img:first-child{margin-left:0}
+.painel-mapa{position:absolute;right:2%;bottom:4%;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem;z-index:4}
+.painel-mapa .btn{font-size:max(15px,1.6cqw);padding:.7em 1.3em}
+/* desafio */
+.sobre{position:absolute;inset:0;background:rgba(8,32,56,.55);display:none;align-items:center;justify-content:center;z-index:10;padding:1.5cqw}
+.sobre.ativo{display:flex}
+.cartao-d{background:var(--nevoa);border-radius:22px;width:min(900px,94%);max-height:96%;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.4);display:flex;flex-direction:column}
+.cartao-d .cab{display:flex;align-items:center;gap:.7rem;background:#fff;padding:.7rem 1rem;border-radius:22px 22px 0 0;border-bottom:1px solid #dbe7f0;position:sticky;top:0;z-index:2}
+.cartao-d .cab img{width:56px}
+.cartao-d .cab .q{flex:1;line-height:1.1}
+.cartao-d .cab .q small{display:block;font-weight:800;color:var(--texto-suave);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.cartao-d .cab .q b{font-family:var(--f-titulo);font-size:1.15rem;color:var(--oceano)}
+.cartao-d .corpo{padding:1rem 1.2rem}
+.cartao-d h2{font-size:clamp(1.15rem,2.2cqw,1.6rem);margin:.1rem 0 .8rem}
+.ops{display:grid;gap:.5rem}
+.ops.duas{grid-template-columns:1fr 1fr}
+.op{display:flex;align-items:center;gap:.7rem;text-align:left;border:3px solid #d2e1ec;background:#fff;border-radius:14px;padding:.65rem .9rem;cursor:pointer;font-weight:800;font-size:1.08rem;color:var(--texto);min-height:52px}
+.op:hover{border-color:var(--pinguinha)}
+.op .l{width:32px;height:32px;border-radius:50%;background:var(--nevoa);display:flex;align-items:center;justify-content:center;font-family:var(--f-titulo);flex:none}
+.op.vf{justify-content:center;font-family:var(--f-titulo);font-size:1.4rem;min-height:70px}
+.op.ok{border-color:var(--certo);background:var(--certo-fundo)}
+.op.ko{border-color:var(--tentar);background:var(--tentar-fundo);opacity:.8}
+.op[aria-pressed=true]{border-color:var(--pingo);background:#e7f0ff}
+.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.imgs .op{flex-direction:column;padding:.5rem;gap:.4rem}
+.imgs img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+@media (max-width:640px){.imgs{grid-template-columns:1fr}.ops.duas{grid-template-columns:1fr}}
+.assoc{display:grid;grid-template-columns:1fr 1.6fr;gap:.6rem 1rem;align-items:stretch}
+.assoc .col{display:grid;gap:.5rem}
+.assoc .op{font-size:1rem}
+.assoc .op.par0{border-color:#1E63D6;background:#e6efff}.assoc .op.par1{border-color:#0F9E93;background:#e0f5f2}.assoc .op.par2{border-color:#c07a12;background:#fdf1dd}
+.assoc .op.sel{box-shadow:0 0 0 4px rgba(233,164,31,.45)}
+.lista-ord{display:grid;gap:.5rem;counter-reset:o}
+.lista-ord li{list-style:none;display:flex;align-items:center;gap:.6rem;background:#fff;border:3px solid #d2e1ec;border-radius:14px;padding:.45rem .6rem;font-family:var(--f-titulo);font-weight:800;font-size:1.15rem;color:var(--oceano)}
+.lista-ord li::before{counter-increment:o;content:counter(o);width:32px;height:32px;border-radius:50%;background:var(--pingo);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.lista-ord li .esp{flex:1}
+.lista-ord li button{width:44px;height:44px;border-radius:10px;border:2px solid #c8dbe8;background:#fff;font-size:1.1rem;cursor:pointer}
+.lista-ord li.ok{border-color:var(--certo);background:var(--certo-fundo)}
+.lista-ord li.ko{border-color:var(--tentar);background:var(--tentar-fundo)}
+.rodape-d{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.7rem 1.2rem 1rem;flex-wrap:wrap}
+.pista{display:flex;gap:.6rem;align-items:center;background:#fff8e8;border-left:6px solid var(--sol);border-radius:12px;padding:.6rem .8rem;margin-top:.8rem;font-weight:700;color:#7a4e00}
+.tentativas{font-weight:800;color:var(--texto-suave);font-size:.9rem}
+/* nível */
+.nivel-card{background:#fff;border-radius:24px;padding:1.4rem 1.6rem;max-width:620px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.nivel-card img{width:150px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))}
+.nivel-card h2{font-size:2rem;margin:.2rem 0}
+/* final */
+#final .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:2.5cqw;text-align:center}
+#final .msg{background:rgba(255,255,255,.95);border-radius:24px;padding:1.2cqw 2cqw;max-width:70cqw;box-shadow:var(--sombra)}
+#final .msg h2{font-size:max(24px,3.4cqw);margin:0}
+#final .msg p{font-size:max(15px,1.7cqw);font-weight:700;margin:.4em 0}
+#final .res{display:flex;gap:1.5cqw;justify-content:center;flex-wrap:wrap;margin:.6cqw 0}
+#final .res div{background:var(--nevoa);border-radius:16px;padding:.4em 1em;font-weight:800;color:var(--oceano)}
+#final .res b{display:block;font-family:var(--f-titulo);font-size:max(20px,2.6cqw);color:var(--pingo)}
+#final .trio{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);display:flex;gap:8cqw;align-items:flex-end}
+#final .trio img{width:max(80px,11cqw);filter:drop-shadow(0 10px 10px rgba(0,0,0,.35))}
+.estrelas{font-size:max(22px,2.6cqw);letter-spacing:.2em}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="jogo">
+<header class="barra">
+  <a class="btn sec btn-ico" href="../../index.html#aula1" title="Voltar ao portefólio" aria-label="Voltar ao portefólio da Aula 1">⌂</a>
+  <div class="tit"><small>Aula 1 · Revisão</small><strong>A missão das três gotas</strong></div>
+  <span class="chip" aria-live="polite">🏁 <span id="hDes">0/9 desafios</span></span>
+  <span class="chip" aria-live="polite">💧 <span id="hPts">0 pontos</span></span>
+  <button class="btn sec btn-ico" id="bSom" aria-pressed="true" title="Som ligado" aria-label="Som ligado">🔊</button>
+  <button class="btn sec btn-ico" id="bEcra" title="Ecrã inteiro" aria-label="Ecrã inteiro">⛶</button>
+</header>
+<main><div id="palco">
+  <section class="ecra ativo" id="inicio" aria-label="Menu principal do jogo">
+    <img class="fundo" src="../../Recursos/Cenarios/web/oceano.webp" alt="">
+    <div class="veu"></div>
+    <div class="centro">
+      <h1>A missão das três gotas</h1>
+      <div class="sub">Ajuda o Pingo, a Gota e a Pinguinha a completar a primeira parte da viagem: do oceano às nuvens e de volta à Terra!</div>
+      <div class="trio">
+        <img src="../../Recursos/Personagens/web/pingo_entusiasmado_acenar.webp" alt="Pingo">
+        <img src="../../Recursos/Personagens/web/gota_feliz_em_pe.webp" alt="Gota">
+        <img src="../../Recursos/Personagens/web/pinguinha_alegre_saltar.webp" alt="Pinguinha">
+      </div>
+      <div class="bts">
+        <button class="btn verde" id="bComecar">▶ Começar a missão</button>
+        <button class="btn sec" id="bRegras">Como se joga?</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ecra" id="mapa" aria-label="Mapa da missão">
+    <img class="fundo" src="../../Recursos/Cenarios/web/paisagem_ciclo_agua.webp" alt="Mapa da missão sobre a paisagem: um caminho sobe do oceano até às nuvens e desce até ao solo, com nove paragens numeradas.">
+    <div class="veu" style="background:rgba(11,59,102,.18)"></div>
+    <svg class="trilho" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path id="trilho" d="" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="2 24" stroke-linecap="round" opacity=".95"/></svg>
+    <div id="estacoes"></div>
+    <div id="ficha" aria-hidden="true">
+      <img src="../../Recursos/Personagens/web/pingo_feliz_flutuar.webp" alt="">
+      <img src="../../Recursos/Personagens/web/gota_feliz_flutuar.webp" alt="">
+      <img src="../../Recursos/Personagens/web/pinguinha_feliz_flutuar.webp" alt="">
+    </div>
+    <div class="painel-mapa"><button class="btn verde" id="bProx">▶ Próximo desafio</button></div>
+  </section>
+
+  <section class="ecra" id="final" aria-label="Ecrã final">
+    <img class="fundo" src="../../Recursos/Cenarios/web/superficie_terrestre.webp" alt="">
+    <div class="centro">
+      <div class="msg">
+        <h2>Missão cumprida!</h2>
+        <p>«Missão cumprida! Já sabes como viajámos do oceano até às nuvens e regressámos à Terra. Mas a nossa aventura ainda não terminou!»</p>
+        <div class="estrelas" id="fEstrelas" aria-label=""></div>
+        <div class="res">
+          <div><b id="fPts">0</b>pontos (de 27)</div>
+          <div><b id="fDes">0/9</b>desafios concluídos</div>
+          <div><b id="fPrim">0</b>certos à primeira</div>
+        </div>
+        <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.5rem">
+          <button class="btn verde" id="bDenovo">↺ Jogar novamente</button>
+          <button class="btn sec" id="bMenu">Menu principal</button>
+          <a class="btn sec" href="../../index.html#aula1">⌂ Portefólio da Aula 1</a>
+        </div>
+      </div>
+    </div>
+    <div class="trio">
+      <img src="../../Recursos/Personagens/web/pingo_feliz_acenar.webp" alt="Pingo, junto a uma zona rochosa, a acenar">
+      <img src="../../Recursos/Personagens/web/gota_feliz_em_pe.webp" alt="Gota, sobre o solo">
+      <img src="../../Recursos/Personagens/web/pinguinha_alegre_saltar.webp" alt="Pinguinha, junto às raízes da árvore, a saltar de alegria">
+    </div>
+  </section>
+
+  <div class="sobre" id="sobre" role="dialog" aria-modal="true" aria-labelledby="dTit"><div class="cartao-d" id="cartao"></div></div>
+</div></main>
+</div>
+<script src="../../Recursos/Cenarios/posicoes.js"></script>
+<script>
+"use strict";
+const SPR="../../Recursos/Personagens/web/", ILU="../../Recursos/Ilustracoes/web/";
+const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NIVEIS=[
+ {nome:"Nível 1 — O poder do Sol", guia:"pingo_entusiasmado_acenar.webp", gnome:"Pingo", intro:"Vamos aquecer! Responde a três desafios sobre a evaporação e a energia do Sol."},
+ {nome:"Nível 2 — Uma nuvem de desafios", guia:"gota_curioso_pensar.webp", gnome:"Gota", intro:"Estamos nas alturas! Investiga como o arrefecimento do ar forma as nuvens."},
+ {nome:"Nível 3 — A viagem de regresso", guia:"pinguinha_alegre_saltar.webp", gnome:"Pinguinha", intro:"Hora de voltar à superfície terrestre! Mostra o que sabes sobre a precipitação."}];
+const D=[
+ {t:"mc",n:0,q:"De onde vem a principal energia que faz evaporar a água dos oceanos?",ops:["Do vento.","Do Sol.","Da Lua.","Das nuvens."],c:1,
+  pista:["Pensa na estrela que aquece a Terra durante o dia.","Durante o dia, o que aquece a superfície da água do mar?"],exp:"O Sol fornece a energia que aquece a água e favorece a evaporação."},
+ {t:"vf",n:0,q:"Na evaporação, a água passa do estado líquido para o estado gasoso.",c:true,
+  pista:["Na evaporação forma-se vapor de água. Em que estado está o vapor?","O vapor de água é um gás."],exp:"Verdadeiro: na evaporação, a água líquida passa a vapor de água, que é um gás."},
+ {t:"img",n:0,q:"Em qual destas situações a água está a passar ao estado gasoso?",ops:[["camisola_a_secar.webp","Roupa molhada a secar"],["copo_agua_fria.webp","Gotas num copo frio"],["ex1_precipitacao.webp","Chuva a cair"]],c:0,
+  pista:["Procura a situação em que a água «desaparece» para o ar.","Quando a roupa seca, para onde vai a água?"],exp:"A roupa seca porque a água evapora: passa ao estado gasoso e mistura-se com o ar."},
+ {t:"mc",n:1,q:"O que tem de acontecer ao ar húmido para que o vapor de água condense e se formem nuvens?",ops:["Tem de aquecer muito.","Tem de arrefecer.","Tem de ficar parado.","Tem de ficar mais escuro."],c:1,
+  pista:["Lá em cima, na atmosfera, o ar é mais frio…","Lembra-te das gotas que aparecem por fora de um copo com água fria."],exp:"Quando o ar húmido arrefece suficientemente, parte do vapor de água condensa e formam-se gotículas."},
+ {t:"assoc",n:1,q:"Liga cada palavra à sua descrição.",esq:["Vapor de água","Gotícula","Nuvem"],dir:["Conjunto de muitas gotículas de água e/ou cristais de gelo.","Água no estado gasoso; é invisível.","Gota de água líquida muito pequena."],c:[1,2,0],
+  pista:["Toca numa palavra e depois na descrição. O vapor de água é invisível.","As nuvens formam-se quando muitas gotículas se juntam."],exp:"Vapor de água: gás invisível. Gotícula: gota líquida muito pequena. Nuvem: muitas gotículas e/ou cristais de gelo."},
+ {t:"vf",n:1,q:"As nuvens são feitas apenas de vapor de água.",c:false,
+  pista:["Se as nuvens fossem só vapor de água, conseguiríamos vê-las? O vapor é invisível.","Lembra-te do que se forma quando o vapor condensa."],exp:"Falso: as nuvens são formadas por gotículas de água e/ou cristais de gelo. O vapor de água é invisível."},
+ {t:"multi",n:2,q:"Seleciona todas as formas de precipitação.",ops:["💧 Chuva","🥛 Gotas no exterior de um copo frio","❄️ Neve","👕 Roupa a secar","⚪ Granizo"],c:[0,2,4],
+  pista:["Precipitação é a água que cai das nuvens. Há três respostas certas.","As gotas no copo resultam da condensação; a roupa seca por evaporação."],exp:"Chuva, neve e granizo são formas de precipitação: água que cai das nuvens no estado líquido ou sólido."},
+ {t:"ord",n:2,q:"Ordena a primeira parte da viagem das três gotas.",itens:["Precipitação","Oceano","Condensação","Evaporação"],c:["Oceano","Evaporação","Condensação","Precipitação"],
+  pista:["Onde estavam as gotas no início da aventura?","Primeiro a água tem de passar a vapor; só depois se formam as nuvens."],exp:"Oceano → Evaporação → Condensação → Precipitação: o percurso inicial das nossas gotas. O ciclo da água não tem um início obrigatório."},
+ {t:"mc",n:2,q:"Porque é que as gotas de água acabam por cair das nuvens?",ops:["Porque o Sol as empurra para baixo.","Porque as nuvens se rompem.","Porque as gotículas se juntam, crescem e ficam mais pesadas.","Porque o vento as puxa sempre para o chão."],c:2,
+  pista:["O que acontece às gotículas quando se juntam umas às outras?","Gotas maiores são mais pesadas…"],exp:"As gotículas juntam-se e crescem; quando ficam suficientemente pesadas, caem: é a precipitação."}];
+// trilho (coordenadas no sistema 1600×900)
+const EST=window.JOGO_EST||[[190,700],[230,520],[330,360],[520,230],[690,170],[880,200],[1060,300],[1180,470],[1300,650]];
+let idx=0, pts=0, prim=0, feitos=0, tent=0, somOn=true;
+function caminho(){const p=EST.map(([x,y])=>[x,y]);let d=`M ${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length;i++){const [x0,y0]=p[i-1],[x1,y1]=p[i];const mx=(x0+x1)/2;d+=` Q ${x0} ${(y0+y1)/2} ${mx} ${(y0+y1)/2} T ${x1} ${y1}`}$("#trilho").setAttribute("d",d)}
+function estacoes(){
+  $("#estacoes").innerHTML=EST.map(([x,y],i)=>`<div class="est${i<feitos?" feita":""}${i===feitos?" atual":""}" style="left:${x/16}%;top:${y/9}%">${i<feitos?"✓":i+1}</div>`).join("")+
+   [["Nível 1 · O poder do Sol",EST[1],-9],["Nível 2 · Uma nuvem de desafios",EST[4],-9],["Nível 3 · A viagem de regresso",EST[7],-9]].map(([t,[x,y],o])=>`<div class="nivel-et" style="left:${x/16+(t.startsWith("Nível 3")?9:t.startsWith("Nível 1")?9:0)}%;top:${y/9+o}%">${t}</div>`).join("");
+  const k=Math.min(feitos,8), [x,y]=feitos===0?[EST[0][0]-80,EST[0][1]+40]:EST[k];
+  const f=$("#ficha"); f.style.left=(x/16)+"%"; f.style.top=(y/9)+"%";
+  $("#bProx").textContent=feitos>=9?"★ Ver resultado":"▶ "+(feitos===0?"Começar: desafio 1":"Desafio "+(feitos+1));
+}
+function hud(){$("#hDes").textContent=`${feitos}/9 desafios`;$("#hPts").textContent=`${pts} pontos`}
+function mostrar(id){$$(".ecra").forEach(e=>e.classList.toggle("ativo",e.id===id))}
+// ---------- som ----------
+let ac=null;
+function som(tipo){if(!somOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;const notas={ok:[523,659,784,1047],ko:[330,294],nivel:[392,523,659,784,1047]}[tipo];notas.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=tipo==="ko"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.1);g.gain.linearRampToValueAtTime(.12,t+i*.1+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.1+.4);o.connect(g).connect(ac.destination);o.start(t+i*.1);o.stop(t+i*.1+.45)})}catch(e){}}
+$("#bSom").onclick=()=>{somOn=!somOn;const b=$("#bSom");b.textContent=somOn?"🔊":"🔇";b.setAttribute("aria-pressed",somOn);b.title=b.ariaLabel=somOn?"Som ligado":"Som desligado"};
+$("#bEcra").onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen||(()=>{})).call(document.documentElement)?.catch?.(()=>{});else document.exitFullscreen()};
+// ---------- sobreposições ----------
+function abrirSobre(html,foco){const s=$("#sobre");$("#cartao").innerHTML=html;s.classList.add("ativo");setTimeout(()=>{(foco?$(foco):$("#cartao button"))?.focus()},50)}
+function fecharSobre(){$("#sobre").classList.remove("ativo")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#sobre").classList.contains("ativo")&&$("#cartao [data-fechar]"))fecharSobre()});
+function regras(){abrirSobre(`<div class="cab"><img src="${SPR}gota_feliz_em_pe.webp" alt=""><div class="q"><small>Instruções</small><b id="dTit">Como se joga?</b></div><button class="btn sec" data-fechar>✕</button></div><div class="corpo">
+<ul style="font-size:1.05rem;margin:0;padding-left:1.2rem"><li>A missão tem <b>3 níveis</b>, cada um com <b>3 desafios</b> (9 no total).</li><li>Cada resposta certa faz as gotas <b>avançar</b> no caminho do mapa.</li><li>Se errares, recebes uma <b>pista</b> e podes tentar outra vez. Ninguém é eliminado!</li><li>Pontos: <b>3</b> à primeira tentativa, <b>2</b> à segunda, <b>1</b> a partir da terceira.</li><li>Usa o rato, o dedo ou o teclado (<kbd>Tab</kbd> e <kbd>Enter</kbd>).</li></ul>
+<div style="text-align:right;margin-top:1rem"><button class="btn" data-fechar>Percebi!</button></div></div>`);$$("[data-fechar]").forEach(b=>b.onclick=fecharSobre)}
+$("#bRegras").onclick=regras;
+$("#bComecar").onclick=()=>{reiniciar();mostrar("mapa");estacoes();setTimeout(()=>nivel(0),500)};
+$("#bProx").onclick=()=>{ if(feitos>=9){final();return} if(feitos%3===0 && !nivelVisto[feitos/3]) nivel(feitos/3); else desafio(feitos) };
+const nivelVisto=[false,false,false];
+function nivel(n){nivelVisto[n]=true;const N=NIVEIS[n];som("nivel");abrirSobre(`<div class="corpo" style="text-align:center"><img src="${SPR}${N.guia}" alt="${N.gnome}" style="width:150px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))"><h2 id="dTit" style="font-size:2rem">${N.nome}</h2><p style="font-size:1.15rem;font-weight:700">${N.gnome}: «${N.intro}»</p><button class="btn verde" id="bIr">▶ Vamos!</button></div>`,"#bIr");$("#bIr").onclick=()=>desafio(feitos)}
+// ---------- desafios ----------
+let resp=null;
+function desafio(i){
+  idx=i; tent=0; const d=D[i]; const N=NIVEIS[d.n]; resp=null;
+  let corpo="";
+  if(d.t==="mc") corpo=`<div class="ops">${d.ops.map((o,k)=>`<button class="op" data-k="${k}"><span class="l">${"ABCD"[k]}</span>${o}</button>`).join("")}</div>`;
+  if(d.t==="vf") corpo=`<div class="ops duas"><button class="op vf" data-k="1">✔ Verdadeiro</button><button class="op vf" data-k="0">✘ Falso</button></div>`;
+  if(d.t==="img") corpo=`<div class="imgs">${d.ops.map((o,k)=>`<button class="op" data-k="${k}"><img src="${ILU}${o[0]}" alt="${o[1]}">${o[1]}</button>`).join("")}</div>`;
+  if(d.t==="multi") corpo=`<div class="ops">${d.ops.map((o,k)=>`<button class="op" data-k="${k}" aria-pressed="false">${o}</button>`).join("")}</div>`;
+  if(d.t==="assoc") corpo=`<div class="assoc"><div class="col">${d.esq.map((o,k)=>`<button class="op" data-e="${k}">${o}</button>`).join("")}</div><div class="col">${d.dir.map((o,k)=>`<button class="op" data-d="${k}">${o}</button>`).join("")}</div></div>`;
+  if(d.t==="ord") corpo=`<ol class="lista-ord" id="lo"></ol>`;
+  const precisaVer=["multi","assoc","ord"].includes(d.t);
+  abrirSobre(`<div class="cab"><img src="${SPR}${N.guia}" alt="${N.gnome}"><div class="q"><small>${N.nome} · Desafio ${i+1} de 9</small><b>${["Escolha múltipla","Verdadeiro ou falso","Identificação de imagens","Escolha múltipla","Associação","Verdadeiro ou falso","Seleção múltipla","Ordenação","Escolha múltipla"][i]}</b></div><span class="tentativas" id="tTent"></span></div>
+   <div class="corpo"><h2 id="dTit">${d.q}</h2>${corpo}<div id="fbD" aria-live="polite"></div></div>
+   <div class="rodape-d"><button class="btn sec" id="bMapa">← Voltar ao mapa</button>${precisaVer?'<button class="btn verde" id="bVer">✓ Verificar</button>':""}</div>`);
+  $("#bMapa").onclick=fecharSobre;
+  if(d.t==="mc"||d.t==="vf"||d.t==="img") $$("#cartao .op").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const ok=d.t==="vf"?(k===1)===d.c:k===d.c;avaliar(ok,b)});
+  if(d.t==="multi"){ $$("#cartao .op").forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");b.classList.remove("ok","ko")});
+    $("#bVer").onclick=()=>{const sel=$$("#cartao .op").filter(b=>b.getAttribute("aria-pressed")==="true").map(b=>+b.dataset.k);const ok=sel.length===3&&d.c.every(c=>sel.includes(c));if(ok)$$("#cartao .op").forEach(b=>{if(d.c.includes(+b.dataset.k))b.classList.add("ok")});avaliar(ok)} }
+  if(d.t==="assoc"){ let pares={}, selE=null;
+    const pinta=()=>{ $$("#cartao .op").forEach(b=>b.classList.remove("par0","par1","par2","sel","ok","ko")); Object.entries(pares).forEach(([e,dd],n)=>{$(`#cartao [data-e="${e}"]`).classList.add("par"+e);$(`#cartao [data-d="${dd}"]`).classList.add("par"+e)}); if(selE!==null)$(`#cartao [data-e="${selE}"]`).classList.add("sel") };
+    $$("#cartao [data-e]").forEach(b=>b.onclick=()=>{selE=+b.dataset.e;pinta()});
+    $$("#cartao [data-d]").forEach(b=>b.onclick=()=>{ if(selE===null){$("#fbD").innerHTML=`<div class="pista">👆 Primeiro toca numa palavra da coluna da esquerda.</div>`;return} const dd=+b.dataset.d; for(const k in pares) if(pares[k]===dd) delete pares[k]; pares[selE]=dd; selE=null; pinta(); $("#fbD").innerHTML="" });
+    $("#bVer").onclick=()=>{ if(Object.keys(pares).length<3){$("#fbD").innerHTML=`<div class="pista">Liga as três palavras antes de verificar.</div>`;return} const ok=d.c.every((c,k)=>pares[k]===c); avaliar(ok) } }
+  if(d.t==="ord"){ let ordem=[...d.itens];
+    const des=()=>{$("#lo").innerHTML=ordem.map((o,k)=>`<li><span class="esp">${o}</span><button aria-label="Subir ${o}" data-u="${k}" ${k===0?"disabled":""}>▲</button><button aria-label="Descer ${o}" data-dn="${k}" ${k===ordem.length-1?"disabled":""}>▼</button></li>`).join("");
+      $$("#lo [data-u]").forEach(b=>b.onclick=()=>{const k=+b.dataset.u;[ordem[k-1],ordem[k]]=[ordem[k],ordem[k-1]];des();$(`#lo [data-u="${k-1}"]`)?.focus()||$(`#lo [data-dn="${k-1}"]`)?.focus()});
+      $$("#lo [data-dn]").forEach(b=>b.onclick=()=>{const k=+b.dataset.dn;[ordem[k+1],ordem[k]]=[ordem[k],ordem[k+1]];des();$(`#lo [data-dn="${k+1}"]`)?.focus()||$(`#lo [data-u="${k+1}"]`)?.focus()}) };
+    des(); $("#bVer").onclick=()=>{ const ok=ordem.every((o,k)=>o===d.c[k]); $$("#lo li").forEach((li,k)=>li.classList.add(ordem[k]===d.c[k]?"ok":"ko")); avaliar(ok); if(!ok) setTimeout(()=>$$("#lo li").forEach(li=>li.classList.remove("ok","ko")),2500) } }
+}
+function avaliar(ok,b){
+  const d=D[idx];
+  if(ok){
+    const ganho=tent===0?3:tent===1?2:1; pts+=ganho; if(tent===0)prim++; feitos=idx+1; hud(); som("ok");
+    if(b) b.classList.add("ok");
+    $$("#cartao .op").forEach(x=>x.disabled=true); $("#bVer")&&($("#bVer").disabled=true);
+    $("#fbD").innerHTML=`<div class="feedback ok">✓ Certo! +${ganho} ponto${ganho>1?"s":""}. ${d.exp}</div><div style="text-align:right;margin-top:.8rem"><button class="btn verde" id="bAvanca">${feitos>=9?"★ Terminar a missão":"Avançar no caminho →"}</button></div>`;
+    $("#bAvanca").focus();
+    $("#bAvanca").onclick=()=>{ fecharSobre(); estacoes(); setTimeout(()=>{ if(feitos>=9) final(); else if(feitos%3===0) nivel(feitos/3); }, 1300) };
+  } else {
+    tent++; som("ko"); if(b){b.classList.add("ko");b.disabled=true}
+    $("#tTent").textContent=`Tentativa ${tent+1}`;
+    const p=d.pista[Math.min(tent-1,d.pista.length-1)];
+    let extra = tent>=3 ? `<div style="margin-top:.6rem"><button class="btn sec" id="bSolucao">Ver a resposta e continuar</button></div>`:"";
+    $("#fbD").innerHTML=`<div class="pista"><img src="${SPR}${NIVEIS[d.n].guia}" alt="" style="width:44px">Ainda não. Pista: ${p} Tenta outra vez!</div>${extra}`;
+    if($("#bSolucao")) $("#bSolucao").onclick=()=>{ feitos=idx+1; hud(); $("#fbD").innerHTML=`<div class="feedback ok">Resposta: ${d.exp}</div><div style="text-align:right;margin-top:.8rem"><button class="btn verde" id="bAvanca">${feitos>=9?"★ Terminar a missão":"Avançar no caminho →"}</button></div>`; $$("#cartao .op").forEach(x=>x.disabled=true); $("#bVer")&&($("#bVer").disabled=true); $("#bAvanca").onclick=()=>{fecharSobre();estacoes();setTimeout(()=>{if(feitos>=9)final();else if(feitos%3===0)nivel(feitos/3)},1300)} };
+  }
+}
+function final(){
+  fecharSobre(); mostrar("final"); som("nivel");
+  $("#fPts").textContent=pts; $("#fDes").textContent=`${feitos}/9`; $("#fPrim").textContent=prim;
+  const e=pts>=24?3:pts>=17?2:1; $("#fEstrelas").textContent="★".repeat(e)+"☆".repeat(3-e); $("#fEstrelas").setAttribute("aria-label",`${e} de 3 estrelas`);
+}
+function reiniciar(){idx=0;pts=0;prim=0;feitos=0;tent=0;nivelVisto.fill(false);hud();estacoes()}
+$("#bDenovo").onclick=()=>{reiniciar();mostrar("mapa");setTimeout(()=>nivel(0),500)};
+$("#bMenu").onclick=()=>{reiniciar();mostrar("inicio")};
+caminho(); estacoes(); hud();
+</script>
+</body>
+</html>

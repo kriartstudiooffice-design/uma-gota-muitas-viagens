@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O início da aventura — Vídeo de motivação | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<style>
+html,body{min-height:100%}
+body{background:radial-gradient(ellipse at top,#1d5a93 0%,#0B3B66 55%,#072743 100%);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:.8rem 1rem 1.4rem}
+.barra{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;flex-wrap:wrap}
+.barra .t{margin-right:auto;line-height:1.05}
+.barra .t small{display:block;font-weight:700;color:#a9cdeb;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .t strong{font-family:var(--f-titulo);font-size:1.4rem}
+.player{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);background:#000;aspect-ratio:16/9}
+video{width:100%;height:100%;display:block}
+video::cue{font-family:Nunito,system-ui,sans-serif;font-size:clamp(14px,2.1vw,26px);background:rgba(8,32,56,.82);color:#fff;line-height:1.35}
+.ctrl{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.7rem}
+.ctrl .btn{font-size:.95rem}
+.ctrl label{display:flex;align-items:center;gap:.4rem;font-weight:700;background:rgba(255,255,255,.1);border-radius:999px;padding:.35rem .8rem}
+.ctrl input[type=range]{accent-color:#5FB4F0;width:120px}
+.cap{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-top:.8rem}
+@media (max-width:760px){.cap{grid-template-columns:repeat(2,1fr)}}
+.cap button{border:0;border-radius:12px;padding:.5rem .6rem;text-align:left;background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-weight:700;font-size:.86rem;line-height:1.2}
+.cap button b{display:block;font-family:var(--f-titulo);color:#9fd3f5;font-size:.82rem}
+.cap button.at{background:#fff;color:var(--oceano)}
+.cap button.at b{color:var(--pingo)}
+.trans{margin-top:1rem;background:#fff;color:var(--texto);border-radius:18px;padding:1rem 1.2rem;display:none;max-height:340px;overflow:auto}
+.trans.vis{display:block}
+.trans p{margin:.25rem 0}
+.trans .q{font-weight:800;font-family:var(--f-titulo);color:var(--oceano);margin-top:.7rem}
+.pergunta{margin-top:1rem;background:rgba(255,255,255,.1);border-radius:16px;padding:.8rem 1rem;display:flex;gap:.8rem;align-items:center}
+.pergunta img{width:70px}
+.pergunta p{margin:0;font-weight:700}
+.nota{color:#a9cdeb;font-size:.85rem;margin-top:.6rem}
+a.btn{text-decoration:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="barra">
+    <a class="btn sec btn-ico" href="../../index.html#aula1" title="Voltar ao portefólio" aria-label="Voltar ao portefólio da Aula 1">⌂</a>
+    <div class="t"><small>Aula 1 · Motivação · 5 minutos</small><strong>Vídeo: O início da aventura</strong></div>
+    <a class="btn sec" href="../02_Desenvolvimento/index.html">Seguinte: explorar a paisagem →</a>
+  </div>
+  <div class="player">
+    <video id="v" controls preload="metadata" playsinline poster="poster.jpg">
+      <source src="video.mp4" type="video/mp4">
+      <track kind="subtitles" srclang="pt-PT" label="Português (Portugal)" default>
+      O seu navegador não consegue reproduzir este vídeo. Pode descarregá-lo: <a href="video.mp4">video.mp4</a>.
+    </video>
+  </div>
+  <div class="ctrl">
+    <button class="btn" id="bPlay">▶ Reproduzir</button>
+    <button class="btn sec" id="bLeg" aria-pressed="true">CC Legendas: ligadas</button>
+    <label for="vol">🔊 Volume <input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
+    <button class="btn sec" id="bTrans" aria-expanded="false" aria-controls="trans">📄 Transcrição</button>
+    <button class="btn sec" id="bEcra">⛶ Ecrã inteiro</button>
+    <a class="btn sec" href="guiao.pdf" target="_blank" rel="noopener">Guião (PDF)</a>
+  </div>
+  <nav class="cap" id="cap" aria-label="Cenas do vídeo"></nav>
+  <div class="trans" id="trans" role="region" aria-label="Transcrição do vídeo"></div>
+  <div class="pergunta">
+    <img src="../../Recursos/Personagens/web/gota_pensativo_pensar.webp" alt="Gota, pensativa">
+    <p>Questão-problema: <span style="color:#9fd3f5">Como consegue uma gota de água viajar do oceano até às nuvens e regressar à superfície terrestre?</span></p>
+  </div>
+  <p class="nota">Vídeo original (2 min 10 s, 1920×1080). Narração e vozes geradas por síntese de voz em português europeu; música e efeitos originais. As imagens das personagens no estado gasoso são representações ilustrativas: o vapor de água é invisível.</p>
+</div>
+<script id="vttData" type="text/plain">WEBVTT
+Kind: subtitles
+Language: pt-PT
+
+1
+00:00:00.900 --> 00:00:04.882 line:85%
+Uma gota, muitas viagens. O início da
+aventura.
+
+2
+00:00:06.500 --> 00:00:09.728 line:85%
+Pingo: Já imaginaram como seria conhecer o
+mundo para além deste oceano?
+
+3
+00:00:10.400 --> 00:00:13.337 line:85%
+Gota: Mas como é que uma pequena gota de água
+pode sair daqui?
+
+4
+00:00:14.000 --> 00:00:16.798 line:85%
+Pinguinha: Talvez a natureza tenha uma
+surpresa para nós!
+
+5
+00:00:21.500 --> 00:00:25.126 line:85%
+O Sol fornece energia à água dos oceanos, dos
+rios e dos lagos.
+
+6
+00:00:25.126 --> 00:00:28.350 line:85%
+Parte dessa água líquida transforma-se em
+vapor de água.
+
+7
+00:00:31.100 --> 00:00:34.002 line:85%
+Pingo: Estou a transformar-me! O que estará a
+acontecer?
+
+8
+00:00:40.500 --> 00:00:44.451 line:85%
+A passagem da água do estado líquido ao estado
+gasoso chama-se evaporação.
+
+9
+00:00:44.451 --> 00:00:48.348 line:85%
+O vapor de água mistura-se com o ar e pode ser
+transportado na atmosfera.
+
+10
+00:00:49.700 --> 00:00:51.476 line:85%
+O vapor de água é invisível.
+
+11
+00:00:51.476 --> 00:00:56.550 line:85%
+Aqui, as gotas aparecem desenhadas apenas para
+podermos acompanhar a sua viagem.
+
+12
+00:01:00.500 --> 00:01:06.864 line:85%
+Quando o ar húmido arrefece suficientemente, parte do
+vapor de água transforma-se em pequenas gotículas de
+água líquida.
+
+13
+00:01:06.864 --> 00:01:08.720 line:85%
+Este processo chama-se condensação.
+
+14
+00:01:09.500 --> 00:01:13.134 line:85%
+Gota: Voltámos ao estado líquido! E agora
+estamos numa nuvem!
+
+15
+00:01:13.700 --> 00:01:15.894 line:85%
+Pinguinha: Olhem quantas gotas estão aqui
+connosco!
+
+16
+00:01:16.700 --> 00:01:22.017 line:85%
+As nuvens são formadas por muitas gotículas de água e,
+por vezes, por pequenos cristais de gelo.
+
+17
+00:01:25.500 --> 00:01:30.708 line:85%
+Quando as gotas de água crescem suficientemente, podem
+cair em direção à superfície terrestre.
+
+18
+00:01:30.708 --> 00:01:32.814 line:85%
+A este fenómeno chamamos precipitação.
+
+19
+00:01:34.100 --> 00:01:37.467 line:85%
+Pingo: Preparem-se! A nossa aventura está
+prestes a continuar!
+
+20
+00:01:52.500 --> 00:01:54.741 line:85%
+Pinguinha: Será que vamos continuar todas
+juntas?
+
+21
+00:01:55.500 --> 00:01:58.571 line:85%
+Gota: Ou será que cada uma de nós vai
+descobrir um caminho diferente?
+
+22
+00:02:00.100 --> 00:02:03.049 line:85%
+Será que todas as gotas de água seguem o mesmo
+caminho?
+
+23
+00:02:05.100 --> 00:02:06.702 line:85%
+A aventura continua!
+
+</script>
+<template id="transcricao"><p class='q'>Cena 1 — A vida no oceano (0:00)</p>
+<p><b>Narrador:</b> Uma gota, muitas viagens. O início da aventura.</p>
+<p><b>Pingo:</b> Já imaginaram como seria conhecer o mundo para além deste oceano?</p>
+<p><b>Gota:</b> Mas como é que uma pequena gota de água pode sair daqui?</p>
+<p><b>Pinguinha:</b> Talvez a natureza tenha uma surpresa para nós!</p>
+<p class='q'>Cena 2 — O Sol entra em ação (0:20)</p>
+<p><b>Narrador:</b> O Sol fornece energia à água dos oceanos, dos rios e dos lagos. Parte dessa água líquida transforma-se em vapor de água.</p>
+<p><b>Pingo:</b> Estou a transformar-me! O que estará a acontecer?</p>
+<p class='q'>Cena 3 — A subida para a atmosfera (0:39)</p>
+<p><b>Narrador:</b> A passagem da água do estado líquido ao estado gasoso chama-se evaporação. O vapor de água mistura-se com o ar e pode ser transportado na atmosfera.</p>
+<p><b>Narrador:</b> O vapor de água é invisível. Aqui, as gotas aparecem desenhadas apenas para podermos acompanhar a sua viagem.</p>
+<p class='q'>Cena 4 — A formação das nuvens (0:59)</p>
+<p><b>Narrador:</b> Quando o ar húmido arrefece suficientemente, parte do vapor de água transforma-se em pequenas gotículas de água líquida. Este processo chama-se condensação.</p>
+<p><b>Gota:</b> Voltámos ao estado líquido! E agora estamos numa nuvem!</p>
+<p><b>Pinguinha:</b> Olhem quantas gotas estão aqui connosco!</p>
+<p><b>Narrador:</b> As nuvens são formadas por muitas gotículas de água e, por vezes, por pequenos cristais de gelo.</p>
+<p class='q'>Cena 5 — A precipitação (1:24)</p>
+<p><b>Narrador:</b> Quando as gotas de água crescem suficientemente, podem cair em direção à superfície terrestre. A este fenómeno chamamos precipitação.</p>
+<p><b>Pingo:</b> Preparem-se! A nossa aventura está prestes a continuar!</p>
+<p class='q'>Cena 6 — Um destino desconhecido (1:46)</p>
+<p><b>Pinguinha:</b> Será que vamos continuar todas juntas?</p>
+<p><b>Gota:</b> Ou será que cada uma de nós vai descobrir um caminho diferente?</p>
+<p><b>Narrador:</b> Será que todas as gotas de água seguem o mesmo caminho?</p>
+<p><b>Narrador:</b> A aventura continua!</p></template>
+<script>
+"use strict";
+const v=document.getElementById("v"), $=s=>document.querySelector(s);
+// legendas a partir do próprio ficheiro (funciona também quando a página é aberta localmente, em file://)
+(function(){const tr=v.querySelector("track");try{tr.src=URL.createObjectURL(new Blob([document.getElementById("vttData").textContent],{type:"text/vtt"}))}catch(e){tr.src="legendas.vtt"}; v.textTracks[0]&&(v.textTracks[0].mode="showing")})();
+const CENAS=[[0,"Cena 1","A vida no oceano"],[20.5,"Cena 2","O Sol entra em ação"],[39.5,"Cena 3","A subida para a atmosfera"],[59.5,"Cena 4","A formação das nuvens"],[84.5,"Cena 5","A precipitação"],[106.5,"Cena 6","Um destino desconhecido"]];
+$("#cap").innerHTML=CENAS.map((c,i)=>`<button data-t="${c[0]}"><b>${c[1]} · ${fmt(c[0])}</b>${c[2]}</button>`).join("");
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+document.querySelectorAll("#cap button").forEach(b=>b.onclick=()=>{v.currentTime=+b.dataset.t+0.05;v.play()});
+v.addEventListener("timeupdate",()=>{let k=0;CENAS.forEach((c,i)=>{if(v.currentTime>=c[0])k=i});document.querySelectorAll("#cap button").forEach((b,i)=>b.classList.toggle("at",i===k))});
+$("#bPlay").onclick=()=>v.paused?v.play():v.pause();
+v.addEventListener("play",()=>$("#bPlay").textContent="❚❚ Pausa"); v.addEventListener("pause",()=>$("#bPlay").textContent="▶ Reproduzir");
+$("#vol").oninput=e=>v.volume=+e.target.value;
+$("#bLeg").onclick=()=>{const tr=v.textTracks[0];const on=tr.mode!=="showing";tr.mode=on?"showing":"hidden";$("#bLeg").textContent="CC Legendas: "+(on?"ligadas":"desligadas");$("#bLeg").setAttribute("aria-pressed",on)};
+$("#bEcra").onclick=()=>{const p=document.querySelector(".player");(p.requestFullscreen||p.webkitRequestFullscreen||v.webkitEnterFullscreen).call(p.requestFullscreen?p:v)};
+$("#bTrans").onclick=async()=>{const t=$("#trans");const on=!t.classList.contains("vis");t.classList.toggle("vis",on);$("#bTrans").setAttribute("aria-expanded",on);if(on&&!t.dataset.ok){t.innerHTML=TRANS;t.dataset.ok=1}};
+const TRANS=document.getElementById("transcricao").innerHTML;
+</script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explora a viagem da água — Paisagem interativa | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#0B3B66}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header.barra{display:flex;align-items:center;gap:.8rem;padding:.55rem .9rem;background:rgba(255,255,255,.94);box-shadow:0 2px 12px rgba(0,0,0,.15);z-index:5;flex-wrap:wrap}
+header .tit{display:flex;flex-direction:column;line-height:1.05;margin-right:auto}
+header .tit small{font-weight:700;color:var(--texto-suave);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+header .tit strong{font-family:var(--f-titulo);font-size:1.35rem;color:var(--oceano)}
+.progresso{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;color:var(--oceano);background:var(--nevoa);border-radius:999px;padding:.3rem .8rem .3rem .5rem}
+.progresso .gotas{display:flex;gap:4px}
+.progresso .g{width:20px;height:26px}
+.progresso .g path{fill:#cfdbe6;transition:fill .4s}
+.progresso .g.feito path{fill:var(--pingo)}
+.ferr{display:flex;gap:.4rem}
+.ferr .btn-ico{width:42px;height:42px;font-size:1.05rem}
+.ferr .btn.ativo{background:var(--gota);color:#fff;box-shadow:0 4px 0 #0a7068}
+main{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#palco{position:relative;aspect-ratio:16/9;width:min(100vw,calc((100vh - 64px)*16/9));max-height:calc(100vh - 64px);container-type:inline-size}
+#palco img.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+.sol{position:absolute;left:var(--sx);top:var(--sy);width:13cqw;height:13cqw;transform:translate(-50%,-50%);pointer-events:none}
+.sol::before{content:"";position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.75) 0%,rgba(255,226,140,.35) 30%,rgba(255,220,120,0) 65%);animation:pulsar 5s ease-in-out infinite}
+.sol::after{content:"";position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffbe6 0%,#ffe48a 45%,#f5bf3c 100%);box-shadow:0 0 40px 12px rgba(255,214,102,.6)}
+@keyframes pulsar{50%{transform:scale(1.08);opacity:.85}}
+.chuva{position:absolute;left:var(--rx);top:var(--ry);width:var(--rw);height:var(--rh);overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 75%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 75%,transparent)}
+.chuva i{position:absolute;top:-20%;width:2px;height:7%;border-radius:2px;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(220,236,255,.9));animation:cair linear infinite}
+
+.nuvemsombra{position:absolute;pointer-events:none}
+.seta{position:absolute;pointer-events:none;opacity:0;transition:opacity 1s}
+.seta.vis{opacity:1}
+.seta svg{width:100%;height:100%;overflow:visible}
+.seta .rot{position:absolute;white-space:nowrap;font-family:var(--f-titulo);font-weight:800;font-size:1.5cqw;color:#fff;background:rgba(11,59,102,.78);padding:.15em .6em;border-radius:999px}
+.hot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:5.2cqw;height:5.2cqw;min-width:44px;min-height:44px;border-radius:50%;border:4px solid #fff;background:var(--pingo);color:#fff;font-family:var(--f-titulo);font-weight:800;font-size:max(18px,2.3cqw);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;z-index:2}
+.hot::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid rgba(255,255,255,.85);animation:onda 2.2s ease-out infinite}
+@keyframes onda{from{transform:scale(.7);opacity:1}to{transform:scale(1.5);opacity:0}}
+.hot .nome{position:absolute;top:115%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--oceano);font-size:max(13px,1.25cqw);padding:.15em .7em;border-radius:999px;box-shadow:var(--sombra-leve)}
+.hot.feito{background:var(--folha)}
+.hot.feito::before{animation:none;opacity:0}
+.hot.feito .num::after{content:" ✓"}
+.lbl{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-family:var(--f-titulo);font-weight:700;font-size:max(12px,1.3cqw);background:rgba(255,255,255,.92);color:var(--oceano);padding:.1em .65em;border-radius:8px;box-shadow:var(--sombra-leve);pointer-events:none;opacity:0;transition:opacity .4s}
+#palco.nomes .lbl{opacity:1}
+.aviso-desafio{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);z-index:3}
+.aviso-desafio .btn{font-size:max(15px,1.6cqw);padding:.7em 1.4em;animation:saltar 1.6s ease-in-out infinite}
+@keyframes saltar{50%{transform:translateY(-6px)}}
+.guia{position:absolute;left:1.5%;bottom:3%;display:flex;align-items:flex-end;gap:.4rem;max-width:42%;z-index:2}
+.guia img{width:9cqw;min-width:70px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.guia .balao{font-size:max(13px,1.25cqw);margin-bottom:5cqw}
+/* janelas */
+dialog{border:0;padding:0;border-radius:22px;max-width:min(1100px,96vw);width:96vw;max-height:94vh;box-shadow:0 30px 80px rgba(0,0,0,.45);background:var(--nevoa);color:var(--texto)}
+dialog::backdrop{background:rgba(8,32,56,.62);backdrop-filter:blur(3px)}
+.jan{display:flex;flex-direction:column;max-height:94vh}
+.jan-cab{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.2rem;background:#fff;border-bottom:1px solid #dbe7f0}
+.jan-cab .n{width:44px;height:44px;border-radius:50%;background:var(--pingo);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--f-titulo);font-weight:800;font-size:1.4rem;flex:none}
+.jan-cab h2{margin:0;font-size:1.6rem;flex:1}
+.jan-corpo{overflow:auto;padding:1rem 1.2rem;display:grid;grid-template-columns:1.05fr 1fr;gap:1rem}
+.jan-rod{display:flex;justify-content:space-between;gap:.6rem;padding:.7rem 1.2rem;background:#fff;border-top:1px solid #dbe7f0;flex-wrap:wrap}
+@media (max-width:820px){.jan-corpo{grid-template-columns:1fr}}
+.anim{background:#fff;border-radius:16px;box-shadow:var(--sombra-leve);padding:.7rem}
+.anim canvas{width:100%;height:auto;display:block;border-radius:12px;background:#eaf5fc;touch-action:none}
+.ctrl{display:flex;align-items:center;gap:.7rem;margin-top:.6rem;flex-wrap:wrap;font-weight:700}
+.ctrl input[type=range]{flex:1;min-width:160px;accent-color:var(--sol)}
+.ctrl .tipos{display:flex;gap:.4rem;flex-wrap:wrap}
+.ctrl .tipos button{border:2px solid #cfe0ec;background:#fff;border-radius:999px;padding:.35em .9em;font-weight:800;cursor:pointer}
+.ctrl .tipos button[aria-pressed=true]{background:var(--pingo);border-color:var(--pingo);color:#fff}
+.estados{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.7rem;flex-wrap:wrap}
+.est{border-radius:12px;padding:.45rem .7rem;text-align:center;background:var(--nevoa);border:2px solid #d7e5ef;min-width:92px}
+.est b{display:block;font-family:var(--f-titulo);font-size:1.05rem;color:var(--oceano)}
+.est span{font-size:.8rem;color:var(--texto-suave)}
+.est.on{border-color:var(--pingo);background:#e6efff}
+.flecha{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.8rem;color:var(--pingo)}
+.flecha .ar{font-size:1.6rem;line-height:1}
+.flecha.off{color:#b8c7d3}
+.exp p{margin:.2rem 0 .6rem;font-size:1.05rem}
+.exp .ouvir{margin-bottom:.6rem}
+.persona{display:flex;gap:.6rem;align-items:flex-end;margin:.4rem 0 .8rem}
+.persona img{width:96px;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.persona .balao{flex:1;font-size:.98rem}
+.persona .balao b{font-family:var(--f-titulo);display:block;color:var(--gota)}
+.pergunta{background:#fff;border-radius:16px;padding:.9rem 1rem;box-shadow:var(--sombra-leve)}
+.pergunta h3{font-size:1.15rem;margin-bottom:.6rem}
+.opcoes{display:grid;gap:.45rem}
+.op{display:flex;align-items:center;gap:.6rem;text-align:left;border:2px solid #d2e1ec;background:#fff;border-radius:12px;padding:.55rem .75rem;cursor:pointer;font-weight:700;font-size:1rem;transition:border-color .2s,background .2s}
+.op:hover{border-color:var(--pinguinha)}
+.op .l{width:30px;height:30px;border-radius:50%;background:var(--nevoa);display:flex;align-items:center;justify-content:center;font-family:var(--f-titulo);font-weight:800;flex:none}
+.op.certa{border-color:var(--certo);background:var(--certo-fundo)}
+.op.certa .l{background:var(--certo);color:#fff}
+.op.errada{border-color:var(--tentar);background:var(--tentar-fundo)}
+.op.errada .l{background:var(--tentar);color:#fff}
+.nota-ilustrativa{margin-top:.4rem}
+/* desafio final */
+.ordem{padding:1rem 1.2rem;overflow:auto}
+.ordem .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:.6rem 0 1rem}
+.slot{min-height:96px;border:3px dashed #a9c3d6;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;position:relative;padding:.3rem}
+.slot .pos{position:absolute;top:6px;left:10px;font-family:var(--f-titulo);font-weight:800;color:#8fb0c6}
+.slot.alvo{border-color:var(--pingo);background:#eaf2ff}
+.slot.ok{border-style:solid;border-color:var(--certo);background:var(--certo-fundo)}
+.slot.ko{border-style:solid;border-color:var(--tentar);background:var(--tentar-fundo)}
+.cartas{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;min-height:70px}
+.carta{user-select:none;touch-action:none;cursor:grab;background:#fff;border:2px solid #cfe0ec;border-radius:14px;padding:.55rem 1rem;font-family:var(--f-titulo);font-weight:800;font-size:1.15rem;color:var(--oceano);box-shadow:var(--sombra-leve);display:flex;align-items:center;gap:.5rem}
+.carta.sel{border-color:var(--sol);box-shadow:0 0 0 4px rgba(233,164,31,.35)}
+.carta.arrastar{position:fixed;z-index:1000;pointer-events:none;transform:rotate(-3deg) scale(1.05)}
+.carta .ic{font-size:1.4rem}
+.ordem .setas{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;text-align:center;font-weight:800;color:var(--pingo)}
+@media (max-width:700px){.ordem .slots{grid-template-columns:repeat(2,1fr)}}
+.fim{padding:1.4rem;text-align:center}
+.fim .trio{display:flex;justify-content:center;gap:.5rem;margin:.5rem 0}
+.fim .trio img{width:130px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.fim p{font-size:1.15rem;max-width:640px;margin:.4rem auto}
+.ajuda{padding:1.2rem 1.4rem;overflow:auto}
+.ajuda li{margin:.35rem 0}
+.ajuda kbd{background:#fff;border:1px solid #cbd9e4;border-radius:6px;padding:0 .4em;font-family:inherit;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="barra">
+  <a class="btn sec btn-ico" href="../../index.html#aula1" title="Voltar ao portefólio" aria-label="Voltar ao portefólio da Aula 1">⌂</a>
+  <div class="tit"><small>Aula 1 · Desenvolvimento</small><strong>Explora a viagem da água</strong></div>
+  <div class="progresso" role="status" aria-live="polite">
+    <span class="gotas" aria-hidden="true">
+      <svg class="g" viewBox="0 0 20 26"><path d="M10 1C10 1 2 11 2 16.5A8 8 0 0 0 18 16.5C18 11 10 1 10 1Z"/></svg>
+      <svg class="g" viewBox="0 0 20 26"><path d="M10 1C10 1 2 11 2 16.5A8 8 0 0 0 18 16.5C18 11 10 1 10 1Z"/></svg>
+      <svg class="g" viewBox="0 0 20 26"><path d="M10 1C10 1 2 11 2 16.5A8 8 0 0 0 18 16.5C18 11 10 1 10 1Z"/></svg>
+    </span>
+    <span id="progTxt">0 de 3 processos explorados</span>
+  </div>
+  <div class="ferr">
+    <button class="btn sec btn-ico" id="bNomes" aria-pressed="false" title="Mostrar/ocultar nomes dos elementos da paisagem" aria-label="Mostrar nomes dos elementos da paisagem">Aa</button>
+    <button class="btn sec btn-ico ativo" id="bNarr" aria-pressed="true" title="Narração ligada (clique para desligar)" aria-label="Narração ligada">🔊</button>
+    <button class="btn sec btn-ico" id="bAjuda" title="Ajuda" aria-label="Ajuda">?</button>
+    <button class="btn sec btn-ico" id="bEcra" title="Ecrã inteiro" aria-label="Ecrã inteiro">⛶</button>
+    <button class="btn sec btn-ico" id="bReset" title="Recomeçar a exploração" aria-label="Recomeçar a exploração">↺</button>
+  </div>
+</header>
+<main>
+  <div id="palco">
+    <img class="fundo" src="../../Recursos/Cenarios/web/paisagem_ciclo_agua.webp" alt="Paisagem ilustrada com o Sol, o oceano à esquerda, um vale com árvores atravessado por um rio, montanhas à direita e nuvens no céu; sobre as montanhas, uma nuvem cinzenta deixa cair chuva.">
+    <div class="sol" aria-hidden="true"></div>
+    <div class="chuva" aria-hidden="true"></div>
+    <div class="seta" id="setaEvap" aria-hidden="true"></div>
+    <div class="seta" id="setaCond" aria-hidden="true"></div>
+    <div class="seta" id="setaPrec" aria-hidden="true"></div>
+    <span class="lbl" data-k="sol">Sol</span>
+    <span class="lbl" data-k="oceano">Oceano</span>
+    <span class="lbl" data-k="atmosfera">Atmosfera</span>
+    <span class="lbl" data-k="nuvens">Nuvens</span>
+    <span class="lbl" data-k="montanhas">Montanhas</span>
+    <span class="lbl" data-k="rio">Rio</span>
+    <span class="lbl" data-k="vegetacao">Vegetação</span>
+    <span class="lbl" data-k="precipitacao">Precipitação</span>
+    <button class="hot" data-p="1" aria-label="Ponto 1: Evaporação"><span class="num">1</span><span class="nome">Evaporação</span></button>
+    <button class="hot" data-p="2" aria-label="Ponto 2: Condensação"><span class="num">2</span><span class="nome">Condensação</span></button>
+    <button class="hot" data-p="3" aria-label="Ponto 3: Precipitação"><span class="num">3</span><span class="nome">Precipitação</span></button>
+    <div class="guia" id="guia">
+      <img src="../../Recursos/Personagens/web/pingo_feliz_acenar.webp" alt="Pingo, uma gota de água azul, a acenar">
+      <div class="balao" id="guiaTxt">Olá! Toca nos pontos numerados para descobrires como viajámos do oceano até às nuvens.</div>
+    </div>
+    <div class="aviso-desafio" id="avisoDesafio" hidden><button class="btn verde" id="bDesafio">★ Desafio final desbloqueado!</button></div>
+  </div>
+</main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTit"><div class="jan">
+  <div class="jan-cab"><span class="n" id="dlgN">1</span><h2 id="dlgTit">Evaporação</h2><button class="btn sec" data-fechar>✕ Voltar à paisagem</button></div>
+  <div class="jan-corpo">
+    <div>
+      <div class="anim">
+        <canvas id="cv" width="640" height="380" aria-describedby="cvDesc"></canvas>
+        <p id="cvDesc" class="sr-only"></p>
+        <div class="ctrl" id="ctrl"></div>
+        <p class="nota-ilustrativa" id="notaAnim"></p>
+      </div>
+      <div class="estados" id="estados"></div>
+    </div>
+    <div class="exp">
+      <button class="btn sec ouvir" id="bOuvir">▶ Ouvir explicação</button>
+      <div id="expTxt"></div>
+      <div class="persona"><img id="pImg" alt=""><div class="balao"><b id="pNome"></b><span id="pFala"></span></div></div>
+      <div class="pergunta" role="group" aria-labelledby="qTit">
+        <h3 id="qTit"></h3>
+        <div class="opcoes" id="opcoes"></div>
+        <div id="fb" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <div class="jan-rod"><button class="btn sec" id="bRepetir">↺ Repetir atividade</button><button class="btn" data-fechar>Voltar à paisagem</button></div>
+</div></dialog>
+
+<dialog id="dlgOrdem" aria-labelledby="ordTit"><div class="jan">
+  <div class="jan-cab"><span class="n" style="background:var(--folha)">★</span><h2 id="ordTit">Desafio final: a primeira viagem</h2><button class="btn sec" data-fechar>✕ Fechar</button></div>
+  <div class="ordem">
+    <p style="font-size:1.08rem;margin:.2rem 0">Arrasta os cartões para os lugares certos (ou toca num cartão e depois num lugar) para ordenar a <b>primeira parte da viagem</b> do Pingo, da Gota e da Pinguinha.</p>
+    <div class="slots" id="slots"></div>
+    <div class="cartas" id="cartas" aria-label="Cartões por colocar"></div>
+    <div id="fbOrdem" aria-live="polite"></div>
+    <div style="display:flex;gap:.6rem;justify-content:center;margin-top:1rem;flex-wrap:wrap">
+      <button class="btn sec" id="bBaralhar">↺ Recomeçar desafio</button>
+      <button class="btn verde" id="bVerificar">✓ Verificar</button>
+    </div>
+  </div>
+</div></dialog>
+
+<dialog id="dlgFim" aria-labelledby="fimTit"><div class="fim">
+  <h2 id="fimTit">Parabéns, exploradores!</h2>
+  <div class="trio">
+    <img src="../../Recursos/Personagens/web/pingo_alegre_saltar.webp" alt="Pingo a saltar de alegria">
+    <img src="../../Recursos/Personagens/web/gota_alegre_saltar.webp" alt="Gota a saltar de alegria">
+    <img src="../../Recursos/Personagens/web/pinguinha_alegre_saltar.webp" alt="Pinguinha a saltar de alegria">
+  </div>
+  <p>Exploraste a <b>evaporação</b>, a <b>condensação</b> e a <b>precipitação</b>. Já sabes como as nossas gotas viajaram do oceano até às nuvens e regressaram à superfície terrestre.</p>
+  <p style="color:var(--texto-suave)">Mas será que todas as gotas seguem o mesmo caminho depois de chegarem ao solo?</p>
+  <div style="display:flex;gap:.6rem;justify-content:center;margin-top:1rem;flex-wrap:wrap">
+    <button class="btn sec" data-fechar>Rever a paisagem</button>
+    <button class="btn sec" id="bFimReset">↺ Repetir tudo</button>
+    <a class="btn verde" href="../03_Assimilacao/index.html">Seguir para a ficha →</a>
+  </div>
+</div></dialog>
+
+<dialog id="dlgAjuda" aria-labelledby="ajTit"><div class="jan"><div class="jan-cab"><span class="n" style="background:var(--gota)">?</span><h2 id="ajTit">Como explorar</h2><button class="btn sec" data-fechar>✕ Fechar</button></div>
+<div class="ajuda">
+<ol>
+<li>Toca nos <b>pontos numerados</b> (1, 2 e 3) que aparecem na paisagem.</li>
+<li>Em cada janela: observa a <b>animação</b>, experimenta os controlos, lê (ou ouve) a explicação e responde à <b>pergunta</b>. Se errares, lê a explicação e tenta outra vez — errar faz parte de aprender!</li>
+<li>Os pontos já explorados ficam verdes ✓ e o <b>indicador de progresso</b> (as três gotas, no topo) vai-se preenchendo.</li>
+<li>Depois de explorares os três pontos, desbloqueias o <b>desafio final</b>.</li>
+</ol>
+<p><b>Botões:</b> <kbd>Aa</kbd> mostra os nomes dos elementos da paisagem · <kbd>🔊</kbd> liga/desliga a narração · <kbd>⛶</kbd> ecrã inteiro · <kbd>↺</kbd> recomeça a exploração · <kbd>⌂</kbd> volta ao portefólio.</p>
+<p><b>Teclado:</b> usa <kbd>Tab</kbd> para passar de um elemento para outro, <kbd>Enter</kbd> para escolher e <kbd>Esc</kbd> para fechar uma janela.</p>
+<p class="nota-ilustrativa">As animações são representações simplificadas. Na realidade, o vapor de água é invisível e as partículas de água são demasiado pequenas para serem vistas.</p>
+</div></div></dialog>
+
+<script src="../../Recursos/Cenarios/posicoes.js"></script>
+<script>
+"use strict";
+const AUD = "../../Recursos/Audio/paisagem/";
+const SPR = "../../Recursos/Personagens/web/";
+// Posições (em % do palco) calculadas a partir da cena 3D renderizada
+const POS = window.POS_PAISAGEM || {
+  sol:[13,13], oceano:[11,72], atmosfera:[50,7], nuvens:[40,13], montanhas:[73,33], rio:[46,62], vegetacao:[60,57], precipitacao:[67,27],
+  h1:[16,60], h2:[40,20], h3:[66,30], chuva:[58,22,16,24],
+  setaEvap:[13,22,8,36], setaCond:[33,8,14,14], setaPrec:[61,18,12,22]
+};
+const P = {
+ 1:{tit:"Evaporação", cor:"#1E63D6", aud:["p1_exp","p1_char"],
+    exp:["O <b>Sol</b> aquece a água dos oceanos, dos rios e dos lagos.","Com essa energia, parte da <b>água líquida</b> passa ao <b>estado gasoso</b>: forma-se <b>vapor de água</b>, que é <b>invisível</b> e se mistura com o ar.","A esta mudança de estado chamamos <b>evaporação</b>."],
+    pers:{img:"pingo_entusiasmado_acenar.webp",nome:"Pingo",fala:"Com a energia do Sol, deixei de ser água líquida e passei a vapor de água. Ninguém me consegue ver, mas continuo a existir!"},
+    q:"Qual é a principal fonte de energia responsável pela evaporação da água na natureza?",
+    ops:[["A","A Lua.",false,"A Lua não aquece a água. É o Sol que fornece a energia necessária para a evaporação. Tenta outra vez!"],
+         ["B","O Sol.",true,"Muito bem! O Sol fornece a energia que aquece a água e favorece a sua passagem ao estado gasoso."],
+         ["C","As nuvens.",false,"As nuvens não fornecem energia: formam-se depois, quando o vapor de água condensa. Pensa no que aquece a água durante o dia."],
+         ["D","O vento.",false,"O vento pode ajudar a água a evaporar mais depressa, mas não é a fonte de energia. O que aquece a água?"]],
+    estados:{de:"liq",para:"gas",nome:"Evaporação"},
+    nota:"Modelo simplificado: cada círculo representa uma partícula de água (não está à escala). Na realidade, o vapor de água é invisível.",
+    desc:"Animação: partículas de água líquida agitam-se mais quando a energia do Sol aumenta; algumas escapam da superfície e passam a vapor de água, afastadas umas das outras."},
+ 2:{tit:"Condensação", cor:"#0F9E93", aud:["p2_exp","p2_char"],
+    exp:["O vapor de água sobe com o ar. Lá em cima, o ar é <b>mais frio</b>.","Quando o <b>ar húmido arrefece</b> suficientemente, parte do vapor de água passa ao <b>estado líquido</b> e formam-se <b>gotículas</b> muito pequenas. A esta mudança de estado chamamos <b>condensação</b>.","Muitas gotículas juntas (e, por vezes, pequenos cristais de gelo) formam as <b>nuvens</b>."],
+    pers:{img:"gota_curioso_pensar.webp",nome:"Gota",fala:"Repara: as nuvens não são feitas de vapor de água. São feitas de gotículas de água líquida e, às vezes, de pequenos cristais de gelo."},
+    q:"O que acontece quando o vapor de água condensa?",
+    ops:[["A","Transforma-se em água líquida.",true,"Exatamente! Na condensação, o vapor de água passa ao estado líquido e formam-se gotículas."],
+         ["B","Desaparece.",false,"A água não desaparece: apenas muda de estado. Observa a animação quando o ar arrefece."],
+         ["C","Transforma-se sempre em gelo.",false,"Nem sempre se forma gelo. Na condensação, o vapor de água passa ao estado líquido."],
+         ["D","Transforma-se em solo.",false,"A água não se transforma em solo. Na condensação, o vapor de água passa ao estado líquido."]],
+    estados:{de:"gas",para:"liq",nome:"Condensação"},
+    nota:"Modelo simplificado: as partículas e as gotículas estão muito ampliadas e não estão à escala.",
+    desc:"Animação: partículas de vapor de água movem-se depressa e afastadas; quando o ar arrefece, ficam mais lentas e juntam-se, formando gotículas de água líquida."},
+ 3:{tit:"Precipitação", cor:"#5FB4F0", aud:["p3_exp","p3_char"],
+    exp:["Dentro das nuvens, as gotículas <b>juntam-se</b> umas às outras e <b>crescem</b>.","Quando ficam suficientemente grandes e pesadas, <b>caem</b> em direção à superfície terrestre. A esta queda de água chamamos <b>precipitação</b>.","Pode acontecer sob a forma de <b>chuva</b> (água líquida), <b>neve</b> ou <b>granizo</b> (água no estado sólido)."],
+    pers:{img:"pinguinha_alegre_saltar.webp",nome:"Pinguinha",fala:"Vamos cair como chuva! Se estivesse muito frio, podíamos cair como neve ou como granizo."},
+    q:"Qual das seguintes situações é um exemplo de precipitação?",
+    ops:[["A","A roupa a secar.",false,"A roupa seca porque a água que tem evapora. Isso é evaporação, não precipitação."],
+         ["B","A formação de gotas no exterior de um copo frio.",false,"Essas gotas formam-se porque o vapor de água do ar arrefece em contacto com o copo frio. Isso é condensação."],
+         ["C","A queda de chuva.",true,"Isso mesmo! A queda de chuva é um exemplo de precipitação, tal como a queda de neve ou de granizo."],
+         ["D","A água de um rio a correr.",false,"A água do rio corre à superfície, não está a cair das nuvens. Isso não é precipitação."]],
+    estados:null,
+    nota:"Modelo simplificado: as gotas estão ampliadas. Escolhe o tipo de precipitação para ver a diferença.",
+    desc:"Animação: gotículas numa nuvem juntam-se e crescem; quando ficam pesadas, caem como chuva, neve ou granizo, conforme o tipo escolhido."}
+};
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const store = { get(k,d){try{const v=localStorage.getItem("ugmv_"+k);return v===null?d:JSON.parse(v)}catch(e){return d}}, set(k,v){try{localStorage.setItem("ugmv_"+k,JSON.stringify(v))}catch(e){}} };
+let explorados = new Set(store.get("explorados",[]));
+let narr = store.get("narr",true);
+// ---------- posicionamento ----------
+function px(el,[x,y]){el.style.setProperty("--x",x+"%");el.style.setProperty("--y",y+"%")}
+$$(".lbl").forEach(l=>px(l,POS[l.dataset.k]));
+$$(".hot").forEach(h=>px(h,POS["h"+h.dataset.p]));
+const sol=$(".sol"); sol.style.setProperty("--sx",POS.sol[0]+"%"); sol.style.setProperty("--sy",POS.sol[1]+"%");
+const ch=$(".chuva"); const [rx,ry,rw,rh]=POS.chuva; ch.style.setProperty("--rx",rx+"%");ch.style.setProperty("--ry",ry+"%");ch.style.setProperty("--rw",rw+"%");ch.style.setProperty("--rh",rh+"%");
+for(let i=0;i<46;i++){const d=document.createElement("i");d.style.left=(Math.random()*100)+"%";d.style.animationDuration=(0.55+Math.random()*0.4)+"s";d.style.animationDelay=(-Math.random())+"s";ch.appendChild(d)}
+const st=document.createElement("style");st.textContent="@keyframes cair{from{transform:translateY(0)}to{transform:translateY(1600%) translateX(-60%)}}";document.head.appendChild(st);
+function seta(id,box,html){const s=$("#"+id);const [x,y,w,h]=box;Object.assign(s.style,{left:x+"%",top:y+"%",width:w+"%",height:h+"%"});s.innerHTML=html}
+seta("setaEvap",POS.setaEvap,'<svg viewBox="0 0 100 300" preserveAspectRatio="none"><path d="M30 290 C 10 220, 60 180, 35 110 S 50 40, 50 10" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="4 16" stroke-linecap="round" opacity=".95"/><path d="M75 290 C 95 220, 50 170, 72 100 S 60 40, 62 20" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round" opacity=".75"/><path d="M50 2 l-16 26 h32z" fill="#fff"/></svg>');
+seta("setaCond",POS.setaCond,'<svg viewBox="0 0 200 140"><g fill="#fff" opacity=".95"><circle cx="40" cy="80" r="7"/><circle cx="70" cy="60" r="9"/><circle cx="100" cy="85" r="6"/><circle cx="130" cy="58" r="8"/><circle cx="160" cy="82" r="6"/><circle cx="85" cy="105" r="5"/><circle cx="120" cy="110" r="7"/></g></svg>');
+seta("setaPrec",POS.setaPrec,'<svg viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M50 5 V 170" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M50 196 l-22 -34 h44z" fill="#fff"/></svg>');
+// ---------- áudio ----------
+let audio=null, filaAud=[];
+function parar(){filaAud=[];if(audio){audio.pause();audio=null}}
+function tocar(lista){parar();filaAud=[...lista];prox()}
+function prox(){if(!filaAud.length)return;const k=filaAud.shift();audio=new Audio(AUD+k+".mp3");audio.onended=prox;audio.play().catch(()=>{})}
+function setNarr(v){narr=v;store.set("narr",v);const b=$("#bNarr");b.classList.toggle("ativo",v);b.setAttribute("aria-pressed",v);b.textContent=v?"🔊":"🔇";b.setAttribute("aria-label",v?"Narração ligada":"Narração desligada");b.title=v?"Narração ligada (clique para desligar)":"Narração desligada (clique para ligar)";if(!v)parar()}
+$("#bNarr").onclick=()=>setNarr(!narr);
+setNarr(narr);
+// ---------- progresso ----------
+function atualizar(){
+  const n=explorados.size;
+  $$(".progresso .g").forEach((g,i)=>g.classList.toggle("feito",i<n));
+  $("#progTxt").textContent=`${n} de 3 processos explorados`;
+  $$(".hot").forEach(h=>{const f=explorados.has(+h.dataset.p);h.classList.toggle("feito",f);h.setAttribute("aria-label",`Ponto ${h.dataset.p}: ${P[h.dataset.p].tit}${f?" (explorado)":""}`)});
+  $("#setaEvap").classList.toggle("vis",explorados.has(1));
+  $("#setaCond").classList.toggle("vis",explorados.has(2));
+  $("#setaPrec").classList.toggle("vis",explorados.has(3));
+  $("#avisoDesafio").hidden=n<3;
+  const g=$("#guiaTxt");
+  g.textContent = n===0?"Olá! Toca nos pontos numerados para descobrires como viajámos do oceano até às nuvens."
+    : n<3 ? `Boa! Já exploraste ${n} de 3. Falta${3-n>1?"m":""} ${3-n}.`
+    : "Exploraste os três processos! Experimenta agora o desafio final.";
+  store.set("explorados",[...explorados]);
+}
+// ---------- janela de exploração ----------
+let atual=1, sim=null;
+function abrir(p){
+  atual=p; const d=P[p];
+  $("#dlgN").textContent=p; $("#dlgN").style.background=d.cor; $("#dlgTit").textContent=d.tit;
+  $("#expTxt").innerHTML=d.exp.map(t=>`<p>${t}</p>`).join("");
+  $("#pImg").src=SPR+d.pers.img; $("#pImg").alt=d.pers.nome; $("#pNome").textContent=d.pers.nome+" diz:"; $("#pFala").textContent="«"+d.pers.fala+"»";
+  $("#qTit").textContent=d.q; $("#fb").innerHTML="";
+  $("#opcoes").innerHTML=d.ops.map((o,i)=>`<button class="op" data-i="${i}"><span class="l">${o[0]}</span><span>${o[1]}</span></button>`).join("");
+  $$("#opcoes .op").forEach(b=>b.onclick=()=>responder(+b.dataset.i));
+  $("#notaAnim").textContent=d.nota; $("#cvDesc").textContent=d.desc;
+  const e=$("#estados");
+  if(d.estados){
+    const ord=["sol","liq","gas"], nm={sol:["Sólido","gelo"],liq:["Líquido","água"],gas:["Gasoso","vapor de água"]};
+    const seta = d.estados.de==="liq" ? `<div class="flecha"><span>${d.estados.nome}</span><span class="ar">⟶</span></div>` : `<div class="flecha"><span>${d.estados.nome}</span><span class="ar">⟵</span></div>`;
+    e.innerHTML=`<div class="est"><b>${nm.sol[0]}</b><span>${nm.sol[1]}</span></div><div class="flecha off"><span class="ar">·</span></div><div class="est ${d.estados.de==="liq"||d.estados.para==="liq"?"on":""}"><b>${nm.liq[0]}</b><span>${nm.liq[1]}</span></div>${seta}<div class="est on"><b>${nm.gas[0]}</b><span>${nm.gas[1]}</span></div>`;
+    e.setAttribute("aria-label",`Mudança de estado: ${d.estados.nome}, do estado ${d.estados.de==="liq"?"líquido para o estado gasoso":"gasoso para o estado líquido"}`);
+  } else {
+    e.innerHTML=`<div class="est on"><b>Chuva</b><span>água líquida</span></div><div class="est on"><b>Neve</b><span>cristais de gelo</span></div><div class="est on"><b>Granizo</b><span>pedras de gelo</span></div>`;
+    e.setAttribute("aria-label","Formas de precipitação: chuva, neve e granizo");
+  }
+  iniciarSim(p);
+  const dlg=$("#dlg"); if(!dlg.open) dlg.showModal();
+  if(narr) tocar(d.aud);
+}
+$("#bOuvir").onclick=()=>tocar(P[atual].aud);
+$("#bRepetir").onclick=()=>abrir(atual);
+function responder(i){
+  const d=P[atual], o=d.ops[i], b=$$("#opcoes .op")[i];
+  if(o[2]){
+    $$("#opcoes .op").forEach(x=>x.disabled=true); b.classList.add("certa");
+    $("#fb").innerHTML=`<div class="feedback ok">✓ ${o[3]}</div>`;
+    const novo=!explorados.has(atual); explorados.add(atual); atualizar(); som(true);
+    if(novo && explorados.size===3) setTimeout(()=>{$("#fb").innerHTML+=`<div class="feedback ok">★ Exploraste os três processos! Volta à paisagem para fazeres o desafio final.</div>`},400);
+  } else { b.classList.add("errada"); b.disabled=true; $("#fb").innerHTML=`<div class="feedback ko">✗ ${o[3]}</div>`; som(false) }
+}
+$$("[data-fechar]").forEach(b=>b.onclick=()=>{b.closest("dialog").close()});
+$$("dialog").forEach(d=>d.addEventListener("close",()=>{parar(); if(d.id==="dlg") pararSim()}));
+$$(".hot").forEach(h=>h.onclick=()=>abrir(+h.dataset.p));
+$("#bAjuda").onclick=()=>{$("#dlgAjuda").showModal(); if(narr) tocar(["intro"])};
+$("#bNomes").onclick=()=>{const on=!$("#palco").classList.contains("nomes");$("#palco").classList.toggle("nomes",on);$("#bNomes").setAttribute("aria-pressed",on);$("#bNomes").classList.toggle("ativo",on)};
+$("#bEcra").onclick=()=>{if(!document.fullscreenElement){(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||(()=>{})).call(document.documentElement)?.catch?.(()=>{})}else{document.exitFullscreen()}};
+function resetTudo(){$("#bReset").style.width="";$("#bReset").style.padding="";explorados.clear();store.set("ordemFeita",false);atualizar();$$("dialog").forEach(d=>d.open&&d.close())}
+let armado=null;
+$("#bReset").onclick=()=>{ if(explorados.size===0||armado){clearTimeout(armado);armado=null;$("#bReset").textContent="↺";resetTudo();return} $("#bReset").textContent="Apagar?"; $("#bReset").style.width="auto"; $("#bReset").style.padding="0 .8em"; $("#guiaTxt").textContent="Carrega outra vez em «Apagar?» para recomeçar a exploração do início."; armado=setTimeout(()=>{armado=null;$("#bReset").textContent="↺";$("#bReset").style.width="";$("#bReset").style.padding="";atualizar()},4000) };
+$("#bFimReset").onclick=resetTudo;
+// ---------- som de feedback (Web Audio, sem ficheiros) ----------
+let ac=null;
+function som(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;(ok?[523,659,784]:[392,330]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.11);g.gain.linearRampToValueAtTime(.12,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.11+.35);o.connect(g).connect(ac.destination);o.start(t+i*.11);o.stop(t+i*.11+.4)})}catch(e){}}
+// ---------- simulações (modelo de partículas) ----------
+const cv=$("#cv"), cx=cv.getContext("2d"); let raf=0;
+function pararSim(){cancelAnimationFrame(raf);sim=null}
+function iniciarSim(p){pararSim(); const ctrl=$("#ctrl");
+  if(p===1){ ctrl.innerHTML=`<label for="rEn">☀️ Energia do Sol</label><input id="rEn" type="range" min="0" max="100" value="55" aria-valuetext="média"><span id="rEnT">média</span>`;
+    sim=simEvap(); const r=$("#rEn"); r.oninput=()=>{sim.E=r.value/100;const t=r.value<30?"fraca":r.value<70?"média":"forte";$("#rEnT").textContent=t;r.setAttribute("aria-valuetext",t)}; r.oninput(); }
+  if(p===2){ ctrl.innerHTML=`<label for="rT">🌡️ Temperatura do ar</label><input id="rT" type="range" min="0" max="100" value="85" style="accent-color:#0F9E93" aria-valuetext="quente"><span id="rTT">quente</span><button class="btn sec" id="bVap" style="padding:.4em .8em">↺ Repor vapor</button>`;
+    sim=simCond(); const r=$("#rT"); r.oninput=()=>{sim.T=r.value/100;const t=r.value<35?"frio":r.value<65?"a arrefecer":"quente";$("#rTT").textContent=t;r.setAttribute("aria-valuetext",t)}; r.oninput(); $("#bVap").onclick=()=>{sim.reset();r.value=85;r.oninput()}; }
+  if(p===3){ ctrl.innerHTML=`<span>Tipo de precipitação:</span><div class="tipos" role="group" aria-label="Tipo de precipitação"><button aria-pressed="true" data-t="chuva">💧 Chuva</button><button aria-pressed="false" data-t="neve">❄️ Neve</button><button aria-pressed="false" data-t="granizo">⚪ Granizo</button></div>`;
+    sim=simPrec(); $$("#ctrl .tipos button").forEach(b=>b.onclick=()=>{$$("#ctrl .tipos button").forEach(x=>x.setAttribute("aria-pressed",x===b));sim.tipo=b.dataset.t}); }
+  const loop=()=>{if(!sim)return;sim.step();sim.draw();raf=requestAnimationFrame(loop)}; loop();
+}
+const W=640,H=380, rnd=(a,b)=>a+Math.random()*(b-a);
+function txt(t,x,y,c="#0B3B66",s=15,al="left"){cx.font=`800 ${s}px "Baloo 2",Nunito,sans-serif`;cx.fillStyle=c;cx.textAlign=al;cx.fillText(t,x,y)}
+function simEvap(){
+  const S=230; const ps=[];
+  for(let i=0;i<70;i++) ps.push({x:rnd(20,W-20),y:rnd(S+12,H-12),vx:rnd(-1,1),vy:rnd(-1,1),g:false});
+  const o={E:.55,t:0,
+    step(){this.t++; const v=0.4+this.E*3.2;
+      for(const p of ps){
+        if(!p.g){ p.vx+=rnd(-.5,.5)*v*.35; p.vy+=rnd(-.5,.5)*v*.35; const sp=Math.hypot(p.vx,p.vy)||1, m=v*rnd(.6,1.2); p.vx=p.vx/sp*m; p.vy=p.vy/sp*m;
+          p.x+=p.vx; p.y+=p.vy; if(p.x<12){p.x=12;p.vx*=-1} if(p.x>W-12){p.x=W-12;p.vx*=-1} if(p.y>H-10){p.y=H-10;p.vy*=-1}
+          if(p.y<S+9){ if(Math.random()< this.E*this.E*0.05 && p.vy<0){p.g=true;p.vy=-rnd(1,2.2)*(.5+this.E);p.vx=rnd(-2,2)} else {p.y=S+9;p.vy*=-1} } }
+        else { p.vx+=rnd(-.3,.3); p.vy+=rnd(-.25,.15); p.vy=Math.max(-3,Math.min(-.25,p.vy)); p.x+=p.vx; p.y+=p.vy; if(p.x<6||p.x>W-6) p.vx*=-1;
+          if(p.y<8){ p.g=false; p.x=rnd(30,W-30); p.y=rnd(S+40,H-14); } }
+      }
+    },
+    draw(){ const g=cx.createLinearGradient(0,0,0,S); g.addColorStop(0,"#d9eefb"); g.addColorStop(1,"#f3faff"); cx.fillStyle=g; cx.fillRect(0,0,W,S);
+      const w=cx.createLinearGradient(0,S,0,H); w.addColorStop(0,"#5aa9e6"); w.addColorStop(1,"#1d5fae"); cx.fillStyle=w; cx.fillRect(0,S,W,H-S);
+      // sol
+      const r=26+this.E*14; cx.save(); cx.translate(58,52); const glow=cx.createRadialGradient(0,0,4,0,0,r*2.4); glow.addColorStop(0,`rgba(255,220,110,${.35+this.E*.5})`); glow.addColorStop(1,"rgba(255,220,110,0)"); cx.fillStyle=glow; cx.beginPath(); cx.arc(0,0,r*2.4,0,7); cx.fill();
+      cx.fillStyle="#ffd24d"; cx.beginPath(); cx.arc(0,0,r*.75,0,7); cx.fill(); cx.restore();
+      // raios de energia
+      cx.strokeStyle=`rgba(242,177,52,${.25+this.E*.7})`; cx.lineWidth=3; cx.setLineDash([10,9]); cx.lineDashOffset=-this.t*(0.5+this.E*2);
+      for(let k=0;k<4;k++){cx.beginPath();cx.moveTo(95+k*30,70+k*8);cx.lineTo(220+k*110,S-6);cx.stroke()} cx.setLineDash([]);
+      for(const p of ps){ cx.beginPath(); cx.arc(p.x,p.y,7,0,7); if(p.g){cx.strokeStyle="#1E63D6";cx.lineWidth=2.5;cx.fillStyle="rgba(255,255,255,.65)";cx.fill();cx.stroke()} else {cx.fillStyle="#cfe7ff";cx.fill();cx.strokeStyle="#0d4a93";cx.lineWidth=1.5;cx.stroke()} }
+      txt("Água no estado líquido",14,H-14,"#fff",16); txt("Vapor de água (estado gasoso)",W-14,26,"#0B3B66",16,"right");
+      txt("energia do Sol",110,30,"#b37400",14);
+      const n=ps.filter(p=>p.g).length; txt(`Partículas no estado gasoso: ${n}`,W-14,50,"#3E5A73",13,"right");
+    }}; return o;
+}
+function simCond(){
+  let ps=[], dr=[];
+  const o={T:.85,t:0,
+    reset(){ps=[];dr=[];for(let i=0;i<90;i++)ps.push({x:rnd(10,W-10),y:rnd(10,H-60),vx:rnd(-3,3),vy:rnd(-3,3)})},
+    step(){this.t++; const v=0.5+this.T*3.2;
+      for(const p of ps){ p.vx+=rnd(-.4,.4); p.vy+=rnd(-.4,.4); const s=Math.hypot(p.vx,p.vy)||1; p.vx=p.vx/s*v; p.vy=p.vy/s*v; p.x+=p.vx; p.y+=p.vy;
+        if(p.x<8||p.x>W-8)p.vx*=-1; if(p.y<8||p.y>H-60)p.vy*=-1; p.x=Math.max(8,Math.min(W-8,p.x)); p.y=Math.max(8,Math.min(H-60,p.y)); }
+      if(this.T<0.45){ // arrefecido: partículas juntam-se em gotículas
+        for(let i=ps.length-1;i>=0;i--){ const p=ps[i];
+          let alvo=dr.find(d=>Math.hypot(d.x-p.x,d.y-p.y)<d.r+12);
+          if(alvo){ alvo.n++; alvo.r=Math.min(16,5+Math.sqrt(alvo.n)*3.2); ps.splice(i,1); continue }
+          if(Math.random()<(0.45-this.T)*0.02){ dr.push({x:p.x,y:p.y,r:5,n:1,vx:0,vy:0}); ps.splice(i,1) } } }
+      else if(this.T>0.65 && dr.length){ // aquecer novamente: algumas gotículas evaporam
+        if(Math.random()<0.08){const d=dr[0]; if(d){ps.push({x:d.x,y:d.y,vx:rnd(-3,3),vy:rnd(-3,3)}); d.n--; d.r=5+Math.sqrt(Math.max(d.n,0))*3.2; if(d.n<=0) dr.shift()}} }
+      for(const d of dr){ d.x+=rnd(-.3,.3); d.y+=rnd(-.3,.3) }
+    },
+    draw(){ const c1=[217,238,251], c2=[200,226,240]; const k=this.T; cx.fillStyle=`rgb(${235-25*(1-k)},${242-10*(1-k)},${250})`; cx.fillRect(0,0,W,H);
+      // termómetro
+      cx.fillStyle="#fff"; cx.strokeStyle="#9fb7c9"; cx.lineWidth=2; cx.beginPath(); cx.roundRect(W-46,30,22,H-130,11); cx.fill(); cx.stroke();
+      cx.beginPath(); cx.arc(W-35,H-92,16,0,7); cx.fillStyle=k>.5?"#e0583a":"#3a8ee0"; cx.fill();
+      const hh=(H-150)*k; cx.fillRect(W-41,H-100-hh,12,hh+8);
+      txt(k>.5?"ar quente":"ar frio",W-35,22,"#0B3B66",14,"center");
+      for(const p of ps){cx.beginPath();cx.arc(p.x,p.y,5.5,0,7);cx.fillStyle="rgba(255,255,255,.75)";cx.fill();cx.strokeStyle="#0F9E93";cx.lineWidth=2;cx.stroke()}
+      for(const d of dr){const g=cx.createRadialGradient(d.x-d.r*.35,d.y-d.r*.4,1,d.x,d.y,d.r);g.addColorStop(0,"#e9f6ff");g.addColorStop(1,"#2f86d8");cx.beginPath();cx.arc(d.x,d.y,d.r,0,7);cx.fillStyle=g;cx.fill()}
+      cx.fillStyle="rgba(255,255,255,.85)"; cx.fillRect(0,H-52,W,52);
+      txt(`○ Vapor de água (gasoso): ${ps.length}`,14,H-28,"#0F9E93",15); txt(`● Gotículas de água (líquido): ${dr.length}`,14,H-8,"#1E63D6",15);
+      if(this.T>=0.45 && !dr.length) txt("Arrefece o ar para ver a condensação →",W/2,H/2,"#3E5A73",16,"center");
+    }}; o.reset(); return o;
+}
+function simPrec(){
+  const cloudY=95; let gs=[], quedas=[];
+  for(let i=0;i<70;i++) gs.push({x:rnd(90,W-90),y:rnd(40,cloudY+20),r:rnd(2,3.5)});
+  const o={tipo:"chuva",t:0,
+    step(){this.t++;
+      if(gs.length<60) gs.push({x:rnd(90,W-90),y:rnd(40,cloudY+20),r:2.5});
+      for(const g of gs){ g.x+=rnd(-.6,.6); g.y+=rnd(-.4,.5); g.y=Math.max(30,Math.min(cloudY+30,g.y)) }
+      // fusão de gotículas
+      for(let i=0;i<gs.length;i++) for(let j=i+1;j<gs.length;j++){ const a=gs[i],b=gs[j]; if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+1.5){ a.r=Math.cbrt(a.r**3+b.r**3); gs.splice(j,1); j-- } }
+      for(let i=gs.length-1;i>=0;i--){ if(gs[i].r>7.5){ const g=gs.splice(i,1)[0]; quedas.push({x:g.x,y:g.y,r:g.r,vy:this.tipo==="neve"?0.8:1.5,vx:0,tipo:this.tipo,rot:rnd(0,6),ss:0}) } }
+      for(const q of quedas){ if(q.tipo==="neve"){q.vy=Math.min(q.vy+0.02,1.6); q.vx=Math.sin((this.t+q.x)/25)*0.8; q.rot+=0.02} else if(q.tipo==="granizo"){q.vy+=0.22} else {q.vy+=0.16}
+        q.x+=q.vx; q.y+=q.vy; if(q.y>H-28){ if(q.tipo==="granizo"&&q.ss<2){q.y=H-28;q.vy*=-0.4;q.ss++} else q.dead=true } }
+      quedas=quedas.filter(q=>!q.dead);
+    },
+    draw(){ const g=cx.createLinearGradient(0,0,0,H); g.addColorStop(0,"#b9cfdf"); g.addColorStop(1,"#e9f3f9"); cx.fillStyle=g; cx.fillRect(0,0,W,H);
+      cx.fillStyle="#8dc06b"; cx.fillRect(0,H-26,W,26); cx.fillStyle="#6aa04c"; cx.fillRect(0,H-26,W,4);
+      // nuvem
+      cx.fillStyle="rgba(244,248,252,.92)"; [[150,70,52],[230,55,62],[320,62,70],[410,58,60],[490,72,50],[200,95,48],[300,100,55],[400,98,52]].forEach(([x,y,r])=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()});
+      for(const d of gs){cx.beginPath();cx.arc(d.x,d.y,d.r,0,7);cx.fillStyle="#3a8ee0";cx.fill()}
+      for(const q of quedas){
+        if(q.tipo==="chuva"){cx.fillStyle="#2a79cf";cx.beginPath();cx.moveTo(q.x,q.y-q.r*1.9);cx.quadraticCurveTo(q.x+q.r,q.y,q.x,q.y+q.r);cx.quadraticCurveTo(q.x-q.r,q.y,q.x,q.y-q.r*1.9);cx.fill()}
+        else if(q.tipo==="neve"){cx.save();cx.translate(q.x,q.y);cx.rotate(q.rot);cx.strokeStyle="#ffffff";cx.lineWidth=2.4;for(let k=0;k<3;k++){cx.rotate(Math.PI/3);cx.beginPath();cx.moveTo(-q.r,0);cx.lineTo(q.r,0);cx.stroke()}cx.restore();cx.strokeStyle="#7fa8c9";cx.lineWidth=.8;cx.beginPath();cx.arc(q.x,q.y,q.r*1.05,0,7);cx.stroke()}
+        else {const gg=cx.createRadialGradient(q.x-2,q.y-2,1,q.x,q.y,q.r);gg.addColorStop(0,"#ffffff");gg.addColorStop(1,"#b8cfe0");cx.fillStyle=gg;cx.beginPath();cx.arc(q.x,q.y,q.r*.9,0,7);cx.fill();cx.strokeStyle="#8fb0c8";cx.stroke()}
+      }
+      const nomes={chuva:"Chuva: gotas de água líquida",neve:"Neve: cristais de gelo (água no estado sólido)",granizo:"Granizo: pedras de gelo (água no estado sólido)"};
+      txt(nomes[this.tipo],W/2,H-6,"#fff",15,"center"); txt("Gotículas na nuvem juntam-se e crescem",W/2,22,"#0B3B66",15,"center");
+    }}; return o;
+}
+// ---------- desafio final: ordenar ----------
+const CARTAS=[["oceano","🌊","Oceano"],["evap","☀️","Evaporação"],["cond","☁️","Condensação"],["prec","🌧️","Precipitação"]];
+let colocadas=[null,null,null,null], selecionada=null;
+function montarOrdem(){
+  colocadas=[null,null,null,null]; selecionada=null; $("#fbOrdem").innerHTML="";
+  $("#slots").innerHTML=[0,1,2,3].map(i=>`<div class="slot" data-s="${i}" tabindex="0" role="button" aria-label="Lugar ${i+1}, vazio"><span class="pos">${i+1}</span></div>`).join("");
+  const bar=[...CARTAS].sort(()=>Math.random()-.5); if(bar.map(c=>c[0]).join()===CARTAS.map(c=>c[0]).join()) bar.reverse();
+  $("#cartas").innerHTML=bar.map(c=>`<div class="carta" tabindex="0" role="button" data-c="${c[0]}" aria-label="Cartão ${c[2]}"><span class="ic" aria-hidden="true">${c[1]}</span>${c[2]}</div>`).join("");
+  ligarCartas();
+  $$(".slot").forEach(s=>{ s.onclick=()=>colocar(+s.dataset.s); s.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();colocar(+s.dataset.s)}} });
+}
+function ligarCartas(){
+  $$(".carta").forEach(c=>{
+    c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selecionar(c)}};
+    c.onpointerdown=e=>{ e.preventDefault(); const r=c.getBoundingClientRect(); const fant=c.cloneNode(true); fant.classList.add("arrastar"); fant.style.width=r.width+"px"; document.body.appendChild(fant);
+      const dx=e.clientX-r.left, dy=e.clientY-r.top; let moveu=false; const sx=e.clientX, sy=e.clientY;
+      const mv=ev=>{ if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>6) moveu=true; fant.style.left=(ev.clientX-dx)+"px"; fant.style.top=(ev.clientY-dy)+"px";
+        $$(".slot").forEach(s=>{const b=s.getBoundingClientRect(); s.classList.toggle("alvo", ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top&&ev.clientY<b.bottom)}) };
+      mv(e);
+      const up=ev=>{ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up); fant.remove();
+        const alvo=$$(".slot").find(s=>s.classList.contains("alvo")); $$(".slot").forEach(s=>s.classList.remove("alvo"));
+        if(moveu && alvo){ selecionada=c.dataset.c; colocar(+alvo.dataset.s) } else if(!moveu) selecionar(c) };
+      document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up);
+    };
+  });
+}
+function selecionar(c){ selecionada = selecionada===c.dataset.c ? null : c.dataset.c; $$(".carta").forEach(x=>x.classList.toggle("sel",x.dataset.c===selecionada)) }
+function colocar(i){
+  const s=$$(".slot")[i];
+  if(!selecionada){ // retirar cartão do lugar
+    if(colocadas[i]){ colocadas[i]=null; render() } return }
+  const ant=colocadas.indexOf(selecionada); if(ant>=0) colocadas[ant]=null;
+  colocadas[i]=selecionada; selecionada=null; render();
+}
+function render(){
+  $$(".slot").forEach((s,i)=>{ s.classList.remove("ok","ko"); const k=colocadas[i]; const c=CARTAS.find(x=>x[0]===k);
+    s.innerHTML=`<span class="pos">${i+1}</span>`+(c?`<div class="carta" style="cursor:pointer" data-c="${c[0]}"><span class="ic">${c[1]}</span>${c[2]}</div>`:"");
+    s.setAttribute("aria-label",`Lugar ${i+1}, ${c?c[2]:"vazio"}`) });
+  const restantes=CARTAS.filter(c=>!colocadas.includes(c[0]));
+  $("#cartas").innerHTML=restantes.map(c=>`<div class="carta" tabindex="0" role="button" data-c="${c[0]}" aria-label="Cartão ${c[2]}"><span class="ic" aria-hidden="true">${c[1]}</span>${c[2]}</div>`).join("") || '<p style="margin:0;color:var(--texto-suave)">Todos os cartões estão colocados. Carrega em «Verificar».</p>';
+  ligarCartas(); $("#fbOrdem").innerHTML="";
+}
+$("#bVerificar").onclick=()=>{
+  if(colocadas.includes(null)){ $("#fbOrdem").innerHTML=`<div class="feedback ko">Ainda há lugares vazios. Coloca os quatro cartões.</div>`; return }
+  const cert=["oceano","evap","cond","prec"]; let ok=0;
+  $$(".slot").forEach((s,i)=>{const b=colocadas[i]===cert[i]; s.classList.add(b?"ok":"ko"); ok+=b});
+  if(ok===4){ som(true); $("#fbOrdem").innerHTML=`<div class="feedback ok">✓ Excelente! <b>Oceano → Evaporação → Condensação → Precipitação</b>.<br>Esta sequência descreve o <b>percurso inicial</b> do Pingo, da Gota e da Pinguinha. Atenção: o ciclo da água <b>não tem um início obrigatório</b> — a água circula continuamente e podemos começar a descrevê-lo em qualquer ponto.</div>`;
+    store.set("ordemFeita",true); setTimeout(()=>{ $("#dlgOrdem").close(); $("#dlgFim").showModal(); if(narr) tocar(["fim"]) }, 3200) }
+  else { som(false); $("#fbOrdem").innerHTML=`<div class="feedback ko">Tens ${ok} de 4 lugares certos (a verde). Pista: onde estavam as gotas no início? E o que tem de acontecer primeiro para saírem do oceano? Toca num cartão colocado para o retirar e tenta de novo.</div>` }
+};
+$("#bBaralhar").onclick=montarOrdem;
+$("#bDesafio").onclick=()=>{ montarOrdem(); $("#dlgOrdem").showModal(); if(narr) tocar(["final"]) };
+atualizar();
+</script>
+</body>
+</html>
