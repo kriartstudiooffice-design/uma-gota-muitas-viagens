@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilhete de saída — Aula 2 | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+<style>
+body{background:linear-gradient(180deg,#EEF6FB,#fff);min-height:100vh;margin:0}
+header.barra{display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem;background:#fff;box-shadow:0 2px 12px rgba(11,59,102,.12);position:sticky;top:0;z-index:5}
+.barra .tit{margin-right:auto;line-height:1.05}
+.barra .tit small{display:block;font-weight:800;color:var(--texto-suave);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .tit strong{font-family:var(--f-titulo);font-size:1.25rem;color:var(--oceano)}
+.chip{display:flex;align-items:center;gap:.4rem;background:var(--nevoa);border-radius:999px;padding:.3rem .8rem;font-weight:800;color:var(--oceano);font-size:.92rem}
+.wrap{max-width:900px;margin:0 auto;padding:1rem}
+.bilhete{background:#fff;border-radius:24px;box-shadow:var(--sombra);padding:1.3rem 1.4rem;position:relative;border-top:10px solid var(--pingo)}
+.prog{display:flex;gap:.4rem;margin-bottom:.8rem}
+.prog i{flex:1;height:10px;border-radius:99px;background:var(--nevoa)}
+.prog i.feito{background:var(--folha)}.prog i.at{background:var(--pinguinha)}
+.num{font-weight:800;color:var(--texto-suave);text-transform:uppercase;letter-spacing:.05em;font-size:.8rem}
+h1{color:var(--oceano);font-size:clamp(1.35rem,2.6vw,1.9rem);margin:.2rem 0 .8rem;line-height:1.15}
+.op{display:flex;gap:.7rem;align-items:center;width:100%;text-align:left;background:var(--nevoa);border:3px solid transparent;border-radius:16px;padding:.75rem .9rem;margin:.5rem 0;font:inherit;font-weight:700;font-size:1.08rem;color:var(--texto);cursor:pointer}
+.op .le{width:2.1rem;height:2.1rem;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--f-titulo);font-weight:800;color:var(--oceano);flex:none}
+.op:hover:not([disabled]){border-color:#9fc0dc}
+.op.certa{border-color:var(--folha);background:var(--certo-fundo)}
+.op.errada{border-color:var(--tentar);background:var(--tentar-fundo)}
+.op[disabled]{cursor:default}
+.exp{border-radius:16px;padding:.8rem 1rem;margin:.8rem 0 0;font-size:1.05rem;line-height:1.4;display:none}
+.exp.ab{display:block}
+.exp.ok{background:var(--certo-fundo);color:#174d2a}.exp.no{background:var(--tentar-fundo);color:#7a3510}
+.exp b{font-family:var(--f-titulo);font-size:1.1rem}
+.acoes{display:flex;justify-content:flex-end;gap:.6rem;margin-top:.9rem}
+.pg{position:absolute;right:-10px;top:-70px;width:110px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+#final{display:none;position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:16/9;background:#fff}
+#final.ab{display:block}
+#final img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#final .nevoa{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 65%,rgba(255,255,255,0) 0,rgba(255,255,255,.55) 70%)}
+#final img.pf{position:absolute;left:50%;bottom:6%;width:26%;transform:translateX(-50%);animation:fl 3s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(11,59,102,.25))}
+@keyframes fl{50%{transform:translate(-50%,-4%)}}
+#final .msg{position:absolute;left:4%;right:4%;top:5%;background:rgba(255,255,255,.95);border-radius:20px;padding:.9rem 1.1rem;font-family:var(--f-titulo);font-weight:700;font-size:clamp(1rem,2.2vw,1.5rem);color:var(--oceano);line-height:1.25;box-shadow:var(--sombra-leve)}
+#final .bts{position:absolute;left:4%;bottom:5%;display:flex;gap:.5rem;flex-wrap:wrap}
+.resumo{margin-top:1rem;background:#fff;border-radius:20px;box-shadow:var(--sombra-leve);padding:.9rem 1.1rem;display:none}
+.resumo.ab{display:block}
+.resumo li{margin:.3rem 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="btn sec btn-ico" href="../../index.html#aula2" title="Voltar ao portefólio" aria-label="Voltar ao portefólio">⌂</a>
+  <div class="tit"><small>Aula 2 · Revisão · 5 minutos</small><strong>Bilhete de saída</strong></div>
+  <span class="chip">Certas: <span id="pts">0</span>/3</span>
+</header>
+<div class="wrap">
+  <div class="bilhete" id="bil" style="margin-top:60px">
+    <img class="pg" src="../../Recursos/Personagens/web/pingo_curioso_pensar.webp" alt="">
+    <div class="prog" id="prog"><i></i><i></i><i></i></div>
+    <div class="num" id="num"></div>
+    <h1 id="q"></h1>
+    <div id="ops"></div>
+    <p class="exp" id="exp" role="status" aria-live="polite"></p>
+    <div class="acoes"><button class="btn" id="bSeg" hidden>Seguinte ▶</button></div>
+  </div>
+  <div id="final" aria-live="polite">
+    <img class="bg" src="../../Recursos/Cenarios/web/nuvem.webp" alt="O interior de uma nuvem.">
+    <div class="nevoa"></div>
+    <img class="pf" src="../../Recursos/Personagens/web/pingo_feliz_flutuar.webp" alt="O Pingo dentro de uma nuvem.">
+    <p class="msg">«Consegui chegar às nuvens! Mas agora tenho um novo problema. Quando voltar à superfície da Terra, para onde irei?»</p>
+    <div class="bts"><button class="btn" id="bOuvir">🔊 Ouvir o Pingo</button><button class="btn sec" id="bDe">Recomeçar</button></div>
+    <audio id="aud" src="../../Recursos/Audio/aula2/a2_fim.mp3" preload="none"></audio>
+  </div>
+  <div class="resumo" id="resumo"><b>As minhas respostas</b><ol id="rl"></ol><p class="num">Mostra este resumo ao professor antes de saíres.</p></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const Q=[
+ {q:'O que acontece à água durante a evaporação?',o:['Passa do estado líquido ao estado gasoso (vapor de água) e vai para a atmosfera.','Passa do estado líquido ao estado sólido e forma gelo.','Desaparece e deixa de existir.'],c:0,
+  e:'Na evaporação, a água líquida transforma-se em vapor de água, que é invisível, e passa para a atmosfera. A água não desaparece: muda de estado físico.'},
+ {q:'Como se formam as pequenas gotas de água que constituem muitas nuvens?',o:['O vento leva as gotas de água do mar até ao céu.','O vapor de água arrefece e condensa, formando gotículas de água líquida.','O vapor de água fica visível quando sobe.'],c:1,
+  e:'Na atmosfera, o vapor de água arrefece e condensa: forma gotículas de água líquida (e, onde está muito frio, cristais de gelo). As nuvens são feitas destas gotículas, não de vapor.'},
+ {q:'Qual é a importância do Sol no ciclo da água?',o:['Produz a água que forma as nuvens.','Arrefece a água dos oceanos.','Fornece grande parte da energia necessária à evaporação da água.'],c:2,
+  e:'O Sol fornece grande parte da energia que aquece a água e faz com que ela evapore. É o «motor» do ciclo da água.'}];
+let i=0, pts=0, resp=[];
+function mostrar(){const x=Q[i];$('#num').textContent=`Pergunta ${i+1} de 3`;$('#q').textContent=x.q;$('#exp').className='exp';$('#bSeg').hidden=true;
+  $$('#prog i').forEach((b,k)=>b.className=k<i?'feito':(k===i?'at':''));
+  $('#ops').innerHTML=x.o.map((t,k)=>`<button class="op" data-k="${k}"><span class="le">${'ABC'[k]}</span><span>${t}</span></button>`).join('');
+  $$('#ops .op').forEach(b=>b.onclick=()=>responder(+b.dataset.k));$('#ops .op').focus();}
+function responder(k){const x=Q[i], ok=k===x.c;if(ok)pts++;$('#pts').textContent=pts;resp.push({q:x.q,r:x.o[k],ok});
+  $$('#ops .op').forEach((b,j)=>{b.disabled=true;if(j===x.c)b.classList.add('certa');else if(j===k)b.classList.add('errada');});
+  const e=$('#exp');e.className='exp ab '+(ok?'ok':'no');e.innerHTML=`<b>${ok?'Certo!':'Ainda não.'}</b> ${x.e}`;
+  $('#bSeg').hidden=false;$('#bSeg').textContent=i<2?'Seguinte ▶':'Terminar ▶';$('#bSeg').focus();}
+$('#bSeg').onclick=()=>{i++;if(i<3)mostrar();else fim();};
+function fim(){$('#bil').hidden=true;$('#final').classList.add('ab');$('#resumo').classList.add('ab');
+  $('#rl').innerHTML=resp.map(r=>`<li>${r.q} — <b>${r.ok?'certa':'a rever'}</b></li>`).join('');}
+$('#bOuvir').onclick=()=>{try{$('#aud').currentTime=0;$('#aud').play()}catch(e){}};
+$('#bDe').onclick=()=>{i=0;pts=0;resp=[];$('#pts').textContent=0;$('#bil').hidden=false;$('#final').classList.remove('ab');$('#resumo').classList.remove('ab');mostrar();};
+mostrar();
+</script>
+</body>
+</html>

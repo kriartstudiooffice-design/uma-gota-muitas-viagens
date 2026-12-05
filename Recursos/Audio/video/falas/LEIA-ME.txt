@@ -1,0 +1,21 @@
+Falas e narração do vídeo «O início da aventura» (WAV, 48 kHz, mono).
+Síntese de voz: Piper TTS, voz de português europeu «tugão»; personagens com tom alterado (FFmpeg / Rubber Band).
+
+n0.wav  [c1]  Narrador: Uma gota, muitas viagens. O início da aventura.
+p1.wav  [c1]  Pingo: Já imaginaram como seria conhecer o mundo para além deste oceano?
+g1.wav  [c1]  Gota: Mas como é que uma pequena gota de água pode sair daqui?
+q1.wav  [c1]  Pinguinha: Talvez a natureza tenha uma surpresa para nós!
+n1.wav  [c2]  Narrador: O Sol fornece energia à água dos oceanos, dos rios e dos lagos. Parte dessa água líquida transforma-se em vapor de água.
+p2.wav  [c2]  Pingo: Estou a transformar-me! O que estará a acontecer?
+n2.wav  [c3]  Narrador: A passagem da água do estado líquido ao estado gasoso chama-se evaporação. O vapor de água mistura-se com o ar e pode ser transportado na atmosfera.
+n3.wav  [c3]  Narrador: O vapor de água é invisível. Aqui, as gotas aparecem desenhadas apenas para podermos acompanhar a sua viagem.
+n4.wav  [c4]  Narrador: Quando o ar húmido arrefece suficientemente, parte do vapor de água transforma-se em pequenas gotículas de água líquida. Este processo chama-se condensação.
+g2.wav  [c4]  Gota: Voltámos ao estado líquido! E agora estamos numa nuvem!
+q2.wav  [c4]  Pinguinha: Olhem quantas gotas estão aqui connosco!
+n5.wav  [c4]  Narrador: As nuvens são formadas por muitas gotículas de água e, por vezes, por pequenos cristais de gelo.
+n6.wav  [c5]  Narrador: Quando as gotas de água crescem suficientemente, podem cair em direção à superfície terrestre. A este fenómeno chamamos precipitação.
+p3.wav  [c5]  Pingo: Preparem-se! A nossa aventura está prestes a continuar!
+q3.wav  [c6]  Pinguinha: Será que vamos continuar todas juntas?
+g3.wav  [c6]  Gota: Ou será que cada uma de nós vai descobrir um caminho diferente?
+n7.wav  [c6]  Narrador: Será que todas as gotas de água seguem o mesmo caminho?
+n8.wav  [c6]  Narrador: A aventura continua!

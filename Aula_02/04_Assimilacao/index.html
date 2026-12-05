@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajuda a gota a encontrar o processo correto | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+<style>
+body{background:linear-gradient(180deg,#EEF6FB,#fff);min-height:100vh;margin:0}
+header.barra{display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem;background:#fff;box-shadow:0 2px 12px rgba(11,59,102,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.barra .tit{margin-right:auto;line-height:1.05}
+.barra .tit small{display:block;font-weight:800;color:var(--texto-suave);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .tit strong{font-family:var(--f-titulo);font-size:1.25rem;color:var(--oceano)}
+.chip{display:flex;align-items:center;gap:.4rem;background:var(--nevoa);border-radius:999px;padding:.3rem .8rem;font-weight:800;color:var(--oceano);font-size:.92rem}
+.wrap{max-width:1180px;margin:0 auto;padding:1rem}
+.topo{display:flex;align-items:flex-end;gap:1rem;margin-bottom:.6rem}
+.topo img{width:110px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.topo .bal{background:#fff;border-radius:18px;padding:.7rem 1rem;box-shadow:var(--sombra-leve);font-weight:700;color:var(--texto);flex:1;font-size:1.05rem;margin-bottom:1rem}
+.ronda{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.ronda button{border:2px solid #cfe0ee;background:#fff;border-radius:999px;padding:.35rem .9rem;font-weight:800;color:var(--texto-suave);cursor:pointer;font:inherit;font-weight:800}
+.ronda button.at{border-color:var(--pingo);color:var(--pingo)}
+.ronda button.feita{border-color:var(--folha);color:var(--folha)}
+h1{color:var(--oceano);font-size:clamp(1.3rem,2.4vw,1.8rem);margin:.2rem 0}
+.instr{color:var(--texto-suave);font-weight:700;margin:.1rem 0 .8rem}
+.jogo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1rem;align-items:start}
+.pecas{display:flex;flex-direction:column;gap:.55rem}
+.peca{background:#fff;border:3px solid #cfe0ee;border-radius:16px;padding:.6rem .8rem;font-weight:700;color:var(--texto);cursor:grab;box-shadow:var(--sombra-leve);display:flex;gap:.6rem;align-items:center;text-align:left;font:inherit;font-weight:700;font-size:1rem;user-select:none;touch-action:none}
+.peca img{width:92px;height:69px;object-fit:cover;border-radius:10px;flex:none}
+.peca.sel{border-color:var(--pingo);box-shadow:0 0 0 4px rgba(30,99,214,.2)}
+.peca.usada{display:none}
+.peca.agitar{animation:agita .4s}
+@keyframes agita{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.alvos{display:flex;flex-direction:column;gap:.55rem}
+.alvo{background:var(--nevoa);border:3px dashed #9fc0dc;border-radius:16px;padding:.55rem .8rem;min-height:3.4rem;display:grid;grid-template-columns:minmax(120px,.8fr) 1.6fr;gap:.6rem;align-items:center;cursor:pointer}
+.alvo .nm{font-family:var(--f-titulo);font-weight:800;color:var(--oceano);font-size:1.15rem}
+.alvo .slot{min-height:2.6rem;border-radius:12px;background:#fff;display:flex;align-items:center;padding:.3rem .6rem;color:var(--texto-suave);font-weight:700;font-size:.95rem}
+.alvo.over{border-color:var(--pingo);background:#e3efff}
+.alvo.ok{border-style:solid;border-color:var(--folha);background:var(--certo-fundo)}
+.alvo.ok .slot{color:#174d2a}
+.alvo .slot img{width:70px;height:52px;object-fit:cover;border-radius:8px;margin-right:.5rem}
+.fb{margin:.8rem 0 0;padding:.7rem .9rem;border-radius:14px;font-weight:700;display:none}
+.fb.ok{display:block;background:var(--certo-fundo);color:#174d2a}
+.fb.no{display:block;background:var(--tentar-fundo);color:#7a3510}
+.fim{display:none;text-align:center;background:#fff;border-radius:22px;box-shadow:var(--sombra);padding:1.4rem;margin-top:1rem}
+.fim.ab{display:block}
+.fim img{width:160px}
+.estrelas{font-size:2.2rem;letter-spacing:.2rem;color:#E9A41F}
+@media (max-width:760px){.jogo{grid-template-columns:1fr}.alvo{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="btn sec btn-ico" href="../../index.html#aula2" title="Voltar ao portefólio" aria-label="Voltar ao portefólio">⌂</a>
+  <div class="tit"><small>Aula 2 · Assimilação · 10 minutos</small><strong>Ajuda a gota a encontrar o processo correto</strong></div>
+  <span class="chip">Acertos: <span id="pts">0</span>/<span id="tot">0</span></span>
+  <span class="chip">Tentativas: <span id="tent">0</span></span>
+</header>
+<div class="wrap">
+  <div class="topo"><img id="pingo" src="../../Recursos/Personagens/web/pingo_a_falar_apontar.webp" alt="O Pingo."><p class="bal" id="bal">Baralhei tudo! Ajuda-me a ligar cada cartão ao processo certo. Arrasta o cartão ou toca nele e depois no processo.</p></div>
+  <div class="ronda" id="rondas"></div>
+  <h1 id="rt"></h1><p class="instr" id="ri"></p>
+  <div class="jogo"><div class="pecas" id="pecas"></div><div class="alvos" id="alvos"></div></div>
+  <p class="fb" id="fb" role="status" aria-live="polite"></p>
+  <div class="acoes" style="display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap"><button class="btn" id="bSeg" hidden>Ronda seguinte ▶</button><button class="btn sec" id="bRep">Repetir esta ronda</button></div>
+  <div class="fim" id="fim"><img src="../../Recursos/Personagens/web/pingo_alegre_saltar.webp" alt=""><h2>Processos todos no sítio certo!</h2><p class="estrelas" id="est"></p><p id="fimt"></p>
+    <button class="btn" id="bDe">Jogar outra vez</button> <a class="btn sec" href="../05_Revisao/index.html">Bilhete de saída ▶</a></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ILU='../../Recursos/Ilustracoes/web/';
+const PROC=['Evaporação','Condensação','Precipitação','Transpiração','Energia solar'];
+const RONDAS=[
+ {t:'Ronda 1 · Conceitos e definições',i:'Liga cada definição ao processo do ciclo da água.',itens:[
+  {p:0,t:'A água líquida transforma-se em vapor de água e passa para a atmosfera.'},
+  {p:1,t:'O vapor de água arrefece e transforma-se em pequenas gotas de água líquida.'},
+  {p:2,t:'A água das nuvens cai na superfície terrestre como chuva, neve ou granizo.'},
+  {p:3,t:'As plantas libertam vapor de água para a atmosfera, sobretudo pelas folhas.'},
+  {p:4,t:'Fornece grande parte da energia necessária à evaporação.'}]},
+ {t:'Ronda 2 · Imagens e processos',i:'Observa cada imagem e liga-a ao processo que ela mostra.',itens:[
+  {p:0,img:'camisola_a_secar.webp',t:'Roupa a secar ao sol'},
+  {p:1,img:'copo_agua_fria.webp',t:'Copo com água muito fria'},
+  {p:2,img:'precipitacao_formas.webp',t:'Chuva, neve e granizo'},
+  {p:3,img:'transpiracao_folha.webp',t:'Ramo dentro de um saco transparente'},
+  {p:4,img:'sol_aquece.webp',t:'O Sol a aquecer o oceano'}]},
+ {t:'Ronda 3 · O ciclo da água no dia a dia',i:'Em que processo pensas quando vês cada situação?',itens:[
+  {p:1,t:'Depois de um banho quente, o espelho da casa de banho fica embaciado.'},
+  {p:0,t:'Num dia de sol, uma poça desaparece do recreio.'},
+  {p:2,t:'Durante uma trovoada caem pedrinhas de gelo.'},
+  {p:3,t:'Num dia quente, uma árvore liberta muito vapor de água pelas folhas.'},
+  {p:4,t:'O chão seca mais depressa ao sol do que à sombra.'}]}];
+const EXP=['Na evaporação, a água líquida passa a vapor de água (invisível).','Na condensação, o vapor de água arrefece e forma gotas de água líquida.','Na precipitação, a água cai das nuvens como chuva, neve ou granizo.','Na transpiração, as plantas libertam vapor de água, sobretudo pelas folhas.','O Sol fornece a energia que faz a água evaporar.'];
+let r=0, feitas=[false,false,false], acertos=0, total=0, tent=0, sel=null, certosRonda=0;
+function baralha(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function rondas(){$('#rondas').innerHTML=RONDAS.map((x,i)=>`<button class="${i===r?'at':''} ${feitas[i]?'feita':''}" data-i="${i}">${i+1} ${feitas[i]?'✓':''}</button>`).join('');$$('#rondas button').forEach(b=>b.onclick=()=>{r=+b.dataset.i;montar()})}
+function montar(){const R=RONDAS[r];certosRonda=0;sel=null;$('#rt').textContent=R.t;$('#ri').textContent=R.i;$('#fb').className='fb';$('#bSeg').hidden=true;$('#fim').classList.remove('ab');
+  $('#pecas').innerHTML=baralha(R.itens.map((x,i)=>({...x,i}))).map(x=>`<button class="peca" draggable="true" data-i="${x.i}" data-p="${x.p}">${x.img?`<img src="${ILU+x.img}" alt="">`:''}<span>${x.t}</span></button>`).join('');
+  $('#alvos').innerHTML=PROC.map((p,i)=>`<div class="alvo" data-p="${i}" tabindex="0" role="button" aria-label="Processo: ${p}"><span class="nm">${p}</span><span class="slot">Larga aqui</span></div>`).join('');
+  $$('.peca').forEach(pc=>{pc.addEventListener('click',()=>{$$('.peca').forEach(o=>o.classList.remove('sel'));sel=pc;pc.classList.add('sel');});
+    pc.addEventListener('dragstart',e=>{sel=pc;try{e.dataTransfer.setData('text/plain',pc.dataset.i)}catch(_){}})});
+  $$('.alvo').forEach(a=>{a.addEventListener('click',()=>{if(sel)largar(sel,a)});a.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&sel){e.preventDefault();largar(sel,a)}});
+    a.addEventListener('dragover',e=>{e.preventDefault();a.classList.add('over')});a.addEventListener('dragleave',()=>a.classList.remove('over'));
+    a.addEventListener('drop',e=>{e.preventDefault();a.classList.remove('over');if(sel)largar(sel,a)})});
+  rondas();}
+function largar(pc,a){if(a.classList.contains('ok'))return;tent++;$('#tent').textContent=tent;
+  const p=+pc.dataset.p, alvo=+a.dataset.p;
+  if(p===alvo){a.classList.add('ok');a.querySelector('.slot').innerHTML=pc.innerHTML;pc.classList.add('usada');certosRonda++;acertos++;$('#pts').textContent=acertos;
+    fb('ok','Muito bem! '+EXP[p]);$('#pingo').src='../../Recursos/Personagens/web/pingo_feliz_apontar.webp';
+    if(certosRonda===RONDAS[r].itens.length){feitas[r]=true;rondas();fb('ok','Ronda completa! '+EXP[p]);if(feitas.every(Boolean))acabar();else $('#bSeg').hidden=false;}}
+  else{pc.classList.remove('agitar');void pc.offsetWidth;pc.classList.add('agitar');
+    fb('no','Ainda não. Esse cartão não corresponde a «'+PROC[alvo]+'». Pista: '+EXP[p].replace(/^Na |^O /,m=>m==='Na '?'na ':'o '));$('#pingo').src='../../Recursos/Personagens/web/pingo_pensativo_pensar.webp';}
+  pc.classList.remove('sel');sel=null;}
+function fb(c,t){const f=$('#fb');f.className='fb '+c;f.textContent=t;$('#bal').textContent=t;}
+function acabar(){const e=Math.max(1,Math.min(3,3-Math.floor(Math.max(0,tent-total)/4)));$('#est').textContent='★'.repeat(e)+'☆'.repeat(3-e);
+  $('#fimt').textContent=`Fizeste ${total} ligações certas em ${tent} tentativas.`;$('#fim').classList.add('ab');$('#pingo').src='../../Recursos/Personagens/web/pingo_alegre_saltar.webp';$('#bal').textContent='Obrigado! Agora já sei distinguir todos os processos.';}
+$('#bSeg').onclick=()=>{r=feitas.findIndex(x=>!x);montar()};
+$('#bRep').onclick=()=>{if(feitas[r]){feitas[r]=false;acertos-=RONDAS[r].itens.length;$('#pts').textContent=acertos}else{acertos-=certosRonda;$('#pts').textContent=acertos}montar()};
+$('#bDe').onclick=()=>{feitas=[false,false,false];acertos=0;tent=0;r=0;$('#pts').textContent=0;$('#tent').textContent=0;montar()};
+total=RONDAS.reduce((a,x)=>a+x.itens.length,0);$('#tot').textContent=total;montar();
+</script>
+</body>
+</html>

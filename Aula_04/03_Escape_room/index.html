@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missão H₂O — O diário perdido da gota | Escape room | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+<style>
+body{margin:0;min-height:100vh;background:#0B3B66}
+header.barra{display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.barra .tit{margin-right:auto;line-height:1.05}
+.barra .tit small{display:block;font-weight:800;color:var(--texto-suave);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .tit strong{font-family:var(--f-titulo);font-size:1.2rem;color:var(--oceano)}
+.chip{display:flex;align-items:center;gap:.4rem;background:var(--nevoa);border-radius:999px;padding:.3rem .8rem;font-weight:800;color:var(--oceano);font-size:.9rem}
+.paginas{display:flex;gap:4px}.paginas i{width:20px;height:26px;border-radius:4px;background:#dfe9f1;border:2px solid #b9cfe1}.paginas i.ok{background:#FFF4D6;border-color:#E9A41F}
+.ecra{display:none;min-height:calc(100vh - 56px);position:relative}
+.ecra.ativo{display:block}
+.fundo{position:fixed;inset:56px 0 0 0;background-size:cover;background-position:center;z-index:0}
+.fundo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,59,102,.35),rgba(11,59,102,.65))}
+.conteudo{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:1.2rem}
+.cartao{background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:1.3rem 1.4rem}
+h1,h2{color:var(--oceano);margin:.1rem 0 .5rem;line-height:1.1}
+h1{font-size:clamp(1.8rem,4vw,3rem)}h2{font-size:clamp(1.3rem,2.6vw,1.9rem)}
+.capa{text-align:center;color:#fff;padding-top:3vh}
+.capa h1{color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.4)}
+.capa .sub{font-family:var(--f-titulo);font-weight:700;font-size:clamp(1rem,2.2vw,1.5rem);margin:.2rem auto 1rem;max-width:760px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.capa img{width:min(240px,40vw);filter:drop-shadow(0 12px 16px rgba(0,0,0,.35));animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.capa .bts{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.historia{display:grid;grid-template-columns:200px 1fr;gap:1.2rem;align-items:center}
+.historia img{width:100%}
+.historia p{font-size:1.15rem;line-height:1.5}
+ol.regras{font-size:1.08rem;line-height:1.55;padding-left:1.3rem}
+.salas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem}
+.sala{border:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:pointer;text-align:left;padding:0;font:inherit;display:flex;flex-direction:column}
+.sala .im{height:120px;background-size:cover;background-position:center;position:relative}
+.sala .im b{position:absolute;left:.6rem;top:.5rem;background:#fff;border-radius:999px;padding:.1rem .6rem;font-family:var(--f-titulo);color:var(--oceano)}
+.sala .tx{padding:.6rem .8rem}
+.sala .tx strong{font-family:var(--f-titulo);font-size:1.1rem;color:var(--oceano);display:block}
+.sala .tx span{font-size:.9rem;color:var(--texto-suave);font-weight:700}
+.sala[disabled]{cursor:not-allowed;filter:grayscale(1);opacity:.65}
+.sala.feita .im::after{content:"✓ página recuperada";position:absolute;right:.5rem;bottom:.5rem;background:var(--folha);color:#fff;border-radius:999px;padding:.1rem .6rem;font-weight:800;font-size:.8rem}
+.diario{margin-top:1rem;background:#FFF8E6;border-radius:20px;padding:.9rem 1rem;border:3px solid #E9C982}
+.diario h3{margin:0 0 .5rem;color:#7a5512;font-family:var(--f-titulo)}
+.pags{display:flex;gap:.6rem;flex-wrap:wrap}
+.pag{width:120px;min-height:130px;border-radius:10px;background:#fff;border:2px dashed #E9C982;padding:.5rem;font-size:.82rem;color:#7a5512;font-weight:700;display:flex;flex-direction:column;justify-content:space-between}
+.pag.ok{border-style:solid;background:#FFFDF6;animation:pop .6s}
+.pag .dig{font-family:var(--f-titulo);font-size:2rem;color:var(--pingo);text-align:center}
+@keyframes pop{0%{transform:scale(.6) rotate(-8deg)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
+.sala-top{display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem}
+.sala-top img{width:84px}
+.sala-top p{margin:0;font-weight:700;color:var(--texto)}
+.desafio .n{font-weight:800;color:var(--texto-suave);text-transform:uppercase;letter-spacing:.05em;font-size:.8rem}
+.desafio h3{color:var(--oceano);font-size:clamp(1.15rem,2.2vw,1.5rem);margin:.2rem 0 .6rem;line-height:1.2}
+.op{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;background:var(--nevoa);border:3px solid transparent;border-radius:16px;padding:.6rem .8rem;margin:.4rem 0;font:inherit;font-weight:700;font-size:1.02rem;color:var(--texto);cursor:pointer}
+.op[aria-pressed="true"]{border-color:var(--pingo);background:#e3efff}
+.op .le{width:1.9rem;height:1.9rem;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:var(--f-titulo);font-weight:800;color:var(--oceano);flex:none}
+.tf{display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center;background:var(--nevoa);border-radius:14px;padding:.55rem .8rem;margin:.4rem 0;font-weight:700}
+.tf .vf button{border:3px solid #cfe0ee;background:#fff;border-radius:12px;padding:.3rem .8rem;font:inherit;font-weight:800;cursor:pointer;color:var(--oceano)}
+.tf .vf button[aria-pressed="true"]{border-color:var(--pingo);background:var(--pingo);color:#fff}
+.ord .esc{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.ord .esc button{border:3px solid var(--pingo);background:#fff;border-radius:14px;padding:.45rem .7rem;font:inherit;font-weight:700;cursor:pointer;color:var(--oceano)}
+.ord .esc button:disabled{opacity:.3}
+.ord ol{background:var(--nevoa);border-radius:14px;padding:.6rem .8rem .6rem 2rem;min-height:2.6rem;margin:.4rem 0}
+.ord ol li{margin:.2rem 0;font-weight:700}
+.cls{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.cls .cx{background:var(--nevoa);border-radius:16px;padding:.6rem;min-height:110px;border:3px dashed #9fc0dc;cursor:pointer}
+.cls .cx h4{margin:0 0 .3rem;color:var(--oceano)}
+.cls .cx span,.cls .itens button{display:inline-block;background:#fff;border:2px solid #9fc0dc;border-radius:999px;padding:.2rem .6rem;margin:.15rem;font-weight:700}
+.cls .itens{margin:.4rem 0}
+.cls .itens button{cursor:pointer;font:inherit;font-weight:700}
+.cls .itens button.sel{border-color:var(--pingo);background:#e3efff}
+table.dados{border-collapse:collapse;margin:.4rem 0}
+table.dados td,table.dados th{border:2px solid #cfe0ee;padding:.35rem .8rem}
+.fb{border-radius:16px;padding:.7rem .9rem;margin:.7rem 0 0;line-height:1.4;display:none}
+.fb.ok{display:block;background:var(--certo-fundo);color:#174d2a}.fb.no{display:block;background:var(--tentar-fundo);color:#7a3510}.fb.pista{display:block;background:#FFF6DF;color:#6b4a07}
+.acoes{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.cadeado{text-align:center}
+.cadeado .dig{display:flex;gap:.5rem;justify-content:center;margin:1rem 0}
+.cadeado input{width:3.4rem;height:4.2rem;text-align:center;font-family:var(--f-titulo);font-size:2.2rem;font-weight:800;color:var(--oceano);border-radius:14px;border:3px solid #9fc0dc}
+.festa{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.festa i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:conf 3s linear forwards}
+@keyframes conf{to{transform:translateY(110vh) rotate(720deg)}}
+#cert{background:#fff;border-radius:24px;padding:2rem;border:10px solid #5FB4F0;outline:4px solid #1E63D6;outline-offset:-22px;text-align:center;position:relative;aspect-ratio:1.414/1;max-width:960px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:.4rem}
+#cert .t1{font-weight:800;color:var(--texto-suave);letter-spacing:.12em;text-transform:uppercase}
+#cert h1{font-size:clamp(2rem,4.5vw,3.3rem);color:var(--oceano);margin:0}
+#cert .nome{font-family:var(--f-titulo);font-size:clamp(1.6rem,3.6vw,2.6rem);color:var(--pingo);border-bottom:3px solid #cfe0ee;display:inline-block;min-width:60%;margin:.3rem auto}
+#cert img{position:absolute;width:15%;bottom:6%;right:6%}
+#cert .ass{display:flex;justify-content:space-around;margin-top:1.2rem;font-weight:700;color:var(--texto-suave)}
+#cert .ass span{border-top:2px solid #9fb3c4;padding-top:.3rem;min-width:30%}
+.timer{font-variant-numeric:tabular-nums}
+@media (max-width:700px){.historia{grid-template-columns:1fr}.historia img{width:160px;margin:0 auto}.cls{grid-template-columns:1fr}}
+@media print{body{background:#fff}header,.nao-imp,.fundo{display:none!important}.ecra{display:none!important}#e-cert{display:block!important}#cert{box-shadow:none;width:100%;max-width:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="barra nao-imp">
+  <a class="btn sec btn-ico" href="../../index.html#aula4" title="Voltar ao portefólio" aria-label="Voltar ao portefólio">⌂</a>
+  <div class="tit"><small>Aula 4 · Consolidação · ≈ 20 minutos</small><strong>Missão H₂O — O diário perdido da gota</strong></div>
+  <span class="chip" title="Páginas do diário recuperadas"><span class="paginas" id="hp"></span></span>
+  <span class="chip timer" title="Tempo de jogo">⏱ <span id="tempo">00:00</span></span>
+</header>
+<div class="fundo" id="fundo"></div>
+
+<section class="ecra ativo" id="e-inicio"><div class="conteudo capa">
+  <img src="../../Recursos/Personagens/web/pingo_preocupado_acenar.webp" alt="O Pingo a pedir ajuda.">
+  <h1>Missão H₂O</h1><p class="sub">O diário perdido da gota</p>
+  <p class="sub" style="font-size:1.1rem">5 salas · 5 páginas do diário · 1 código final</p>
+  <div class="bts"><button class="btn" id="bComecar">Começar a missão ▶</button><button class="btn sec" id="bInstr">Instruções</button></div>
+</div></section>
+
+<section class="ecra" id="e-hist"><div class="conteudo"><div class="cartao historia">
+  <img src="../../Recursos/Personagens/web/pingo_a_falar_apontar.webp" alt="O Pingo.">
+  <div><h2>A história</h2>
+  <p>«Cientistas, preciso novamente da vossa ajuda! Durante a minha viagem perdi as páginas do meu diário. Para conseguir reconstruir o meu percurso, terão de ultrapassar vários desafios. Estão preparados para a missão final?»</p>
+  <p>Em cada sala está escondida uma página do diário. Cada página tem um <b>algarismo</b>. Com os cinco algarismos, abrem o cadeado do diário.</p>
+  <div class="acoes"><button class="btn" id="bHistOk">Ver as instruções ▶</button></div></div>
+</div></div></section>
+
+<section class="ecra" id="e-instr"><div class="conteudo"><div class="cartao">
+  <h2>Instruções</h2>
+  <ol class="regras">
+    <li>Trabalhem em equipa (2 ou 3 alunos). Leiam cada desafio em voz alta e discutam antes de responder.</li>
+    <li>As salas abrem por ordem: cada sala é um pouco mais difícil do que a anterior.</li>
+    <li>Se precisarem, carreguem em <b>Pista</b>. Se errarem, leiam a explicação e <b>tentem de novo</b>: não há eliminação.</li>
+    <li>No fim de cada sala recuperam uma página do diário com um algarismo. Anotem-no!</li>
+    <li>Com os cinco algarismos, pela ordem das salas, abram o cadeado e recebam o certificado.</li>
+    <li>Tempo previsto: cerca de 20 minutos.</li>
+  </ol>
+  <div class="acoes"><button class="btn" id="bInstrOk">Ir para o mapa das salas ▶</button></div>
+</div></div></section>
+
+<section class="ecra" id="e-mapa"><div class="conteudo">
+  <div class="cartao"><h2>Escolham a sala</h2><div class="salas" id="salas"></div>
+    <div class="diario"><h3>O diário do Pingo</h3><div class="pags" id="pags"></div></div>
+    <div class="acoes"><button class="btn" id="bCad" disabled>Abrir o cadeado 🔒</button></div></div>
+</div></section>
+
+<section class="ecra" id="e-sala"><div class="conteudo"><div class="cartao">
+  <div class="sala-top"><img id="sImg" alt=""><div><h2 id="sTit"></h2><p id="sInt"></p></div></div>
+  <div class="desafio" id="des"></div>
+  <p class="fb" id="fb" role="status" aria-live="polite"></p>
+  <div class="acoes"><button class="btn" id="bConf">Confirmar</button><button class="btn sec" id="bPista">💡 Pista</button><button class="btn" id="bSeg" hidden>Seguinte ▶</button><button class="btn sec" id="bMapa">Mapa das salas</button></div>
+</div></div></section>
+
+<section class="ecra" id="e-cad"><div class="conteudo"><div class="cartao cadeado">
+  <h2>O cadeado do diário</h2><p>Escrevam os cinco algarismos pela ordem das salas (1 → 5).</p>
+  <div class="dig" id="dig"></div>
+  <p class="fb" id="fbCad" role="status" aria-live="polite"></p>
+  <div class="acoes" style="justify-content:center"><button class="btn" id="bAbrir">Abrir 🔓</button><button class="btn sec" id="bCadVolta">Voltar ao mapa</button></div>
+</div></div></section>
+
+<section class="ecra" id="e-fim"><div class="conteudo"><div class="cartao" style="text-align:center">
+  <img src="../../Recursos/Personagens/web/pingo_alegre_saltar.webp" alt="O Pingo a celebrar." style="width:200px">
+  <h2>Missão cumprida! O diário está completo.</h2>
+  <p style="font-family:var(--f-titulo);font-weight:700;font-size:1.3rem;color:var(--oceano);max-width:820px;margin:.4rem auto">«Obrigado por me acompanhares nesta aventura! Agora já sabes que a minha viagem nunca termina. Posso mudar de estado, percorrer diferentes caminhos e regressar a lugares onde já estive. Até à próxima viagem, cientista!»</p>
+  <p id="resumoFim"></p>
+  <label for="nome" style="font-weight:800;color:var(--oceano)">Nome para o certificado:</label><br>
+  <input id="nome" maxlength="60" style="border-radius:12px;border:2px solid #cfe0ee;padding:.5rem .8rem;font:inherit;font-size:1.1rem;width:min(420px,90%);margin:.4rem 0">
+  <div class="acoes" style="justify-content:center"><button class="btn" id="bCert">Ver o certificado 🏅</button><button class="btn sec" id="bOuvir">🔊 Ouvir o Pingo</button><button class="btn sec" id="bDeNovo">Jogar outra vez</button></div>
+  <audio id="aud" src="../../Recursos/Audio/aula4/a4_fim.mp3" preload="none"></audio>
+</div></div></section>
+
+<section class="ecra" id="e-cert"><div class="conteudo">
+  <div id="cert"><span class="t1">Certificado de participação</span><h1>Explorador do Ciclo da Água</h1>
+    <p>Certifica-se que</p><span class="nome" id="cNome">&nbsp;</span>
+    <p style="max-width:70%;margin:.3rem auto">participou na <b>Missão H₂O — O diário perdido da gota</b> e ajudou o Pingo a reconstruir a sua viagem pelo ciclo da água. Parabéns, cientista!</p>
+    <p><b>Data:</b> <span id="cData"></span></p>
+    <div class="ass"><span>O(A) professor(a)</span><span>Ciências Naturais · 5.º ano</span></div>
+    <img src="../../Recursos/Personagens/web/pingo_feliz_acenar.webp" alt="O Pingo."></div>
+  <div class="acoes nao-imp" style="justify-content:center"><button class="btn" id="bImp">Imprimir ou guardar em PDF</button><button class="btn sec" id="bCertVolta">Voltar</button></div>
+</div></section>
+
+<div class="festa" id="festa" aria-hidden="true"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CEN='../../Recursos/Cenarios/web/', PER='../../Recursos/Personagens/web/', ILU='../../Recursos/Ilustracoes/web/';
+const SALAS=[
+ {t:'Sala 1 — O segredo do Sol',bg:'oceano.webp',pg:'pingo_entusiasmado_apontar',dig:3,i:'Tudo começou num dia de muito calor, no oceano…',pagina:'Página 1: o Sol aqueceu-me e eu evaporei.',pista:'Pensa na roupa a secar no estendal: o que é preciso para ela secar depressa?',D:[
+  {tipo:'mc',q:'De onde vem grande parte da energia que faz a água evaporar na natureza?',o:['Da Lua.','Do Sol.','Apenas do vento.'],c:1,e:'O Sol fornece grande parte da energia necessária à evaporação da água.'},
+  {tipo:'tf',q:'Verdadeiro ou falso?',s:[['O vapor de água é visível.',false],['Na evaporação, a água passa do estado líquido ao estado gasoso.',true],['Uma poça seca mais depressa num dia de sol do que num dia nublado.',true]],e:'O vapor de água é invisível. Na evaporação, a água líquida passa a vapor de água, e o calor do Sol torna este processo mais rápido.'}]},
+ {t:'Sala 2 — O mistério das nuvens',bg:'nuvem.webp',pg:'pingo_pensativo_flutuar',dig:7,i:'Lá em cima, o ar estava frio e algo estranho aconteceu…',pagina:'Página 2: arrefeci, condensei e caí da nuvem.',pista:'Lembra-te das gotas no exterior de um copo com água muito fria.',D:[
+  {tipo:'mc',q:'De que são feitas as nuvens?',o:['De vapor de água.','De gotículas de água e/ou de cristais de gelo.','De fumo.'],c:1,e:'As nuvens são formadas por gotículas de água líquida e/ou cristais de gelo, que resultam da condensação do vapor de água.'},
+  {tipo:'multi',q:'Seleciona todas as formas de precipitação.',o:['Chuva','Neve','Granizo','Vapor de água'],c:[0,1,2],e:'Chuva, neve e granizo são formas de precipitação. O vapor de água é um gás invisível, não cai das nuvens.'},
+  {tipo:'ord',q:'Ordena o que aconteceu ao Pingo, do primeiro ao último passo.',o:['O vapor de água sobe na atmosfera.','O vapor de água arrefece.','Formam-se gotículas de água (condensação).','As gotículas juntam-se, ficam pesadas e caem (precipitação).'],e:'Primeiro o vapor sobe, depois arrefece e condensa em gotículas; quando estas se juntam e ficam pesadas, ocorre a precipitação.'}]},
+ {t:'Sala 3 — A floresta escondida',bg:'superficie_terrestre.webp',pg:'pingo_curioso_em_pe',dig:1,i:'Caí numa floresta e fui parar às raízes de uma árvore…',pagina:'Página 3: viajei dentro de uma planta e saí pelas folhas.',pista:'As plantas absorvem água por uma parte e libertam vapor por outra.',D:[
+  {tipo:'mc',q:'Por onde libertam as plantas a maior parte do vapor de água?',o:['Pelas raízes.','Pelas folhas.','Pelas flores.'],c:1,e:'Na transpiração, as plantas libertam vapor de água para a atmosfera principalmente através das folhas.'},
+  {tipo:'mc',img:'transpiracao_folha.webp',q:'Um aluno colocou um saco transparente à volta de um ramo com folhas. Horas depois, viu gotas de água no interior do saco. O que aconteceu?',o:['Choveu dentro do saco.','A planta libertou vapor de água, que condensou no saco.','O plástico do saco produziu água.'],c:1,e:'As folhas libertaram vapor de água (transpiração). Esse vapor condensou ao tocar no plástico, formando gotas.'},
+  {tipo:'ord',q:'Ordena o caminho da água dentro da planta.',o:['Água no solo','Raízes','Caule','Folhas','Atmosfera (vapor de água)'],e:'A água é absorvida pelas raízes, sobe pelo caule até às folhas e é libertada como vapor de água para a atmosfera.'}]},
+ {t:'Sala 4 — O labirinto subterrâneo',bg:'subterraneo.webp',pg:'pingo_surpreendido_em_pe',dig:9,i:'Uma chuvada levou-me para o subsolo. Por onde passar?',pagina:'Página 4: infiltrei-me no solo e circulei debaixo da terra.',pista:'Materiais com espaços grandes e ligados entre si deixam a água passar depressa.',D:[
+  {tipo:'cls',q:'Classifica cada material.',cx:['Deixa passar bem a água (permeável)','Deixa passar pouca ou nenhuma água'],o:[['Areia',0],['Brita (cascalho)',0],['Argila compacta',1],['Asfalto',1],['Cimento',1],['Terra de jardim solta',0]],e:'Areia, brita e terra solta têm espaços por onde a água passa (são permeáveis). Argila compacta, asfalto e cimento deixam passar muito pouca água.'},
+  {tipo:'mc',q:'Numa cidade, um jardim foi substituído por um parque de estacionamento asfaltado. O que acontece à água da chuva nesse local?',o:['Infiltra-se mais.','Escorre mais à superfície e infiltra-se menos.','Nada muda.'],c:1,e:'O asfalto é praticamente impermeável: diminui a infiltração e aumenta o escoamento superficial, o que pode provocar inundações.'},
+  {tipo:'mc',dados:true,q:'Uma turma fez a experiência dos funis e recolheu, em 5 minutos: areia 150 mL, terra argilosa 40 mL, brita 180 mL. Qual foi o material mais permeável nesta experiência?',o:['Terra argilosa.','Areia.','Brita.'],c:2,e:'No mesmo tempo, passou mais água pela brita (180 mL): foi o material mais permeável nesta experiência. Os resultados dependem dos materiais e da sua compactação.'}]},
+ {t:'Sala 5 — A grande viagem',bg:'bloco_paisagem_natural.webp',pg:'pingo_a_falar_apontar',dig:4,i:'Última sala! Reconstrói um percurso completo do Pingo.',pagina:'Página 5: a minha viagem nunca termina!',pista:'Começa no oceano e pensa: subir, arrefecer, cair, entrar no solo, viajar devagar e voltar a sair.',D:[
+  {tipo:'ord',q:'Ordena um percurso possível do Pingo, desde o oceano.',o:['Evaporação da água do oceano','Condensação numa nuvem','Precipitação sobre uma montanha','Infiltração no solo','Circulação subterrânea','Saída numa nascente e regresso ao rio'],e:'Este é um dos percursos possíveis: evaporação, condensação, precipitação, infiltração, circulação subterrânea e saída numa nascente. O rio leva depois a água de volta ao oceano.'},
+  {tipo:'mc',q:'Qual destas afirmações é verdadeira?',o:['A água segue sempre o mesmo percurso.','O ciclo da água começa sempre no oceano.','O ciclo da água não tem início nem fim, e a água pode seguir percursos diferentes.'],c:2,e:'O ciclo da água é contínuo: não tem início nem fim, e cada gota pode seguir caminhos diferentes (pela atmosfera, à superfície ou debaixo do solo).'}]}];
+const INC=['Boa! Continuem assim.','Excelente trabalho de equipa!','O Pingo está orgulhoso de vocês!','Mais uma pista resolvida!'];
+let E={feitas:[false,false,false,false,false],t0:null}, sala=0, d=0, resp=null;
+function ir(id){$$('.ecra').forEach(e=>e.classList.toggle('ativo',e.id===id));window.scrollTo(0,0);}
+function fundo(img){$('#fundo').style.backgroundImage=img?`url(${CEN+img})`:'none';}
+function cab(){$('#hp').innerHTML=E.feitas.map(f=>`<i class="${f?'ok':''}"></i>`).join('');}
+setInterval(()=>{if(!E.t0)return;const s=Math.floor((Date.now()-E.t0)/1000);$('#tempo').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},1000);
+function mapa(){fundo('paisagem_ciclo_agua.webp');ir('e-mapa');cab();
+  $('#salas').innerHTML=SALAS.map((s,k)=>{const aberta=k===0||E.feitas[k-1];return `<button class="sala ${E.feitas[k]?'feita':''}" data-k="${k}" ${aberta?'':'disabled'} aria-label="${s.t}${aberta?'':' (fechada)'}"><span class="im" style="background-image:url(${CEN+s.bg})"><b>${k+1}</b></span><span class="tx"><strong>${s.t.split(' — ')[1]}</strong><span>${E.feitas[k]?'Concluída':(aberta?'Aberta':'🔒 Conclui a sala anterior')}</span></span></button>`}).join('');
+  $$('.sala').forEach(b=>b.onclick=()=>abrirSala(+b.dataset.k));
+  $('#pags').innerHTML=SALAS.map((s,k)=>`<div class="pag ${E.feitas[k]?'ok':''}">${E.feitas[k]?`<span>${s.pagina}</span><span class="dig">${s.dig}</span>`:`<span>Página ${k+1}<br>(perdida)</span><span class="dig">?</span>`}</div>`).join('');
+  $('#bCad').disabled=!E.feitas.every(Boolean);}
+function abrirSala(k){sala=k;d=0;const s=SALAS[k];fundo(s.bg);$('#sImg').src=PER+s.pg+'.webp';$('#sTit').textContent=s.t;$('#sInt').textContent=s.i;ir('e-sala');desafio();}
+function desafio(){const s=SALAS[sala],x=s.D[d];resp=null;$('#fb').className='fb';$('#bConf').hidden=false;$('#bSeg').hidden=true;
+  let h=`<span class="n">Desafio ${d+1} de ${s.D.length}</span><h3>${x.q}</h3>`;
+  if(x.img)h+=`<img src="${ILU+x.img}" alt="" style="width:min(320px,100%);border-radius:14px;display:block;margin:.2rem 0 .5rem">`;
+  if(x.dados)h+='<table class="dados"><tr><th>Material</th><th>Água recolhida em 5 min</th></tr><tr><td>Areia</td><td>150 mL</td></tr><tr><td>Terra argilosa</td><td>40 mL</td></tr><tr><td>Brita</td><td>180 mL</td></tr></table>';
+  if(x.tipo==='mc'||x.tipo==='multi')h+=x.o.map((o,j)=>`<button class="op" aria-pressed="false" data-j="${j}"><span class="le">${'ABCD'[j]}</span><span>${o}</span></button>`).join('');
+  if(x.tipo==='tf')h+=x.s.map((st,j)=>`<div class="tf"><span>${st[0]}</span><span class="vf"><button aria-pressed="false" data-j="${j}" data-v="1">V</button> <button aria-pressed="false" data-j="${j}" data-v="0">F</button></span></div>`).join('');
+  if(x.tipo==='ord'){x.mist=x.mist||baralha(x.o.map((o,j)=>j));h+=`<div class="ord"><p style="margin:.2rem 0;font-weight:700;color:var(--texto-suave)">Toca nos cartões pela ordem certa:</p><div class="esc">${x.mist.map(j=>`<button data-j="${j}">${x.o[j]}</button>`).join('')}</div><ol id="seq"></ol><button class="btn sec peq" id="bApaga" style="padding:.3rem .7rem">Apagar ordem</button></div>`;}
+  if(x.tipo==='cls')h+=`<div class="cls"><div class="cx" data-c="0" role="button" tabindex="0"><h4>${x.cx[0]}</h4><div></div></div><div class="cx" data-c="1" role="button" tabindex="0"><h4>${x.cx[1]}</h4><div></div></div></div><div class="cls"><div class="itens" style="grid-column:1/3">${x.o.map((o,j)=>`<button data-j="${j}">${o[0]}</button>`).join('')}</div></div>`;
+  $('#des').innerHTML=h;
+  if(x.tipo==='mc'){resp=null;$$('#des .op').forEach(b=>b.onclick=()=>{$$('#des .op').forEach(o=>o.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');resp=+b.dataset.j;});}
+  if(x.tipo==='multi'){resp=new Set();$$('#des .op').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;resp.has(j)?resp.delete(j):resp.add(j);b.setAttribute('aria-pressed',resp.has(j));});}
+  if(x.tipo==='tf'){resp={};$$('#des .vf button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;resp[j]=b.dataset.v==='1';$$(`#des .vf button[data-j="${j}"]`).forEach(o=>o.setAttribute('aria-pressed',o===b));});}
+  if(x.tipo==='ord'){resp=[];const esc=$$('#des .esc button');esc.forEach(b=>b.onclick=()=>{resp.push(+b.dataset.j);b.disabled=true;$('#seq').innerHTML=resp.map(j=>`<li>${x.o[j]}</li>`).join('');});
+    $('#bApaga').onclick=()=>{resp=[];esc.forEach(b=>b.disabled=false);$('#seq').innerHTML='';};}
+  if(x.tipo==='cls'){resp={};let selj=null;$$('#des .itens button').forEach(b=>b.onclick=()=>{$$('#des .itens button').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');selj=+b.dataset.j;});
+    $$('#des .cx').forEach(c=>{const pôr=()=>{if(selj==null)return;resp[selj]=+c.dataset.c;const b=$(`#des .itens button[data-j="${selj}"]`);b.hidden=true;c.querySelector('div').insertAdjacentHTML('beforeend',`<span>${x.o[selj][0]}</span>`);selj=null;};c.onclick=pôr;c.onkeydown=e=>{if(e.key==='Enter')pôr()};});}}
+function baralha(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(a.every((v,i)=>v===i))a.reverse();return a}
+function correto(x){if(x.tipo==='mc')return resp===x.c;if(x.tipo==='multi')return resp.size===x.c.length&&x.c.every(j=>resp.has(j));
+  if(x.tipo==='tf')return x.s.every((st,j)=>resp[j]===st[1]);if(x.tipo==='ord')return resp.length===x.o.length&&resp.every((v,i)=>v===i);
+  if(x.tipo==='cls')return x.o.every((o,j)=>resp[j]===o[1]);}
+function respondido(x){if(x.tipo==='mc')return resp!=null;if(x.tipo==='multi')return resp.size>0;if(x.tipo==='tf')return Object.keys(resp).length===x.s.length;if(x.tipo==='ord')return resp.length===x.o.length;if(x.tipo==='cls')return Object.keys(resp).length===x.o.length;}
+$('#bConf').onclick=()=>{const s=SALAS[sala],x=s.D[d],f=$('#fb');
+  if(!respondido(x)){f.className='fb pista';f.textContent='Completem primeiro a resposta (todas as partes).';return;}
+  if(correto(x)){f.className='fb ok';f.innerHTML=`<b>${INC[Math.floor(Math.random()*INC.length)]}</b> ${x.e}`;$('#bConf').hidden=true;$('#bSeg').hidden=false;$('#bSeg').textContent=d<s.D.length-1?'Seguinte ▶':'Recuperar a página 📄';$('#bSeg').focus();}
+  else{f.className='fb no';f.innerHTML=`<b>Ainda não… mas estão perto!</b> ${x.e} Leiam a explicação e tentem de novo.`;setTimeout(()=>{if($('#fb').classList.contains('no'))desafio2();},100);}};
+function desafio2(){const x=SALAS[sala].D[d];const keep=$('#fb').innerHTML;desafio();$('#fb').className='fb no';$('#fb').innerHTML=keep;}
+$('#bSeg').onclick=()=>{const s=SALAS[sala];if(d<s.D.length-1){d++;desafio();}else{E.feitas[sala]=true;gravar();festa(40);mapa();}};
+$('#bPista').onclick=()=>{const f=$('#fb');f.className='fb pista';f.innerHTML='<b>Pista:</b> '+SALAS[sala].pista;};
+$('#bMapa').onclick=mapa;
+function gravar(){try{localStorage.setItem('a4_escape',JSON.stringify(E))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('a4_escape')||'null');if(s&&s.feitas)E=s}catch(e){}
+$('#bComecar').onclick=()=>{if(!E.t0){E.t0=Date.now();gravar();}if(E.feitas.some(Boolean))mapa();else{fundo('oceano.webp');ir('e-hist');}};
+$('#bInstr').onclick=()=>{fundo('oceano.webp');ir('e-instr');};$('#bHistOk').onclick=()=>ir('e-instr');$('#bInstrOk').onclick=()=>{if(!E.t0){E.t0=Date.now();gravar();}mapa();};
+$('#bCad').onclick=()=>{fundo('nuvem.webp');ir('e-cad');$('#dig').innerHTML=[0,1,2,3,4].map(k=>`<input inputmode="numeric" maxlength="1" aria-label="Algarismo da sala ${k+1}">`).join('');
+  const ins=$$('#dig input');ins.forEach((i,k)=>i.oninput=()=>{i.value=i.value.replace(/\D/g,'');if(i.value&&ins[k+1])ins[k+1].focus();});ins[0].focus();$('#fbCad').className='fb';};
+$('#bCadVolta').onclick=mapa;
+$('#bAbrir').onclick=()=>{const v=$$('#dig input').map(i=>i.value).join('');const cod=SALAS.map(s=>s.dig).join('');
+  if(v===cod){festa(140);fundo('bloco_paisagem_natural.webp');ir('e-fim');const s=Math.floor((Date.now()-(E.t0||Date.now()))/1000);$('#resumoFim').textContent=`Código ${cod} correto! Tempo da missão: ${Math.floor(s/60)} min ${s%60} s.`;}
+  else{$('#fbCad').className='fb no';$('#fbCad').textContent='O cadeado não abriu. Confirmem os algarismos das páginas do diário, pela ordem das salas 1, 2, 3, 4 e 5.';}};
+$('#bCert').onclick=()=>{$('#cNome').textContent=$('#nome').value.trim()||' ';$('#cData').textContent=new Date().toLocaleDateString('pt-PT',{day:'numeric',month:'long',year:'numeric'});fundo(null);ir('e-cert');};
+$('#bImp').onclick=()=>{try{print()}catch(e){}};$('#bCertVolta').onclick=()=>{fundo('bloco_paisagem_natural.webp');ir('e-fim');};
+$('#bOuvir').onclick=()=>{try{$('#aud').currentTime=0;$('#aud').play()}catch(e){}};
+$('#bDeNovo').onclick=()=>{E={feitas:[false,false,false,false,false],t0:null};gravar();cab();fundo(null);ir('e-inicio');$('#tempo').textContent='00:00';};
+function festa(n){const f=$('#festa');const cores=['#1E63D6','#0F9E93','#5FB4F0','#2F8A44','#E9A41F'];for(let k=0;k<n;k++){const i=document.createElement('i');i.style.left=Math.random()*100+'vw';i.style.background=cores[k%5];i.style.animationDelay=(Math.random()*.8)+'s';i.style.animationDuration=(2+Math.random()*1.5)+'s';f.appendChild(i);setTimeout(()=>i.remove(),4200);}}
+cab();
+</script>
+</body>
+</html>

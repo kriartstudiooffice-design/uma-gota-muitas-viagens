@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Os caminhos da gota — Corte do solo interativo | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+<style>
+html,body{height:100%;overflow:hidden;background:#EEF6FB;margin:0}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header.barra{display:flex;align-items:center;gap:.5rem;padding:.45rem .9rem;background:#fff;box-shadow:0 2px 12px rgba(11,59,102,.12);z-index:5;flex-wrap:wrap}
+.barra .tit{margin-right:auto;line-height:1.05}
+.barra .tit small{display:block;font-weight:800;color:var(--texto-suave);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .tit strong{font-family:var(--f-titulo);font-size:1.25rem;color:var(--oceano)}
+.chip{display:flex;align-items:center;gap:.4rem;background:var(--nevoa);border-radius:999px;padding:.3rem .8rem;font-weight:800;color:var(--oceano);font-size:.92rem}
+.btn.peq{padding:.42rem .85rem;font-size:.9rem}
+.seg{display:inline-flex;background:var(--nevoa);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:.38rem .8rem;font:inherit;font-weight:800;color:var(--texto-suave);cursor:pointer;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--oceano);box-shadow:var(--sombra-leve)}
+main{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#palco{position:relative;aspect-ratio:16/9;width:min(100vw,calc((100vh - 58px)*16/9));container-type:inline-size;overflow:hidden;background:#fff}
+#corte{position:absolute;inset:0;width:100%;height:100%}
+.hs{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:999px;background:#fff;color:var(--oceano);font-family:var(--f-titulo);font-weight:800;font-size:max(11px,1.25cqw);
+  padding:.3em .85em .3em .4em;display:flex;align-items:center;gap:.4em;box-shadow:0 6px 18px rgba(11,59,102,.28);cursor:pointer;z-index:3;white-space:nowrap}
+.hs .n{width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--pingo);font-size:.9em}
+.hs.visto .n{background:var(--folha)}
+.hs:focus-visible{outline:4px solid #E9A41F;outline-offset:3px}
+.fl{stroke-dasharray:12 14;animation:flui 1.1s linear infinite}
+.fl.lento{animation-duration:3.2s}
+@keyframes flui{to{stroke-dashoffset:-52}}
+.gota-chuva{animation:cai 1s linear infinite}
+@keyframes cai{from{transform:translateY(-40px);opacity:0}25%{opacity:1}to{transform:translateY(90px);opacity:0}}
+.rot{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:22px;paint-order:stroke;stroke:#fff;stroke-width:6px;fill:#0B3B66}
+.rot.p{font-size:17px}
+.urb{transition:opacity .8s}.nat{transition:opacity .8s}
+#palco.modo-nat .urb{opacity:0}#palco.modo-urb .nat{opacity:0}
+.realce{opacity:0;transition:opacity .4s}.realce.on{opacity:1}
+#medidor{position:absolute;right:1.2%;top:2%;background:rgba(255,255,255,.96);border-radius:16px;padding:.6em .8em;box-shadow:var(--sombra-leve);width:24cqw;font-size:max(10px,1cqw);z-index:4}
+#medidor h3{margin:0 0 .3em;font-size:1.15em;color:var(--oceano)}
+.lin{display:grid;grid-template-columns:7.5em 1fr 2.6em;gap:.4em;align-items:center;margin:.25em 0;font-weight:700;color:var(--texto)}
+.lin .b{height:.9em;border-radius:99px;background:var(--nevoa);overflow:hidden}
+.lin .b i{display:block;height:100%;border-radius:99px;transition:width .8s}
+#medidor small{display:block;color:var(--texto-suave);margin-top:.3em;font-size:.85em}
+#faixa{position:absolute;left:1%;bottom:1.5%;display:flex;align-items:flex-end;gap:.5cqw;z-index:4;max-width:55cqw}
+#pingo{width:8cqw;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+#fala{background:#fff;border-radius:16px;padding:.55em .85em;font-weight:700;color:var(--texto);font-size:max(11px,1.15cqw);box-shadow:var(--sombra-leve);margin-bottom:3.5cqw}
+.veu{position:fixed;inset:0;background:rgba(11,59,102,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+.veu.ab{display:flex}
+.janela{background:#fff;border-radius:22px;max-width:760px;width:100%;max-height:calc(100vh - 24px);overflow:auto;box-shadow:var(--sombra);padding:1.2rem 1.4rem}
+.janela h2{margin:.1rem 0 .5rem;color:var(--oceano);font-size:1.7rem}
+.janela .tag{display:inline-block;background:var(--pingo);color:#fff;border-radius:999px;padding:.15rem .7rem;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.janela .def{font-size:1.12rem;line-height:1.45}
+.janela .ex{background:var(--menta);border-radius:14px;padding:.7rem .9rem;color:#174d2a}
+.janela .ex b{display:block;font-family:var(--f-titulo)}
+.janela .nota{background:#FFF6DF;border-radius:14px;padding:.6rem .85rem;color:#6b4a07}
+.janela .acoes{display:flex;gap:.5rem;flex-wrap:wrap}
+/* vista 3D */
+#vista3d{position:absolute;inset:0;display:none;background:#fff}
+#palco.ver3d #vista3d{display:block}
+#palco.ver3d #corte,#palco.ver3d .hs,#palco.ver3d #medidor{visibility:hidden}
+.comp{position:absolute;inset:0;overflow:hidden}
+.comp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.comp .topo{clip-path:inset(0 0 0 50%)}
+.comp .linha{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);transform:translateX(-2px)}
+.comp .pega{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:3.6cqw;height:3.6cqw;min-width:36px;min-height:36px;border-radius:50%;background:#fff;box-shadow:var(--sombra);display:grid;place-items:center;font-weight:800;color:var(--oceano)}
+.comp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.et{position:absolute;top:2%;background:rgba(255,255,255,.95);border-radius:12px;padding:.25em .7em;font-family:var(--f-titulo);font-weight:800;color:var(--oceano);font-size:max(12px,1.4cqw);box-shadow:var(--sombra-leve)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="barra">
+  <a class="btn sec btn-ico" href="../../index.html#aula3" title="Voltar ao portefólio" aria-label="Voltar ao portefólio">⌂</a>
+  <div class="tit"><small>Aula 3 · Desenvolvimento · 10 minutos</small><strong>Os caminhos da gota debaixo e à superfície do solo</strong></div>
+  <span class="chip">Explorados: <span id="cont">0</span>/6</span>
+  <div class="seg" role="group" aria-label="Tipo de paisagem"><button id="mNat" aria-pressed="true">Paisagem natural</button><button id="mUrb" aria-pressed="false">Paisagem urbanizada</button></div>
+  <button class="btn sec peq" id="b3d" aria-pressed="false">Vista 3D lado a lado</button>
+  <button class="btn sec peq" id="bEcra" title="Ecrã inteiro">⛶</button>
+</header>
+<main>
+<div id="palco" class="modo-nat">
+<svg id="corte" viewBox="0 0 1600 900" role="img" aria-label="Corte do solo: à superfície há vegetação, um rio e uma zona que pode ser natural ou urbanizada; por baixo, camadas de solo, uma camada permeável com água subterrânea e rocha impermeável. Uma nascente surge na encosta.">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE8F8"/><stop offset="1" stop-color="#F2F9FD"/></linearGradient>
+    <pattern id="areia" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#E3CF9E"/><circle cx="5" cy="6" r="2" fill="#CDB57F"/><circle cx="16" cy="14" r="2.4" fill="#C9AE74"/><circle cx="10" cy="19" r="1.6" fill="#D8C38F"/></pattern>
+    <pattern id="aguasub" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#9CC8EA"/><circle cx="5" cy="6" r="2" fill="#C5DFF1"/><circle cx="16" cy="14" r="2.4" fill="#B7D6EE"/><circle cx="10" cy="19" r="1.6" fill="#D0E6F5"/></pattern>
+    <pattern id="rocha" width="80" height="50" patternUnits="userSpaceOnUse"><rect width="80" height="50" fill="#8A8C92"/><path d="M0 25h80M40 0v25M20 25v25M60 25v25" stroke="#74767C" stroke-width="3"/></pattern>
+    <linearGradient id="solo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B4A2B"/><stop offset="1" stop-color="#9C6B3E"/></linearGradient>
+    <marker id="mB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E63D6"/></marker>
+    <marker id="mV" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F8A44"/></marker>
+    <marker id="mT" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F9E93"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#ceu)"/>
+  <!-- nuvem e chuva -->
+  <g fill="#C7D3DF"><circle cx="560" cy="80" r="50"/><circle cx="620" cy="60" r="60"/><circle cx="690" cy="78" r="52"/><circle cx="1150" cy="75" r="48"/><circle cx="1210" cy="58" r="58"/><circle cx="1275" cy="78" r="48"/><rect x="520" y="78" width="210" height="45" rx="22"/><rect x="1110" y="75" width="205" height="45" rx="22"/></g>
+  <g stroke="#1E63D6" stroke-width="4" stroke-linecap="round" opacity=".75">
+    <line class="gota-chuva" x1="300" y1="160" x2="292" y2="182"/><line class="gota-chuva" x1="380" y1="150" x2="372" y2="172" style="animation-delay:-.3s"/><line class="gota-chuva" x1="460" y1="165" x2="452" y2="187" style="animation-delay:-.6s"/>
+    <line class="gota-chuva" x1="560" y1="150" x2="552" y2="172" style="animation-delay:-.2s"/><line class="gota-chuva" x1="640" y1="160" x2="632" y2="182" style="animation-delay:-.8s"/><line class="gota-chuva" x1="720" y1="150" x2="712" y2="172" style="animation-delay:-.5s"/>
+    <line class="gota-chuva" x1="1080" y1="160" x2="1072" y2="182" style="animation-delay:-.4s"/><line class="gota-chuva" x1="1160" y1="150" x2="1152" y2="172" style="animation-delay:-.7s"/><line class="gota-chuva" x1="1240" y1="165" x2="1232" y2="187" style="animation-delay:-.1s"/>
+    <line class="gota-chuva" x1="1320" y1="150" x2="1312" y2="172" style="animation-delay:-.9s"/><line class="gota-chuva" x1="1400" y1="160" x2="1392" y2="182" style="animation-delay:-.35s"/><line class="gota-chuva" x1="1480" y1="150" x2="1472" y2="172" style="animation-delay:-.65s"/></g>
+  <!-- rocha impermeável -->
+  <rect x="0" y="740" width="1600" height="160" fill="url(#rocha)"/>
+  <!-- camada permeável (areia/cascalho) -->
+  <path d="M0 380 L560 440 C640 450 700 470 760 480 L880 480 C940 470 1000 452 1600 452 L1600 740 L0 740 Z" fill="url(#areia)"/>
+  <!-- água subterrânea (zona saturada) -->
+  <path id="zsat" d="M0 440 C150 444 330 428 470 410 C495 404 510 398 520 395 C560 430 640 500 760 515 L880 515 C1000 520 1200 545 1600 560 L1600 740 L0 740 Z" fill="url(#aguasub)"/>
+  <path d="M0 440 C150 444 330 428 470 410 C495 404 510 398 520 395 C560 430 640 500 760 515 L880 515 C1000 520 1200 545 1600 560" fill="none" stroke="#1E63D6" stroke-width="3" stroke-dasharray="10 8"/>
+  <!-- solo (camada superficial) -->
+  <path d="M0 300 C200 315 380 350 560 405 C640 430 700 455 760 468 L880 468 C940 455 1000 440 1600 440 L1600 470 C1000 470 940 485 880 500 L760 500 C700 488 640 465 560 440 C380 386 200 350 0 336 Z" fill="url(#solo)"/>
+  <!-- rio -->
+  <path d="M760 468 C780 505 860 505 880 468 Z" fill="#3B87C4"/>
+  <path d="M770 472 C790 496 850 496 870 472" fill="none" stroke="#9fd0f5" stroke-width="4"/>
+  <!-- superfície natural: relva + árvores (encosta e zona direita no modo natural) -->
+  <path d="M0 300 C200 315 380 350 560 405 C640 430 700 455 760 468" fill="none" stroke="#4FA845" stroke-width="12" stroke-linecap="round"/>
+  <g class="nat"><path d="M880 468 C940 455 1000 440 1600 440" fill="none" stroke="#4FA845" stroke-width="12"/>
+    <g fill="#2F8A44"><circle cx="1010" cy="395" r="34"/><circle cx="1050" cy="380" r="40"/><circle cx="1240" cy="390" r="38"/><circle cx="1285" cy="375" r="44"/><circle cx="1450" cy="392" r="36"/><circle cx="1490" cy="380" r="40"/></g>
+    <g fill="#6B4A2B"><rect x="1025" y="405" width="12" height="36"/><rect x="1262" y="405" width="12" height="36"/><rect x="1468" y="405" width="12" height="36"/></g></g>
+  <g fill="#2F8A44"><circle cx="90" cy="250" r="38"/><circle cx="130" cy="235" r="44"/><circle cx="300" cy="275" r="36"/><circle cx="335" cy="262" r="42"/></g>
+  <g fill="#6B4A2B"><rect x="108" y="262" width="12" height="50"/><rect x="315" y="290" width="12" height="44"/></g>
+  <!-- superfície urbanizada -->
+  <g class="urb">
+    <path d="M880 468 C940 455 1000 440 1600 440 L1600 452 C1000 452 940 468 880 480 Z" fill="#4A4C52"/>
+    <g fill="#E8DCC8" stroke="#B9AB93" stroke-width="3"><rect x="1000" y="300" width="110" height="142"/><rect x="1140" y="250" width="120" height="192"/><rect x="1300" y="320" width="100" height="122"/><rect x="1430" y="280" width="130" height="162"/></g>
+    <g fill="#7FA9C9"><rect x="1020" y="320" width="26" height="26"/><rect x="1064" y="320" width="26" height="26"/><rect x="1020" y="370" width="26" height="26"/><rect x="1064" y="370" width="26" height="26"/>
+      <rect x="1160" y="270" width="28" height="28"/><rect x="1212" y="270" width="28" height="28"/><rect x="1160" y="320" width="28" height="28"/><rect x="1212" y="320" width="28" height="28"/><rect x="1160" y="370" width="28" height="28"/><rect x="1212" y="370" width="28" height="28"/>
+      <rect x="1320" y="340" width="24" height="24"/><rect x="1360" y="340" width="24" height="24"/><rect x="1450" y="300" width="28" height="28"/><rect x="1510" y="300" width="28" height="28"/><rect x="1450" y="350" width="28" height="28"/><rect x="1510" y="350" width="28" height="28"/></g>
+    <rect x="955" y="446" width="36" height="10" fill="#222" rx="3"/><text class="rot p" x="900" y="430">sarjeta</text>
+    <path class="fl" d="M1580 432 L1300 432 L1000 438 L975 444" fill="none" stroke="#1E63D6" stroke-width="9" stroke-linecap="round" marker-end="url(#mB)"/>
+    <ellipse cx="1120" cy="441" rx="44" ry="6" fill="#5FB4F0" opacity=".9"/>
+  </g>
+  <!-- infiltração (natural: encosta e direita) -->
+  <g id="g-inf">
+    <path class="fl lento" d="M230 330 L230 470" stroke="#2F8A44" stroke-width="8" fill="none" marker-end="url(#mV)"/>
+    <path class="fl lento" d="M420 375 L420 478" stroke="#2F8A44" stroke-width="8" fill="none" marker-end="url(#mV)"/>
+    <g class="nat"><path class="fl lento" d="M1100 450 L1100 530" stroke="#2F8A44" stroke-width="8" fill="none" marker-end="url(#mV)"/><path class="fl lento" d="M1380 450 L1380 545" stroke="#2F8A44" stroke-width="8" fill="none" marker-end="url(#mV)"/></g>
+  </g>
+  <!-- escoamento superficial na encosta -->
+  <path id="g-esc" class="fl" d="M90 300 C260 318 420 360 560 410 C640 436 700 456 755 470" fill="none" stroke="#1E63D6" stroke-width="7" stroke-linecap="round" marker-end="url(#mB)"/>
+  <!-- circulação subterrânea -->
+  <g id="g-circ">
+    <path class="fl lento" d="M40 600 C250 610 450 600 640 580 C700 570 740 545 770 520" stroke="#0F9E93" stroke-width="8" fill="none" marker-end="url(#mT)"/>
+    <path class="fl lento" d="M1560 640 C1300 640 1050 610 920 570 C895 560 880 540 872 520" stroke="#0F9E93" stroke-width="8" fill="none" marker-end="url(#mT)"/>
+  </g>
+  <!-- nascente -->
+  <g id="g-nas">
+    <path d="M430 432 C470 420 500 405 516 397" stroke="#0F9E93" stroke-width="8" fill="none" class="fl lento"/>
+    <circle cx="520" cy="394" r="13" fill="#5FB4F0" stroke="#fff" stroke-width="3"/>
+    <path class="fl" d="M530 398 C590 418 660 442 710 458 C735 465 750 469 760 472" fill="none" stroke="#1E63D6" stroke-width="6" marker-end="url(#mB)"/>
+  </g>
+  <!-- realces das camadas -->
+  <path class="realce" id="r-perm" d="M0 380 L560 440 C640 450 700 470 760 480 L880 480 C940 470 1000 452 1600 452 L1600 740 L0 740 Z" fill="none" stroke="#E9A41F" stroke-width="8"/>
+  <rect class="realce" id="r-imp" x="4" y="744" width="1592" height="152" fill="none" stroke="#B4561C" stroke-width="8"/>
+  <!-- rótulos fixos -->
+  <text class="rot" x="1380" y="600">água subterrânea</text>
+  <text class="rot" x="1290" y="830">rocha impermeável</text>
+  <text class="rot p" x="40" y="430">camada permeável (areia e cascalho)</text>
+  <text class="rot p" x="1255" y="500">solo</text>
+  <text class="rot p" x="780" y="535">rio</text>
+  <text class="rot p" x="455" y="368">nascente</text>
+  <text class="rot p" x="1270" y="583">nível da água subterrânea</text>
+</svg>
+<button class="hs" data-k="inf" style="left:16%;top:43%"><span class="n">1</span>Infiltração</button>
+<button class="hs" data-k="esc" style="left:20%;top:30%"><span class="n">2</span>Escoamento superficial</button>
+<button class="hs" data-k="perm" style="left:63%;top:55%"><span class="n">3</span>Permeabilidade</button>
+<button class="hs" data-k="sub" style="left:84%;top:71%"><span class="n">4</span>Água subterrânea</button>
+<button class="hs" data-k="circ" style="left:30%;top:69%"><span class="n">5</span>Circulação subterrânea</button>
+<button class="hs" data-k="nas" style="left:38%;top:36%"><span class="n">6</span>Nascente</button>
+<div id="medidor" aria-live="polite"><h3 id="mt">Paisagem natural</h3>
+  <div class="lin"><span>Infiltra-se</span><span class="b"><i id="bInf" style="background:var(--folha)"></i></span><b id="vInf"></b></div>
+  <div class="lin"><span>Escorre à superfície</span><span class="b"><i id="bEsc" style="background:var(--pingo)"></i></span><b id="vEsc"></b></div>
+  <div class="lin"><span>Volta ao ar</span><span class="b"><i id="bEva" style="background:var(--pinguinha)"></i></span><b id="vEva"></b></div>
+  <small>Percentagens aproximadas da água da chuva, num exemplo típico (FISRWG, 1998). Os valores reais variam de local para local.</small></div>
+<div id="vista3d"><div class="comp" id="comp"><img src="../../Recursos/Cenarios/web/bloco_paisagem_natural.webp" alt="Paisagem natural em bloco."><img class="topo" id="topo" src="../../Recursos/Cenarios/web/bloco_paisagem_urbanizada.webp" alt="A mesma paisagem com uma zona urbanizada.">
+  <div class="linha" id="linha"></div><div class="pega" id="pega">⇆</div><input type="range" min="0" max="100" value="50" id="rng" aria-label="Comparar paisagem natural e paisagem urbanizada"></div>
+  <span class="et" style="left:2%">Natural</span><span class="et" style="right:2%">Urbanizada</span></div>
+<div id="faixa"><img id="pingo" src="../../Recursos/Personagens/web/pingo_curioso_em_pe.webp" alt=""><p id="fala" aria-live="polite">Quando chove, posso seguir vários caminhos. Toca nos números para os descobrir e compara as duas paisagens.</p></div>
+</div>
+</main>
+</div>
+<div class="veu" id="veu" role="dialog" aria-modal="true" aria-labelledby="jt"><div class="janela"><span class="tag" id="jtag"></span><h2 id="jt"></h2><p class="def" id="jd"></p><p class="ex" id="je"></p><p class="nota" id="jn" hidden></p>
+  <div class="acoes"><button class="btn sec" id="jF">Fechar</button></div></div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PER='../../Recursos/Personagens/web/';
+const J={
+ inf:{t:'Infiltração',d:'Parte da água da chuva entra no solo e desce através dos espaços (poros) entre as partículas. É a infiltração.',e:'Depois de uma chuvada, a terra de um jardim fica húmida por dentro: a água infiltrou-se.',f:'Entrei no solo por entre os grãos de terra. Aqui em baixo é escuro, mas muito interessante!',p:'pingo_surpreendido_em_pe',hl:['g-inf']},
+ esc:{t:'Escoamento superficial',d:'Quando a água não consegue infiltrar-se (ou quando chove muito depressa), corre à superfície do terreno até aos rios, aos lagos, ao mar ou às sarjetas. É o escoamento superficial.',e:'Numa rua asfaltada, a água da chuva corre pelo passeio até à sarjeta.',f:'Numa encosta ou no asfalto, deslizo pela superfície como num escorrega!',p:'pingo_entusiasmado_a_cair',hl:['g-esc'],nota:'A água pode seguir vários caminhos ao mesmo tempo: uma parte infiltra-se, outra escorre e outra evapora.'},
+ perm:{t:'Permeabilidade',d:'A permeabilidade é a capacidade de um material deixar passar a água. Materiais com espaços maiores e ligados entre si (como a areia ou o cascalho) são permeáveis; a argila compacta, o asfalto e muitas rochas deixam passar muito pouca água (são pouco permeáveis ou impermeáveis).',e:'Num vaso com terra arenosa a água sai depressa por baixo; num vaso com terra argilosa demora muito mais.',f:'Na areia passo depressa; na argila e no asfalto fico quase parado!',p:'pingo_pensativo_pensar',hl:['r-perm','r-imp']},
+ sub:{t:'Água subterrânea',d:'A água que se infiltra pode acumular-se debaixo do solo, a encher os espaços entre os grãos de areia e cascalho ou as fendas das rochas. É a água subterrânea. A linha tracejada mostra o limite superior dessa água.',e:'Os poços e furos vão buscar água subterrânea.',f:'Debaixo dos nossos pés há muita água guardada entre os grãos e nas fendas das rochas.',p:'pingo_feliz_apontar',hl:['zsat']},
+ circ:{t:'Circulação subterrânea',d:'A água subterrânea não está parada: move-se lentamente através dos materiais permeáveis, muitas vezes durante meses ou anos, até chegar a rios, nascentes ou ao mar.',e:'Mesmo sem chover há semanas, muitos rios continuam a ter água, que lhes chega por circulação subterrânea.',f:'Aqui em baixo viajo devagar, muito devagar… mas acabo por chegar a um rio ou a uma nascente.',p:'pingo_a_falar_em_pe',hl:['g-circ']},
+ nas:{t:'Nascente',d:'Uma nascente é um local onde a água subterrânea sai naturalmente para a superfície, por exemplo na encosta de um monte.',e:'Muitas fontes nas aldeias aproveitam nascentes. A água engarrafada «de nascente» também vem destes locais.',f:'Voltei a ver a luz do dia! Saí por uma nascente e vou a caminho do rio.',p:'pingo_alegre_saltar',hl:['g-nas']}};
+const vistos=new Set();
+function fala(t,p){$('#fala').textContent=t;if(p)$('#pingo').src=PER+p+'.webp';}
+let ultimo=null;
+function abrir(k){const x=J[k];ultimo=document.activeElement;$('#jtag').textContent=`${Object.keys(J).indexOf(k)+1} de 6`;$('#jt').textContent=x.t;$('#jd').textContent=x.d;$('#je').innerHTML='<b>No dia a dia</b>'+x.e;
+  const n=$('#jn');if(x.nota){n.hidden=false;n.textContent=x.nota}else n.hidden=true;$('#veu').classList.add('ab');$('#jF').focus();
+  vistos.add(k);$('#cont').textContent=vistos.size;$$('.hs').forEach(b=>b.classList.toggle('visto',vistos.has(b.dataset.k)));fala(x.f,x.p);
+  ['g-inf','g-esc','g-circ','g-nas','zsat','r-perm','r-imp'].forEach(id=>{const el=$('#'+id);if(!el)return;if(el.classList.contains('realce'))el.classList.toggle('on',x.hl.includes(id));el.style.opacity=x.hl.includes(id)||el.classList.contains('realce')?'':'.35';});
+  if(vistos.size===6)setTimeout(()=>fala('Descobriste os 6! Agora carrega em «Paisagem urbanizada» e compara o que acontece à água da chuva.','pingo_entusiasmado_apontar'),400);}
+function fechar(){$('#veu').classList.remove('ab');if(ultimo)ultimo.focus();setTimeout(()=>['g-inf','g-esc','g-circ','g-nas','zsat'].forEach(id=>$('#'+id).style.opacity=''),2500);}
+$$('.hs').forEach(b=>b.onclick=()=>abrir(b.dataset.k));$('#jF').onclick=fechar;$('#veu').onclick=e=>{if(e.target.id==='veu')fechar()};document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
+const V={nat:[50,10,40,'Paisagem natural'],urb:[15,55,30,'Paisagem urbanizada (75–100% impermeável)']};
+function modo(m){$('#palco').classList.toggle('modo-nat',m==='nat');$('#palco').classList.toggle('modo-urb',m==='urb');$('#mNat').setAttribute('aria-pressed',m==='nat');$('#mUrb').setAttribute('aria-pressed',m==='urb');
+  const v=V[m];$('#mt').textContent=v[3];[['Inf',0],['Esc',1],['Eva',2]].forEach(([k,i])=>{$('#b'+k).style.width=v[i]+'%';$('#v'+k).textContent=v[i]+'%';});
+  fala(m==='urb'?'Com tanto asfalto e cimento, quase não consigo entrar no solo: escorro para a sarjeta e posso provocar inundações.':'Com solo e plantas, muita água da chuva consegue infiltrar-se e alimentar a água subterrânea.',m==='urb'?'pingo_preocupado_em_pe':'pingo_feliz_em_pe');}
+$('#mNat').onclick=()=>modo('nat');$('#mUrb').onclick=()=>modo('urb');
+$('#b3d').onclick=e=>{const on=$('#palco').classList.toggle('ver3d');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Voltar ao corte':'Vista 3D lado a lado';};
+$('#rng').oninput=e=>{const v=e.target.value;$('#topo').style.clipPath=`inset(0 0 0 ${v}%)`;$('#linha').style.left=v+'%';$('#pega').style.left=v+'%';};
+$('#bEcra').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+modo('nat');
+</script>
+</body>
+</html>

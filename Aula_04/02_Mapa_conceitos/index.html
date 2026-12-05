@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula 4 — Mapa de conceitos do ciclo da água | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+<style>
+html,body{height:100%;margin:0;background:#EEF6FB}
+#app{display:flex;flex-direction:column;min-height:100%}
+header.barra{display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem;background:#fff;box-shadow:0 2px 12px rgba(11,59,102,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.barra .tit{margin-right:auto;line-height:1.05}
+.barra .tit small{display:block;font-weight:800;color:var(--texto-suave);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .tit strong{font-family:var(--f-titulo);font-size:1.25rem;color:var(--oceano)}
+.chip{display:flex;align-items:center;gap:.4rem;background:var(--nevoa);border-radius:999px;padding:.3rem .8rem;font-weight:800;color:var(--oceano);font-size:.92rem}
+.btn.peq{padding:.42rem .85rem;font-size:.9rem}
+.banco{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;padding:.6rem .8rem;background:#fff;box-shadow:0 2px 10px rgba(11,59,102,.08)}
+.banco button{border:3px solid var(--pingo);background:#fff;color:var(--oceano);border-radius:999px;padding:.35rem .85rem;font-family:var(--f-titulo);font-weight:800;font-size:1.02rem;cursor:pointer;touch-action:none}
+.banco button.sel{background:var(--pingo);color:#fff}
+.banco button.usado{opacity:.25;pointer-events:none}
+.banco .info{width:100%;text-align:center;color:var(--texto-suave);font-weight:700;font-size:.9rem;margin:0}
+main{flex:1;display:flex;justify-content:center;padding:.6rem}
+#mapa{width:min(100%,calc((100vh - 190px)*16/9));height:auto;background:#fff;border-radius:22px;box-shadow:var(--sombra)}
+.no rect{fill:#EEF6FB;stroke:#9fc0dc;stroke-width:3;stroke-dasharray:10 8;rx:22}
+.no.cheio rect{fill:#fff;stroke:#1E63D6;stroke-dasharray:none}
+.no.certo rect{fill:#E2F5E8;stroke:#1F7A44;stroke-dasharray:none}
+.no.errado rect{fill:#FDF0E4;stroke:#B4561C;stroke-dasharray:none}
+.no{cursor:pointer}
+.no:focus{outline:none}.no:focus-visible rect{stroke:#E9A41F;stroke-width:6}
+.no text{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:27px;fill:#0B3B66;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.no text.vazio{fill:#9fb3c4;font-size:22px}
+.lig path{fill:none;stroke:#5E8CB3;stroke-width:4}
+.lig text{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:18px;fill:#3E5A73;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:6px}
+.fb{max-width:1100px;margin:.2rem auto .8rem;padding:.6rem .9rem;border-radius:14px;font-weight:700;text-align:center;display:none}
+.fb.ok{display:block;background:var(--certo-fundo);color:#174d2a}.fb.no{display:block;background:var(--tentar-fundo);color:#7a3510}
+[hidden]{display:none!important}
+@media print{header,.banco,.fb{display:none}#mapa{box-shadow:none;width:100%}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="barra">
+  <a class="btn sec btn-ico" href="../../index.html#aula4" title="Voltar ao portefólio" aria-label="Voltar ao portefólio">⌂</a>
+  <div class="tit"><small>Aula 4 · Revisão · 10 minutos</small><strong>Reconstrói o mapa do ciclo da água</strong></div>
+  <span class="chip">Certos: <span id="pts">0</span>/10</span>
+  <button class="btn peq" id="bVer">Verificar</button>
+  <button class="btn sec peq" id="bLimpar">Limpar</button>
+  <a class="btn sec peq" href="Mapa_conceitos_imprimir.pdf" target="_blank" rel="noopener">Versão para imprimir</a>
+</header>
+<div class="banco" id="banco" aria-label="Conceitos"><p class="info">Toca num conceito e depois no espaço do mapa onde ele deve ficar (também podes arrastar).</p></div>
+<p class="fb" id="fb" role="status" aria-live="polite"></p>
+<main><svg id="mapa" viewBox="0 0 1600 900" role="group" aria-label="Mapa de conceitos do ciclo da água com dez espaços para completar."></svg></main>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NOS=[['Sol',170,110],['Evaporação',430,340],['Oceanos',170,580],['Transpiração',830,340],['Atmosfera',830,110],['Condensação',1420,110],['Precipitação',1420,420],['Infiltração',1270,720],['Escoamento superficial',830,580],['Circulação subterrânea',720,810]];
+const LIG=[[0,1,'fornece energia para a'],[2,1,'a água líquida dos oceanos sofre'],[1,4,'leva vapor de água para a'],[3,4,'as plantas libertam vapor de água para a'],[4,5,'o vapor de água arrefece e dá-se a'],[5,6,'as gotículas e os cristais de gelo das nuvens caem por'],[6,7,'num solo permeável ocorre a'],[6,8,'numa superfície impermeável ocorre o'],[8,2,'rios e ribeiros levam a água até aos'],[7,9,'a água subterrânea move-se por'],[9,2,'chega a nascentes, rios e']];
+const W=260,H=74; let sel=null, col={};
+function ponto(a,b){const [x1,y1]=[NOS[a][1],NOS[a][2]],[x2,y2]=[NOS[b][1],NOS[b][2]];const dx=x2-x1,dy=y2-y1;const t1=Math.min(Math.abs((W/2+8)/dx||1e9),Math.abs((H/2+8)/dy||1e9)),t2=t1;
+  return [x1+dx*t1,y1+dy*t1,x2-dx*t2,y2-dy*t2];}
+function desenhar(){let s='<defs><marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5E8CB3"/></marker></defs>';
+  LIG.forEach(([a,b,t])=>{const [x1,y1,x2,y2]=ponto(a,b);const mx=(x1+x2)/2,my=(y1+y2)/2;const ws=t.split(' ');let l1='',l2='';ws.forEach(w=>{if((l1+' '+w).trim().length<=24&&!l2)l1=(l1+' '+w).trim();else l2=(l2+' '+w).trim();});
+    if(l2&&l2.split(' ').length===1&&l2.length<=3){const a=l1.split(' ');l2=a.pop()+' '+l2;l1=a.join(' ');}
+    s+=`<g class="lig"><path d="M${x1} ${y1} L${x2} ${y2}" marker-end="url(#m)"/><text x="${mx}" y="${my-(l2?14:4)}">${l1}${l2?`<tspan x="${mx}" dy="20">${l2}</tspan>`:''}</text></g>`;});
+  NOS.forEach(([c,x,y],i)=>{const v=col[i];s+=`<g class="no ${v!=null?'cheio':''}" data-i="${i}" tabindex="0" role="button" aria-label="Espaço ${i+1}${v!=null?': '+NOS[v][0]:', vazio'}"><rect x="${x-W/2}" y="${y-H/2}" width="${W}" height="${H}" rx="22"/><text x="${x}" y="${y}" class="${v!=null?'':'vazio'}" style="${v!=null&&NOS[v][0].length>13?'font-size:21px':''}">${v!=null?NOS[v][0]:'?'}</text></g>`;});
+  $('#mapa').innerHTML=s;
+  $$('.no').forEach(g=>{g.onclick=()=>colocar(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();colocar(+g.dataset.i)}};
+    g.ondragover=e=>e.preventDefault();g.ondrop=e=>{e.preventDefault();colocar(+g.dataset.i)};});}
+function banco(){const usados=new Set(Object.values(col));const ordem=[4,7,1,9,0,5,2,8,6,3];
+  $('#banco').innerHTML='<p class="info">Toca num conceito e depois no espaço do mapa onde ele deve ficar (também podes arrastar).</p>'+ordem.map(k=>`<button draggable="true" data-k="${k}" class="${usados.has(k)?'usado':''} ${sel===k?'sel':''}">${NOS[k][0]}</button>`).join('');
+  $$('#banco button').forEach(b=>{b.onclick=()=>{sel=+b.dataset.k;banco();};b.ondragstart=()=>{sel=+b.dataset.k}});}
+function colocar(i){if(sel==null){if(col[i]!=null){delete col[i];banco();desenhar();}return;}
+  for(const k in col)if(col[k]===sel)delete col[k];col[i]=sel;sel=null;banco();desenhar();$('#fb').className='fb';}
+$('#bVer').onclick=()=>{let c=0,f=0;NOS.forEach((n,i)=>{const g=$(`.no[data-i="${i}"]`);if(col[i]==null){f++;return}if(col[i]===i){c++;g.classList.add('certo')}else g.classList.add('errado');});
+  $('#pts').textContent=c;const fb=$('#fb');
+  if(c===10){fb.className='fb ok';fb.textContent='Mapa completo! Reconstruíste toda a viagem do Pingo: o ciclo da água não tem início nem fim.';}
+  else{fb.className='fb no';fb.textContent=`Tens ${c} certos${f?` e ${f} espaços por preencher`:''}. Os espaços a laranja precisam de ser revistos: lê as frases das setas que chegam e partem de cada espaço.`;
+    setTimeout(()=>{NOS.forEach((n,i)=>{if(col[i]!=null&&col[i]!==i)delete col[i]});banco();desenhar();},2600);}};
+$('#bLimpar').onclick=()=>{col={};sel=null;$('#pts').textContent=0;$('#fb').className='fb';banco();desenhar();};
+banco();desenhar();
+</script>
+</body>
+</html>

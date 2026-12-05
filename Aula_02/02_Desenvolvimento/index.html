@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>As transformações da gota — Paisagem interativa | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+<style>
+html,body{height:100%;overflow:hidden;background:#EEF6FB}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header.barra{display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem;background:#fff;box-shadow:0 2px 12px rgba(11,59,102,.12);z-index:5;flex-wrap:wrap}
+.barra .tit{margin-right:auto;line-height:1.05}
+.barra .tit small{display:block;font-weight:800;color:var(--texto-suave);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .tit strong{font-family:var(--f-titulo);font-size:1.25rem;color:var(--oceano)}
+.chip{display:flex;align-items:center;gap:.4rem;background:var(--nevoa);border-radius:999px;padding:.3rem .8rem;font-weight:800;color:var(--oceano);font-size:.92rem}
+.btn.peq{padding:.42rem .85rem;font-size:.9rem}
+main{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#palco{position:relative;aspect-ratio:16/9;width:min(100vw,calc((100vh - 58px)*16/9));container-type:inline-size;overflow:hidden;border-radius:0}
+#palco>img.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+svg.cam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hs{position:absolute;transform:translate(-50%,-50%);border:0;border-radius:999px;background:#fff;color:var(--oceano);font-family:var(--f-titulo);font-weight:800;
+  font-size:max(12px,1.35cqw);padding:.35em .9em .35em .45em;display:flex;align-items:center;gap:.45em;box-shadow:0 6px 18px rgba(11,59,102,.28);cursor:pointer;z-index:3}
+.hs .n{width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--pingo);font-size:.9em;position:relative}
+.hs .n::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid var(--pingo);opacity:.6;animation:pulso 1.8s ease-out infinite}
+@keyframes pulso{from{transform:scale(.8);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.hs.visto .n{background:var(--folha)}.hs.visto .n::after{border-color:var(--folha);animation:none;opacity:0}
+.hs:focus-visible{outline:4px solid #E9A41F;outline-offset:3px}
+.nome{position:absolute;transform:translate(-50%,-50%);background:rgba(255,255,255,.9);color:var(--oceano);border-radius:10px;padding:.15em .55em;font-weight:800;font-size:max(10px,1.05cqw);
+  box-shadow:0 2px 8px rgba(11,59,102,.18);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+#palco.nomes .nome{opacity:1}
+#sol{position:absolute;left:3%;top:3%;width:11%;aspect-ratio:1;pointer-events:none}
+.proc{opacity:0;transition:opacity .6s}
+.proc.on{opacity:1}
+.tracejado{stroke-dasharray:10 12;animation:sobe 1.2s linear infinite}
+@keyframes sobe{to{stroke-dashoffset:-44}}
+.raio{stroke-dasharray:14 16;animation:sobe .9s linear infinite}
+.chuva line{animation:cai .8s linear infinite}
+@keyframes cai{from{transform:translateY(-30px);opacity:0}30%{opacity:1}to{transform:translateY(60px);opacity:0}}
+.goti{animation:aparece 2.4s ease-in-out infinite}
+@keyframes aparece{0%,100%{opacity:.2}50%{opacity:1}}
+.rotulo{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:22px;paint-order:stroke;stroke:#fff;stroke-width:6px;fill:#0B3B66}
+.rotulo.peq{font-size:17px}
+/* janela */
+.veu{position:fixed;inset:0;background:rgba(11,59,102,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+.veu.ab{display:flex}
+.janela{background:#fff;border-radius:22px;max-width:980px;width:100%;max-height:calc(100vh - 24px);overflow:auto;box-shadow:var(--sombra);display:grid;grid-template-columns:1fr 1fr;gap:0}
+.janela .esq{background:var(--nevoa);padding:1.1rem;display:flex;flex-direction:column;gap:.7rem;border-radius:22px 0 0 22px}
+.janela .dir{padding:1.2rem 1.3rem;display:flex;flex-direction:column;gap:.6rem}
+.janela h2{margin:0;color:var(--oceano);font-size:1.7rem;line-height:1.05}
+.janela .tag{align-self:flex-start;background:var(--pingo);color:#fff;border-radius:999px;padding:.15rem .7rem;font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+.janela img.ilu{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;background:#dfe9f1}
+.janela .anim{background:#fff;border-radius:14px;aspect-ratio:16/9;overflow:hidden}
+.janela .anim svg{width:100%;height:100%;display:block}
+.janela .def{font-size:1.12rem;line-height:1.4;color:var(--texto);margin:0}
+.janela .ex{background:var(--menta);border-radius:14px;padding:.7rem .9rem;margin:0;color:#174d2a}
+.janela .ex b{display:block;font-family:var(--f-titulo);font-size:1.05rem}
+.janela .nota{background:#FFF6DF;border-radius:14px;padding:.6rem .85rem;margin:0;color:#6b4a07;font-size:.95rem}
+.janela .acoes{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+.legenda{font-size:.85rem;color:var(--texto-suave);margin:-.3rem 0 0}
+@media (max-width:760px){.janela{grid-template-columns:1fr}.janela .esq{border-radius:22px 22px 0 0}}
+/* faixa inferior */
+#faixa{position:absolute;left:1.2%;bottom:2%;right:1.2%;display:flex;gap:.6cqw;align-items:flex-end;z-index:4;pointer-events:none}
+#pingo{width:9.5cqw;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3));pointer-events:none}
+#fala{background:#fff;border-radius:16px;padding:.6em .9em;font-weight:700;color:var(--texto);font-size:max(12px,1.25cqw);box-shadow:var(--sombra-leve);max-width:46cqw;margin-bottom:5cqw;position:relative;pointer-events:auto}
+#fala::before{content:"";position:absolute;left:-10px;bottom:16px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+#conjunto-info{position:absolute;right:1.2%;bottom:3%;background:rgba(255,255,255,.95);border-radius:14px;padding:.5em .8em;font-weight:700;color:var(--oceano);font-size:max(11px,1.05cqw);max-width:30cqw;display:none;z-index:4;box-shadow:var(--sombra-leve)}
+#palco.todos #conjunto-info{display:block}
+#palco.todos .hs{opacity:0;pointer-events:none}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="barra">
+  <a class="btn sec btn-ico" href="../../index.html#aula2" title="Voltar ao portefólio" aria-label="Voltar ao portefólio">⌂</a>
+  <div class="tit"><small>Aula 2 · Desenvolvimento · 15 minutos</small><strong>As transformações da gota</strong></div>
+  <span class="chip" aria-live="polite">Explorados: <span id="cont">0</span>/5</span>
+  <button class="btn sec peq" id="bNomes" aria-pressed="false">Mostrar nomes</button>
+  <button class="btn peq" id="bTodos" aria-pressed="false">▶ Ver todos os processos</button>
+  <button class="btn sec peq" id="bEcra" title="Ecrã inteiro">⛶</button>
+</header>
+<main>
+<div id="palco">
+  <img class="fundo" src="../../Recursos/Cenarios/web/bloco_paisagem_natural.webp" alt="Paisagem em bloco com Sol, oceano, montanhas com neve, nuvens, rio, lago, vegetação e, no corte da frente, o solo, a água subterrânea e as rochas.">
+  <svg id="sol" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><radialGradient id="gs"><stop offset="0" stop-color="#FFF4B8"/><stop offset=".55" stop-color="#FFD35A"/><stop offset="1" stop-color="#F2A81D"/></radialGradient>
+      <radialGradient id="halo"><stop offset=".4" stop-color="#FFE38A" stop-opacity=".7"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="100" cy="100" r="98" fill="url(#halo)"><animate attributeName="r" values="88;98;88" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="100" cy="100" r="48" fill="url(#gs)"/>
+  </svg>
+  <svg class="cam" viewBox="0 0 1600 900" aria-hidden="true">
+    <defs>
+      <marker id="ponta" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+      <marker id="pontaB" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1E63D6"/></marker>
+      <marker id="pontaV" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2F8A44"/></marker>
+      <marker id="pontaA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E9A41F"/></marker>
+    </defs>
+    <!-- energia solar -->
+    <g class="proc" id="p-sol">
+      <path class="raio" d="M190 160 L380 450" stroke="#E9A41F" stroke-width="9" fill="none" stroke-linecap="round" marker-end="url(#pontaA)"/>
+      <path class="raio" d="M215 140 L650 390" stroke="#E9A41F" stroke-width="9" fill="none" stroke-linecap="round" marker-end="url(#pontaA)"/>
+      <path class="raio" d="M235 120 L960 420" stroke="#E9A41F" stroke-width="9" fill="none" stroke-linecap="round" marker-end="url(#pontaA)"/>
+      <text class="rotulo" x="40" y="300">energia do Sol</text>
+    </g>
+    <!-- evaporação -->
+    <g class="proc" id="p-evap">
+      <path class="tracejado" d="M300 480 C270 430 340 390 310 330 C285 280 330 250 320 210" stroke="#1E63D6" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#pontaB)"/>
+      <path class="tracejado" d="M400 470 C370 420 440 380 410 320 C385 270 430 240 420 200" stroke="#1E63D6" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#pontaB)"/>
+      <path class="tracejado" d="M670 390 C650 350 700 320 680 280 C665 250 700 230 690 205" stroke="#1E63D6" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#pontaB)"/>
+      <text class="rotulo" x="70" y="430">evaporação</text>
+      <text class="rotulo peq" x="70" y="458">vapor de água (invisível)</text>
+    </g>
+    <!-- transpiração -->
+    <g class="proc" id="p-transp">
+      <path class="tracejado" d="M900 420 C880 370 930 340 910 290 C895 255 930 235 920 210" stroke="#2F8A44" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#pontaV)"/>
+      <path class="tracejado" d="M1010 430 C990 380 1040 350 1020 300 C1005 265 1040 245 1030 220" stroke="#2F8A44" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#pontaV)"/>
+      <path class="tracejado" d="M1200 440 C1180 390 1230 360 1210 310 C1195 275 1230 255 1220 230" stroke="#2F8A44" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#pontaV)"/>
+      <text class="rotulo" x="1240" y="330">transpiração</text>
+      <text class="rotulo peq" x="1240" y="356">vapor de água libertado</text>
+      <text class="rotulo peq" x="1240" y="378">pelas folhas</text>
+    </g>
+    <!-- condensação -->
+    <g class="proc" id="p-cond">
+      <circle cx="800" cy="270" r="88" fill="#fff" stroke="#1E63D6" stroke-width="4"/>
+      <g transform="translate(30 160)"><g fill="#7FB8E8"><circle class="goti" cx="740" cy="85" r="9"/><circle class="goti" cx="775" cy="70" r="7" style="animation-delay:-.4s"/><circle class="goti" cx="805" cy="95" r="10" style="animation-delay:-.8s"/>
+        <circle class="goti" cx="735" cy="125" r="8" style="animation-delay:-1.2s"/><circle class="goti" cx="770" cy="110" r="11" style="animation-delay:-1.6s"/><circle class="goti" cx="800" cy="135" r="7" style="animation-delay:-2s"/><circle class="goti" cx="765" cy="148" r="8" style="animation-delay:-.6s"/></g>
+      <g stroke="#5FB4F0" stroke-width="3" stroke-linecap="round" class="goti" style="animation-delay:-1s"><path d="M822 60l0 22M811 71l22 0M814 63l16 16M830 63l-16 16"/></g></g>
+      <path d="M725 225 L660 180" stroke="#1E63D6" stroke-width="4"/>
+      <text class="rotulo" x="895" y="250">condensação</text>
+      <text class="rotulo peq" x="895" y="276">gotículas de água e</text>
+      <text class="rotulo peq" x="895" y="298">cristais de gelo</text>
+    </g>
+    <!-- precipitação -->
+    <g class="proc" id="p-prec"><g transform="translate(0 -10)">
+      <g class="chuva" stroke="#1E63D6" stroke-width="5" stroke-linecap="round">
+        <line x1="910" y1="150" x2="900" y2="185"/><line x1="950" y1="160" x2="940" y2="195" style="animation-delay:-.2s"/><line x1="990" y1="150" x2="980" y2="185" style="animation-delay:-.5s"/>
+        <line x1="1030" y1="165" x2="1020" y2="200" style="animation-delay:-.3s"/><line x1="1070" y1="150" x2="1060" y2="185" style="animation-delay:-.6s"/><line x1="930" y1="205" x2="920" y2="240" style="animation-delay:-.1s"/>
+        <line x1="1010" y1="215" x2="1000" y2="250" style="animation-delay:-.4s"/><line x1="1050" y1="220" x2="1040" y2="255" style="animation-delay:-.7s"/></g>
+      <g fill="#fff" stroke="#5FB4F0" stroke-width="3"><circle class="goti" cx="1110" cy="200" r="7"/><circle class="goti" cx="1135" cy="225" r="6" style="animation-delay:-.7s"/></g>
+      <text class="rotulo" x="1120" y="160">precipitação</text>
+      <text class="rotulo peq" x="1120" y="184">chuva, neve ou granizo</text></g>
+    </g>
+    <!-- regresso (só no modo conjunto) -->
+    <g class="proc" id="p-regresso">
+      <path class="tracejado" d="M975 250 C930 360 880 450 800 500 C700 560 560 575 450 590" stroke="#0F9E93" stroke-width="7" fill="none" stroke-linecap="round" marker-end="url(#ponta)"/>
+      <text class="rotulo peq" x="560" y="640">a água regressa ao mar (rios)</text>
+    </g>
+  </svg>
+  <span class="nome" data-p="sol" style="left:8.5%;top:25%">Sol</span>
+  <span class="nome" data-p="mar" style="left:19%;top:63%">Oceano</span>
+  <span class="nome" data-p="mont" style="left:71%;top:13%">Montanhas</span>
+  <span class="nome" data-p="nuv" style="left:37%;top:5%">Nuvens</span>
+  <span class="nome" data-p="rio" style="left:31%;top:68%">Rio</span>
+  <span class="nome" data-p="lago" style="left:42%;top:41.5%">Lago</span>
+  <span class="nome" data-p="veg" style="left:80%;top:51%">Vegetação</span>
+  <span class="nome" data-p="solo" style="left:88%;top:62.5%">Solo</span>
+  <span class="nome" data-p="sub" style="left:88%;top:72%">Água subterrânea</span>
+  <span class="nome" data-p="rocha" style="left:88%;top:80%">Rochas</span>
+  <button class="hs" data-k="sol" style="left:15%;top:14%"><span class="n">1</span>Energia solar</button>
+  <button class="hs" data-k="evap" style="left:23%;top:49%"><span class="n">2</span>Evaporação</button>
+  <button class="hs" data-k="transp" style="left:60%;top:47%"><span class="n">3</span>Transpiração</button>
+  <button class="hs" data-k="cond" style="left:37%;top:25%"><span class="n">4</span>Condensação</button>
+  <button class="hs" data-k="prec" style="left:66%;top:31%"><span class="n">5</span>Precipitação</button>
+  <div id="conjunto-info" role="status">Todos os processos a acontecer ao mesmo tempo: o Sol fornece energia, a água evapora e transpira, condensa nas nuvens, precipita e regressa ao mar.</div>
+  <div id="faixa"><img id="pingo" src="../../Recursos/Personagens/web/pingo_curioso_pensar.webp" alt=""><p id="fala" aria-live="polite">Hoje vou transformar-me muitas vezes! Toca nos números para descobrir cada processo.</p></div>
+</div>
+</main>
+</div>
+<div class="veu" id="veu" role="dialog" aria-modal="true" aria-labelledby="jt">
+  <div class="janela">
+    <div class="esq"><img class="ilu" id="ji" alt=""><p class="legenda" id="jl"></p><div class="anim" id="ja" aria-hidden="true"></div></div>
+    <div class="dir"><span class="tag" id="jtag"></span><h2 id="jt"></h2><p class="def" id="jd"></p><p class="ex" id="je"></p><p class="nota" id="jn" hidden></p>
+      <div class="acoes"><button class="btn" id="jVer">Ver na paisagem</button><button class="btn sec" id="jFechar">Fechar</button></div></div>
+  </div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const ILU='../../Recursos/Ilustracoes/web/', PER='../../Recursos/Personagens/web/';
+const P={
+ sol:{n:1,tag:'Energia',t:'Energia solar',img:'sol_aquece.webp',leg:'O Sol aquece a água dos oceanos, dos rios, dos lagos e do solo.',
+   d:'O Sol fornece grande parte da energia necessária à evaporação da água na natureza. Sem essa energia, o ciclo da água não funcionaria como conhecemos.',
+   e:'Num dia de sol, o chão do recreio seca muito mais depressa do que num dia nublado.',pingo:'pingo_entusiasmado_apontar',
+   f:'O Sol é o «motor» da minha viagem: dá-me a energia de que preciso para subir!',anim:'sol'},
+ evap:{n:2,tag:'Processo',t:'Evaporação',img:'camisola_a_secar.webp',leg:'Roupa molhada a secar ao sol.',
+   d:'A água no estado líquido transforma-se em vapor de água e passa para a atmosfera. O vapor de água é invisível.',
+   e:'A roupa molhada estendida a secar: a água passa para o ar sob a forma de vapor de água.',pingo:'pingo_surpreendido_flutuar',
+   f:'Não desapareci! Passei a vapor de água e subi para a atmosfera. Só que, assim, ninguém me vê.',anim:'evap',
+   nota:'Na paisagem, as setas tracejadas representam o vapor de água. Na realidade, não o conseguimos ver.'},
+ transp:{n:3,tag:'Processo',t:'Transpiração',img:'transpiracao_folha.webp',leg:'As plantas libertam vapor de água, sobretudo pelas folhas.',
+   d:'As plantas absorvem água pelas raízes e libertam vapor de água para a atmosfera, principalmente através das folhas.',
+   e:'Se colocares um saco de plástico transparente à volta de um ramo com folhas, ao fim de algumas horas aparecem gotinhas de água no interior.',pingo:'pingo_feliz_apontar',
+   f:'As plantas também ajudam a água a regressar à atmosfera. Que trabalho de equipa!',anim:'transp'},
+ cond:{n:4,tag:'Processo',t:'Condensação',img:'copo_agua_fria.webp',leg:'Gotas de água no exterior de um copo frio.',
+   d:'O vapor de água, ao arrefecer em condições adequadas, transforma-se em pequenas gotas de água líquida. As nuvens são conjuntos de gotículas de água e/ou de cristais de gelo.',
+   e:'As gotas que se formam no exterior de um copo com água muito fria.',pingo:'pingo_a_falar_apontar',
+   f:'Lá em cima está frio. Arrefeci, voltei a ser líquido e juntei-me a milhões de gotículas: fazemos uma nuvem!',anim:'cond',
+   nota:'Atenção: as nuvens não são feitas de vapor de água. São feitas de gotículas de água e/ou de cristais de gelo.'},
+ prec:{n:5,tag:'Processo',t:'Precipitação',img:'precipitacao_formas.webp',leg:'Chuva, neve e granizo.',
+   d:'A água presente nas nuvens pode atingir a superfície terrestre sob a forma de chuva, neve ou granizo.',
+   e:'Num dia de inverno pode chover na cidade e, ao mesmo tempo, nevar no alto da Serra da Estrela.',pingo:'pingo_surpreendido_a_cair',
+   f:'Quando as gotas ficam grandes e pesadas, caio da nuvem! Às vezes como chuva, outras vezes como neve ou granizo.',anim:'prec'}
+};
+const ANIM={
+ sol:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#E7F3FB"/><rect y="120" width="320" height="60" fill="#3B87C4"/><circle cx="60" cy="45" r="26" fill="#FFD35A"><animate attributeName="r" values="24;28;24" dur="2s" repeatCount="indefinite"/></circle>
+   <g stroke="#E9A41F" stroke-width="4" stroke-dasharray="8 8" fill="none"><path d="M85 60 L170 118"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur=".8s" repeatCount="indefinite"/></path><path d="M80 75 L120 118"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur=".8s" repeatCount="indefinite"/></path><path d="M90 50 L240 118"><animate attributeName="stroke-dashoffset" from="0" to="-32" dur=".8s" repeatCount="indefinite"/></path></g>
+   <rect y="120" width="320" height="60" fill="#E9A41F" opacity=".0"><animate attributeName="opacity" values="0;.25;0" dur="3s" repeatCount="indefinite"/></rect><text x="160" y="165" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="14" fill="#fff">a água aquece</text></svg>`,
+ evap:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#F3F8FC"/><circle cx="270" cy="38" r="18" fill="#FFD35A"/><path d="M110 60 L110 160 Q110 170 120 170 L200 170 Q210 170 210 160 L210 60" fill="none" stroke="#8fb3cf" stroke-width="4"/>
+   <rect x="113" y="90" width="94" height="77" fill="#5FB4F0" opacity=".85"><animate attributeName="y" values="90;140;90" dur="6s" repeatCount="indefinite"/><animate attributeName="height" values="77;27;77" dur="6s" repeatCount="indefinite"/></rect>
+   <g stroke="#1E63D6" stroke-width="3" fill="none" stroke-dasharray="6 7"><path d="M135 85 q-8 -15 0 -30 q8 -15 0 -30"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1s" repeatCount="indefinite"/></path><path d="M160 85 q-8 -15 0 -30 q8 -15 0 -30"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1s" repeatCount="indefinite"/></path><path d="M185 85 q-8 -15 0 -30 q8 -15 0 -30"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1s" repeatCount="indefinite"/></path></g>
+   <text x="160" y="16" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="13" fill="#0B3B66">vapor de água (invisível)</text></svg>`,
+ transp:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#F3F8FC"/><rect y="150" width="320" height="30" fill="#8B5E3C"/><path d="M160 150 L160 95" stroke="#6B4A2B" stroke-width="8"/><g stroke="#8B5E3C" stroke-width="3" fill="none"><path d="M160 150 l-25 22 M160 150 l20 25 M160 150 l-5 28"/></g>
+   <ellipse cx="135" cy="95" rx="30" ry="16" fill="#3FA34D" transform="rotate(-20 135 95)"/><ellipse cx="185" cy="90" rx="30" ry="16" fill="#3FA34D" transform="rotate(20 185 90)"/><ellipse cx="160" cy="70" rx="22" ry="30" fill="#2F8A44"/>
+   <g stroke="#2F8A44" stroke-width="3" fill="none" stroke-dasharray="6 7"><path d="M130 75 q-8 -12 0 -24 q8 -12 0 -24"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1s" repeatCount="indefinite"/></path><path d="M160 40 q-8 -12 0 -24"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1s" repeatCount="indefinite"/></path><path d="M192 70 q-8 -12 0 -24 q8 -12 0 -24"><animate attributeName="stroke-dashoffset" from="0" to="-26" dur="1s" repeatCount="indefinite"/></path></g>
+   <g stroke="#1E63D6" stroke-width="3" fill="none" stroke-dasharray="4 6"><path d="M160 175 L160 120"><animate attributeName="stroke-dashoffset" from="0" to="-20" dur=".8s" repeatCount="indefinite"/></path></g><text x="235" y="140" font-family="Nunito" font-weight="800" font-size="12" fill="#0B3B66">água sobe pelas raízes</text></svg>`,
+ cond:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#F3F8FC"/><path d="M120 50 L125 165 Q126 172 133 172 L187 172 Q194 172 195 165 L200 50 Z" fill="#DDEFFB" stroke="#8fb3cf" stroke-width="3"/><rect x="124" y="80" width="72" height="88" fill="#9ED0F2" opacity=".7"/>
+   <g fill="#5FB4F0">${Array.from({length:16},(_,i)=>`<circle cx="${[118,203,116,206,119,201,121,198,117,204,122,200,118,203,120,199][i]}" cy="${60+i*7}" r="${3+(i%3)}"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;${(i/16*0.6).toFixed(2)};${(i/16*0.6+0.2).toFixed(2)};1" dur="6s" repeatCount="indefinite"/></circle>`).join('')}</g>
+   <g stroke="#1E63D6" stroke-width="2.5" fill="none" stroke-dasharray="5 6"><path d="M70 120 L105 100"><animate attributeName="stroke-dashoffset" from="0" to="-22" dur="1s" repeatCount="indefinite"/></path><path d="M250 120 L215 100"><animate attributeName="stroke-dashoffset" from="0" to="-22" dur="1s" repeatCount="indefinite"/></path></g>
+   <text x="60" y="145" font-family="Nunito" font-weight="800" font-size="11" fill="#0B3B66">vapor de água do ar</text><text x="160" y="28" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#0B3B66">ao arrefecer, forma gotas</text></svg>`,
+ prec:`<svg viewBox="0 0 320 180"><rect width="320" height="180" fill="#E9F1F7"/><g fill="#C9D6E2"><circle cx="90" cy="40" r="26"/><circle cx="125" cy="32" r="30"/><circle cx="165" cy="40" r="28"/><circle cx="205" cy="36" r="30"/><circle cx="240" cy="44" r="24"/><rect x="70" y="40" width="190" height="26" rx="13"/></g>
+   <g stroke="#1E63D6" stroke-width="3" stroke-linecap="round">${[80,100,120,140].map((x,i)=>`<line x1="${x}" y1="70" x2="${x-4}" y2="84"><animateTransform attributeName="transform" type="translate" values="0 0;0 90" dur="1s" begin="${-i*0.25}s" repeatCount="indefinite"/></line>`).join('')}</g>
+   <g stroke="#5FB4F0" stroke-width="2" stroke-linecap="round">${[170,195].map((x,i)=>`<g><path d="M${x} 72v12M${x-6} 78h12M${x-4} 74l8 8M${x+4} 74l-8 8"/><animateTransform attributeName="transform" type="translate" values="0 0;0 90" dur="2.6s" begin="${-i*1.2}s" repeatCount="indefinite"/></g>`).join('')}</g>
+   <g fill="#fff" stroke="#8fb3cf" stroke-width="2">${[225,250].map((x,i)=>`<circle cx="${x}" cy="76" r="5"><animateTransform attributeName="transform" type="translate" values="0 0;0 90" dur=".7s" begin="${-i*0.3}s" repeatCount="indefinite"/></circle>`).join('')}</g>
+   <text x="105" y="176" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#0B3B66">chuva</text><text x="183" y="176" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#0B3B66">neve</text><text x="240" y="176" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#0B3B66">granizo</text></svg>`
+};
+const vistos=new Set(); let atual=null, modoTodos=false;
+function guardar(){try{localStorage.setItem('a2_paisagem',JSON.stringify([...vistos]))}catch(e){}}
+try{JSON.parse(localStorage.getItem('a2_paisagem')||'[]').forEach(k=>vistos.add(k))}catch(e){}
+function atualizar(){$('#cont').textContent=vistos.size;$$('.hs').forEach(b=>b.classList.toggle('visto',vistos.has(b.dataset.k)));}
+function fala(txt,img){$('#fala').textContent=txt;if(img)$('#pingo').src=PER+img+'.webp';}
+function mostrarProc(k){$$('.proc').forEach(g=>g.classList.remove('on'));const ids={sol:'p-sol',evap:'p-evap',transp:'p-transp',cond:'p-cond',prec:'p-prec'};if(k)$('#'+ids[k]).classList.add('on');}
+let ultimoFoco=null;
+function abrir(k){const p=P[k];atual=k;ultimoFoco=document.activeElement;
+  $('#ji').src=ILU+p.img;$('#ji').alt=p.leg;$('#jl').textContent=p.leg;$('#ja').innerHTML=ANIM[p.anim];
+  $('#jtag').textContent=p.n+' · '+p.tag;$('#jt').textContent=p.t;$('#jd').textContent=p.d;$('#je').innerHTML='<b>No dia a dia</b>'+p.e;
+  const n=$('#jn');if(p.nota){n.hidden=false;n.textContent=p.nota}else n.hidden=true;
+  $('#veu').classList.add('ab');$('#jFechar').focus();
+  vistos.add(k);guardar();atualizar();fala(p.f,p.pingo);
+  if(vistos.size===5)setTimeout(()=>fala('Já descobriste os 5 processos! Carrega em «Ver todos os processos» para os veres a acontecer ao mesmo tempo.','pingo_alegre_saltar'),300);}
+function fechar(){$('#veu').classList.remove('ab');$('#ja').innerHTML='';if(ultimoFoco)ultimoFoco.focus();}
+$$('.hs').forEach(b=>b.addEventListener('click',()=>abrir(b.dataset.k)));
+$('#jFechar').addEventListener('click',fechar);
+$('#veu').addEventListener('click',e=>{if(e.target.id==='veu')fechar()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#veu').classList.contains('ab'))fechar()});
+$('#jVer').addEventListener('click',()=>{const k=atual;fechar();pararTodos();mostrarProc(k);});
+$('#bNomes').addEventListener('click',e=>{const on=$('#palco').classList.toggle('nomes');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'Esconder nomes':'Mostrar nomes';});
+function pararTodos(){modoTodos=false;$('#palco').classList.remove('todos');$('#bTodos').setAttribute('aria-pressed','false');$('#bTodos').textContent='▶ Ver todos os processos';$('#p-regresso').classList.remove('on');}
+$('#bTodos').addEventListener('click',()=>{if(modoTodos){pararTodos();mostrarProc(null);return;}
+  modoTodos=true;$('#palco').classList.add('todos');$('#bTodos').setAttribute('aria-pressed','true');$('#bTodos').textContent='■ Parar';
+  const ordem=['p-sol','p-evap','p-transp','p-cond','p-prec','p-regresso'];$$('.proc').forEach(g=>g.classList.remove('on'));
+  ordem.forEach((id,i)=>setTimeout(()=>{if(modoTodos)$('#'+id).classList.add('on')},i*900));
+  fala('Agora está tudo a acontecer ao mesmo tempo. O ciclo da água não tem início nem fim!','pingo_alegre_saltar');});
+$('#bEcra').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}});
+atualizar();
+</script>
+</body>
+</html>

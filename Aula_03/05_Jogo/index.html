@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Que caminho seguirá a gota? — Jogo | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+<style>
+body{background:linear-gradient(180deg,#EEF6FB,#fff);min-height:100vh;margin:0}
+header.barra{display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem;background:#fff;box-shadow:0 2px 12px rgba(11,59,102,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.barra .tit{margin-right:auto;line-height:1.05}
+.barra .tit small{display:block;font-weight:800;color:var(--texto-suave);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .tit strong{font-family:var(--f-titulo);font-size:1.25rem;color:var(--oceano)}
+.chip{display:flex;align-items:center;gap:.4rem;background:var(--nevoa);border-radius:999px;padding:.3rem .8rem;font-weight:800;color:var(--oceano);font-size:.92rem}
+.wrap{max-width:1180px;margin:0 auto;padding:1rem}
+.rota{display:flex;align-items:center;gap:0;margin:.2rem 0 1rem;overflow-x:auto;padding-bottom:.3rem}
+.rota .p{flex:none;display:flex;flex-direction:column;align-items:center;gap:.2rem;width:110px;font-weight:800;font-size:.78rem;color:var(--texto-suave);text-align:center}
+.rota .p i{width:40px;height:40px;border-radius:50%;background:#fff;border:4px solid #cfe0ee;display:grid;place-items:center;font-style:normal;font-family:var(--f-titulo);color:var(--oceano)}
+.rota .p.feito i{background:var(--folha);border-color:var(--folha);color:#fff}
+.rota .p.at i{border-color:var(--pingo);box-shadow:0 0 0 5px rgba(30,99,214,.2)}
+.rota .l{flex:1;min-width:20px;height:4px;background:#cfe0ee;border-radius:9px;margin-bottom:1.4rem}
+.rota .l.feito{background:var(--folha)}
+.cartao{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.2rem;background:#fff;border-radius:24px;box-shadow:var(--sombra);overflow:hidden}
+.cena{position:relative;min-height:320px;background:#dfe9f1}
+.cena img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cena img.pg{position:absolute;left:50%;top:6%;width:24%;transform:translateX(-50%);filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));animation:cai 2.2s ease-in-out infinite}
+@keyframes cai{50%{transform:translate(-50%,8%)}}
+.cena .sit{position:absolute;left:3%;right:3%;bottom:3%;background:rgba(255,255,255,.95);border-radius:16px;padding:.6rem .8rem;font-weight:700;color:var(--texto)}
+.lado{padding:1.2rem 1.2rem 1.2rem 0;display:flex;flex-direction:column}
+.num{font-weight:800;color:var(--texto-suave);text-transform:uppercase;letter-spacing:.05em;font-size:.8rem}
+h1{color:var(--oceano);font-size:clamp(1.25rem,2.3vw,1.7rem);margin:.2rem 0 .3rem;line-height:1.15}
+.tipo{display:inline-block;background:var(--nevoa);border-radius:999px;padding:.15rem .7rem;font-weight:800;font-size:.85rem;color:var(--pingo);margin-bottom:.4rem}
+.op{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;background:var(--nevoa);border:3px solid transparent;border-radius:16px;padding:.65rem .8rem;margin:.4rem 0;font:inherit;font-weight:700;font-size:1.02rem;color:var(--texto);cursor:pointer}
+.op .cx{width:1.6rem;height:1.6rem;border-radius:7px;border:3px solid #9fc0dc;background:#fff;flex:none;display:grid;place-items:center;font-weight:900;color:#fff}
+.op.radio .cx{border-radius:50%}
+.op[aria-pressed="true"]{border-color:var(--pingo)}.op[aria-pressed="true"] .cx{background:var(--pingo);border-color:var(--pingo)}
+.op.certa{border-color:var(--folha);background:var(--certo-fundo)}.op.certa .cx{background:var(--folha);border-color:var(--folha)}
+.op.errada{border-color:var(--tentar);background:var(--tentar-fundo)}
+.op.falta{border-color:var(--folha);border-style:dashed}
+.op[disabled]{cursor:default}
+.exp{border-radius:16px;padding:.8rem 1rem;margin:.6rem 0 0;line-height:1.4;display:none}
+.exp.ab{display:block}.exp.ok{background:var(--certo-fundo);color:#174d2a}.exp.no{background:#FFF6DF;color:#6b4a07}
+.exp b{font-family:var(--f-titulo);font-size:1.08rem}
+.acoes{display:flex;gap:.6rem;margin-top:auto;padding-top:.8rem;flex-wrap:wrap}
+.fim{display:none;background:#fff;border-radius:24px;box-shadow:var(--sombra);padding:1.4rem;text-align:center}
+.fim.ab{display:block}
+.fim .msg{font-family:var(--f-titulo);font-weight:700;color:var(--oceano);font-size:clamp(1.05rem,2.2vw,1.45rem);max-width:820px;margin:.6rem auto;line-height:1.3}
+.fim img{width:170px}
+.diario{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.8rem 0}
+.diario span{background:var(--nevoa);border-radius:12px;padding:.35rem .7rem;font-weight:800;color:var(--oceano)}
+@media (max-width:820px){.cartao{grid-template-columns:1fr}.lado{padding:0 1rem 1rem}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="btn sec btn-ico" href="../../index.html#aula3" title="Voltar ao portefólio" aria-label="Voltar ao portefólio">⌂</a>
+  <div class="tit"><small>Aula 3 · Assimilação e revisão · 10 minutos</small><strong>Que caminho seguirá a gota?</strong></div>
+  <span class="chip">Pontos: <span id="pts">0</span></span>
+</header>
+<div class="wrap">
+  <div class="rota" id="rota" aria-label="Percurso do Pingo"></div>
+  <div class="cartao" id="cartao">
+    <div class="cena"><img class="bg" id="img" alt=""><img class="pg" id="pg" alt=""><p class="sit" id="sit"></p></div>
+    <div class="lado">
+      <div class="num" id="num"></div><h1 id="q"></h1><span class="tipo" id="tipo"></span>
+      <div id="ops"></div>
+      <p class="exp" id="exp" role="status" aria-live="polite"></p>
+      <div class="acoes"><button class="btn" id="bVer">Confirmar</button><button class="btn" id="bSeg" hidden>Continuar a viagem ▶</button></div>
+    </div>
+  </div>
+  <div class="fim" id="fim" aria-live="polite">
+    <img src="../../Recursos/Personagens/web/pingo_alegre_saltar.webp" alt="O Pingo a celebrar.">
+    <p class="msg">«Que aventura! Descobri que posso viajar à superfície, debaixo do solo e até pelo ar. Mas será que já conheces todos os segredos da minha viagem?»</p>
+    <div class="diario" id="resumo"></div>
+    <p id="pt"></p>
+    <button class="btn" id="bOuvir">🔊 Ouvir o Pingo</button> <button class="btn sec" id="bDe">Jogar outra vez</button>
+    <audio id="aud" src="../../Recursos/Audio/aula3/a3_fim.mp3" preload="none"></audio>
+  </div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const IMG='../../Recursos/Cenarios/web/', PER='../../Recursos/Personagens/web/';
+const D=[
+ {loc:'Jardim',img:'jardim_chuva.webp',pg:'pingo_surpreendido_a_cair',sit:'Está a chover. O Pingo cai sobre um jardim com relva, plantas e solo permeável.',
+  q:'Que caminhos são possíveis para o Pingo neste jardim?',multi:true,o:[['Infiltrar-se no solo.',1],['Ser absorvido pelas raízes das plantas.',1],['Evaporar e voltar à atmosfera.',1],['Ficar parado à superfície para sempre.',0]],
+  e:'Num solo permeável, grande parte da água infiltra-se. Uma parte é absorvida pelas raízes e regressa à atmosfera pela transpiração; outra parte evapora. A água nunca fica «parada para sempre».',r:'infiltração'},
+ {loc:'Rua',img:'rua_asfaltada_chuva.webp',pg:'pingo_surpreendido_a_cair',sit:'Agora o Pingo cai numa estrada asfaltada, numa zona da cidade.',
+  q:'Qual é o percurso mais provável?',multi:false,o:[['Infiltrar-se facilmente através do asfalto.',0],['Escorrer à superfície até à sarjeta.',1],['Ser absorvido pelas raízes das árvores da rua.',0]],
+  e:'O asfalto é praticamente impermeável: a água não consegue infiltrar-se e escorre à superfície (escoamento superficial) até às sarjetas, formando também poças que podem evaporar.',r:'escoamento'},
+ {loc:'Encosta',img:'encosta_chuva.webp',pg:'pingo_entusiasmado_a_cair',sit:'Choveu muito durante vários dias. O Pingo cai numa encosta inclinada, com o solo já encharcado.',
+  q:'O que é mais provável acontecer ao Pingo?',multi:false,o:[['Escorrer pela encosta abaixo.',1],['Infiltrar-se todo, sem que nenhuma água escorra.',0],['Subir pela encosta até ao cimo do monte.',0]],
+  e:'Numa encosta inclinada e com o solo encharcado, a água tem pouca possibilidade de se infiltrar: a maior parte escorre encosta abaixo. Ainda assim, alguma água pode infiltrar-se.',r:'escoamento'},
+ {loc:'Subsolo',img:'subterraneo.webp',pg:'pingo_curioso_em_pe',sit:'O Pingo infiltrou-se e chegou à água subterrânea, entre grãos de areia e cascalho.',
+  q:'Como se desloca agora o Pingo?',multi:false,o:[['Fica parado para sempre no mesmo sítio.',0],['Atravessa rapidamente a rocha impermeável.',0],['Move-se lentamente através dos materiais permeáveis (circulação subterrânea).',1]],
+  e:'A água subterrânea circula lentamente através de materiais permeáveis, como a areia, o cascalho e as fendas das rochas. A rocha impermeável quase não deixa a água passar.',r:'circulação subterrânea'},
+ {loc:'Nascente',img:'nascente.webp',pg:'pingo_alegre_saltar',sit:'Depois de muito tempo debaixo do solo, o Pingo chega a um local na encosta onde a água subterrânea sai para a superfície.',
+  q:'Como se chama este local?',multi:false,o:[['Sarjeta.',0],['Nascente.',1],['Nuvem.',0]],
+  e:'Uma nascente é um local onde a água subterrânea sai naturalmente para a superfície. A partir daí, pode formar um ribeiro que segue até um rio.',r:'nascente'},
+ {loc:'Rio e oceano',img:'rio_oceano.webp',pg:'pingo_feliz_flutuar',sit:'O Pingo segue pelo ribeiro e chega a um rio.',
+  q:'Para onde é mais provável que o rio leve o Pingo?',multi:false,o:[['Para o oceano, onde a viagem pode recomeçar pela evaporação.',1],['Para o cimo da montanha.',0],['Para lado nenhum: o rio é o fim da viagem da água.',0]],
+  e:'Os rios correm para o mar. No oceano, o Pingo pode voltar a evaporar e recomeçar a viagem. O ciclo da água não tem fim!',r:'rio → oceano'}];
+let i=0, pts=0, sel=new Set(), feitos=[];
+function rota(){$('#rota').innerHTML=D.map((d,k)=>`${k?`<span class="l ${k<=i&&feitos[k-1]?'feito':''}"></span>`:''}<span class="p ${feitos[k]?'feito':''} ${k===i?'at':''}"><i>${feitos[k]?'✓':k+1}</i>${d.loc}</span>`).join('');}
+function mostrar(){const d=D[i];sel=new Set();rota();$('#img').src=IMG+d.img;$('#img').alt=d.sit;$('#pg').src=PER+d.pg+'.webp';$('#sit').textContent=d.sit;
+  $('#num').textContent=`Desafio ${i+1} de ${D.length}`;$('#q').textContent=d.q;$('#tipo').textContent=d.multi?'Seleciona todos os percursos possíveis':'Escolhe o percurso mais provável';
+  $('#ops').innerHTML=d.o.map((o,k)=>`<button class="op ${d.multi?'':'radio'}" aria-pressed="false" data-k="${k}"><span class="cx">✓</span><span>${o[0]}</span></button>`).join('');
+  $$('#ops .op').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(d.multi){sel.has(k)?sel.delete(k):sel.add(k)}else{sel=new Set([k])}
+    $$('#ops .op').forEach(x=>x.setAttribute('aria-pressed',sel.has(+x.dataset.k)));});
+  $('#exp').className='exp';$('#bVer').hidden=false;$('#bSeg').hidden=true;}
+$('#bVer').onclick=()=>{const d=D[i];if(!sel.size){$('#exp').className='exp ab no';$('#exp').innerHTML='<b>Escolhe primeiro</b> pelo menos uma opção.';return;}
+  const certos=new Set(d.o.map((o,k)=>o[1]?k:-1).filter(k=>k>=0));
+  const ok=[...sel].every(k=>certos.has(k))&&[...certos].every(k=>sel.has(k));
+  const parcial=!ok&&[...sel].some(k=>certos.has(k));
+  if(ok)pts+=10;else if(parcial)pts+=5;$('#pts').textContent=pts;
+  $$('#ops .op').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(certos.has(k))b.classList.add(sel.has(k)?'certa':'falta');else if(sel.has(k))b.classList.add('errada');});
+  $('#exp').className='exp ab '+(ok?'ok':'no');$('#exp').innerHTML=`<b>${ok?'Muito bem!':(parcial?'Quase!':'Vamos ver porquê.')}</b> ${d.e}`;
+  feitos[i]=true;rota();$('#bVer').hidden=true;$('#bSeg').hidden=false;$('#bSeg').textContent=i<D.length-1?'Continuar a viagem ▶':'Terminar a viagem ▶';$('#bSeg').focus();};
+$('#bSeg').onclick=()=>{i++;if(i<D.length)mostrar();else{$('#cartao').hidden=true;$('#fim').classList.add('ab');rota();
+  $('#resumo').innerHTML=D.map(d=>`<span>${d.loc}: ${d.r}</span>`).join('');$('#pt').textContent=`Pontuação: ${pts} de ${D.length*10} pontos.`;}};
+$('#bOuvir').onclick=()=>{try{$('#aud').currentTime=0;$('#aud').play()}catch(e){}};
+$('#bDe').onclick=()=>{i=0;pts=0;feitos=[];$('#pts').textContent=0;$('#cartao').hidden=false;$('#fim').classList.remove('ab');mostrar();};
+mostrar();
+</script>
+</body>
+</html>

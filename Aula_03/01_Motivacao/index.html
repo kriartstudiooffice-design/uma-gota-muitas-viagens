@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aula 3 — Motivação: dois caminhos para a chuva | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+<style>
+body{background:linear-gradient(180deg,#EEF6FB,#fff);min-height:100vh;margin:0}
+header.barra{display:flex;align-items:center;gap:.6rem;padding:.45rem .9rem;background:#fff;box-shadow:0 2px 12px rgba(11,59,102,.12);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.barra .tit{margin-right:auto;line-height:1.05}
+.barra .tit small{display:block;font-weight:800;color:var(--texto-suave);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+.barra .tit strong{font-family:var(--f-titulo);font-size:1.25rem;color:var(--oceano)}
+.seg{display:inline-flex;background:var(--nevoa);border-radius:999px;padding:3px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:.38rem .9rem;font:inherit;font-weight:800;color:var(--texto-suave);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--oceano);box-shadow:var(--sombra-leve)}
+.wrap{max-width:1240px;margin:0 auto;padding:1rem}
+.comp{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:16/8;background:#dfe9f1}
+.comp figure{margin:0;position:relative}
+.comp img.f{width:100%;height:100%;object-fit:cover;display:block}
+.comp figcaption{position:absolute;top:4%;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.95);border-radius:12px;padding:.25rem .8rem;font-family:var(--f-titulo);font-weight:800;color:var(--oceano);font-size:clamp(.95rem,1.8vw,1.35rem)}
+.comp .meio{position:absolute;left:50%;top:0;bottom:0;width:6px;background:#fff;transform:translateX(-3px)}
+.comp img.pg{position:absolute;left:50%;top:14%;width:20%;transform:translateX(-50%);filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));animation:bal 3s ease-in-out infinite}
+@keyframes bal{50%{transform:translate(-50%,6%) rotate(3deg)}}
+.chuva{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(105deg,rgba(255,255,255,0) 0 22px,rgba(230,240,255,.45) 22px 24px);background-size:120px 120px;animation:ch .5s linear infinite;mix-blend-mode:screen}
+@keyframes ch{to{background-position:-30px 120px}}
+.q{margin:1rem auto 0;max-width:980px;background:#fff;border-radius:24px;box-shadow:var(--sombra);padding:1.1rem 1.3rem;border-top:10px solid var(--pingo)}
+.q .k{display:inline-block;background:var(--pingo);color:#fff;border-radius:999px;padding:.15rem .75rem;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase}
+.q h1{color:var(--oceano);font-size:clamp(1.35rem,2.6vw,2rem);margin:.4rem 0;line-height:1.15}
+.q ul{margin:.3rem 0 .4rem;padding-left:1.2rem;line-height:1.5}
+.video{max-width:1100px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:var(--sombra);background:#000}
+.video video{width:100%;display:block;max-height:calc(100vh - 170px)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="barra">
+  <a class="btn sec btn-ico" href="../../index.html#aula3" title="Voltar ao portefólio" aria-label="Voltar ao portefólio">⌂</a>
+  <div class="tit"><small>Aula 3 · Motivação · 5 minutos</small><strong>Os caminhos da gota</strong></div>
+  <div class="seg" role="group" aria-label="Escolher a vista"><button id="tImg" aria-pressed="true">Imagens comparativas</button><button id="tVid" aria-pressed="false">Animação</button></div>
+</header>
+<div class="wrap">
+  <section id="vImg">
+    <div class="comp">
+      <figure><img class="f" src="../../Recursos/Cenarios/web/jardim_chuva.webp" alt="Zona ajardinada com relva, árvores e um canteiro de terra durante a chuva."><figcaption>Jardim à chuva</figcaption></figure>
+      <figure><img class="f" src="../../Recursos/Cenarios/web/rua_asfaltada_chuva.webp" alt="Rua asfaltada entre prédios, com poças e uma sarjeta, durante a mesma chuva."><figcaption>Rua asfaltada à chuva</figcaption></figure>
+      <div class="chuva"></div><div class="meio"></div>
+      <img class="pg" src="../../Recursos/Personagens/web/pingo_surpreendido_a_cair.webp" alt="O Pingo a cair da nuvem, entre as duas imagens.">
+    </div>
+    <div class="q"><span class="k">Questão-problema</span>
+      <h1>Porque é que a água da chuva se acumula em alguns locais e noutros se infiltra no solo?</h1>
+      <ul><li>Observa as duas imagens: em que se parecem? Em que são diferentes?</li><li>Onde vês poças? Onde não vês?</li><li>Regista a tua hipótese no caderno antes de explorarmos.</li></ul>
+      <button class="btn" id="bAnim">▶ Ver a animação do Pingo</button> <a class="btn sec" href="../02_Hipoteses/index.html">Hipóteses da turma ▶</a>
+    </div>
+  </section>
+  <section id="vVid" hidden>
+    <div class="video"><video id="v" controls playsinline preload="metadata" poster="poster.jpg"><source src="animacao.mp4" type="video/mp4"><track id="trk" kind="subtitles" srclang="pt-PT" label="Português" default></video></div>
+    <p style="text-align:center;margin-top:.8rem"><button class="btn sec" id="bVolta">◀ Voltar às imagens e à questão</button></p>
+  </section>
+</div>
+<script id="vttData" type="text/plain">WEBVTT
+
+00:00:00.600 --> 00:00:03.118
+Aula 3: Os caminhos da gota.
+
+00:00:05.400 --> 00:00:09.961
+Lá vou eu, outra vez a cair da nuvem! Desta vez, onde irei parar?
+
+00:00:12.600 --> 00:00:15.768
+Num jardim cheio de plantas, ou numa rua asfaltada?
+
+00:00:19.500 --> 00:00:24.165
+Porque é que a água da chuva se acumula em alguns locais e noutros se infiltra no solo?</script>
+<script>
+const $=s=>document.querySelector(s);
+try{const blob=new Blob([$('#vttData').textContent],{type:'text/vtt'});$('#trk').src=URL.createObjectURL(blob);}catch(e){}
+function vista(v){$('#vImg').hidden=v!=='img';$('#vVid').hidden=v!=='vid';$('#tImg').setAttribute('aria-pressed',v==='img');$('#tVid').setAttribute('aria-pressed',v==='vid');if(v!=='vid')try{$('#v').pause()}catch(e){}}
+$('#tImg').onclick=()=>vista('img');$('#tVid').onclick=()=>vista('vid');$('#bAnim').onclick=()=>{vista('vid');try{$('#v').play()}catch(e){}};$('#bVolta').onclick=()=>vista('img');
+</script>
+</body>
+</html>
