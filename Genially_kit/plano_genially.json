@@ -1,0 +1,6390 @@
+{
+ "old": {
+  "capa": "Capa",
+  "menu": "Menu",
+  "proj": "Apresentação do projeto",
+  "just": "Porquê uma narrativa?",
+  "curr": "Enquadramento curricular",
+  "obj": "Objetivos pedagógicos",
+  "metod": "Metodologias de aprendizagem ativa",
+  "fund": "Fundamentação das opções",
+  "pers": "Personagens",
+  "banco": "Banco de imagens",
+  "plan": "Planificação geral",
+  "plan1": "Planificação detalhada — Aula 1",
+  "aula1": "Aula 1 — O início da aventura",
+  "d1": "1 · Vídeo — demonstração",
+  "p1": "1 · Vídeo — modo pedagógico",
+  "d2": "2 · Paisagem — demonstração",
+  "p2": "2 · Paisagem — modo pedagógico",
+  "d3": "3 · Ficha — demonstração",
+  "p3": "3 · Ficha — modo pedagógico",
+  "d4": "4 · Jogo — demonstração",
+  "p4": "4 · Jogo — modo pedagógico",
+  "aula2": "Aula 2",
+  "aula3": "Aula 3",
+  "aula4": "Aula 4",
+  "ferr": "Ferramentas digitais",
+  "aval": "Avaliação",
+  "refl": "Reflexão final",
+  "prof_old": "Área do professor",
+  "orient": "Orientações de utilização"
+ },
+ "new": [
+  {
+   "key": "a_indice",
+   "tpl": "TXT",
+   "name": "Percurso A — Índice",
+   "arrows": true,
+   "geom": [],
+   "dele": [
+    [
+     45,
+     136
+    ],
+    [
+     64,
+     152
+    ],
+    [
+     45,
+     608
+    ]
+   ]
+  },
+  {
+   "key": "a_ident",
+   "tpl": "TXT",
+   "name": "Identificação do formando",
+   "arrows": true,
+   "geom": [],
+   "dele": []
+  },
+  {
+   "key": "a_publico",
+   "tpl": "TXT",
+   "name": "Público-alvo",
+   "arrows": true,
+   "geom": [],
+   "dele": []
+  },
+  {
+   "key": "a_ae",
+   "tpl": "TXT",
+   "name": "Aprendizagens Essenciais",
+   "arrows": true,
+   "geom": [],
+   "dele": []
+  },
+  {
+   "key": "a_perfil",
+   "tpl": "TXT",
+   "name": "Competências do Perfil dos Alunos",
+   "arrows": true,
+   "geom": [],
+   "dele": []
+  },
+  {
+   "key": "a_dif",
+   "tpl": "TXT",
+   "name": "Estratégias de diferenciação",
+   "arrows": true,
+   "geom": [],
+   "dele": []
+  },
+  {
+   "key": "a_vant",
+   "tpl": "TXT",
+   "name": "Vantagens e limitações",
+   "arrows": true,
+   "geom": [],
+   "dele": []
+  },
+  {
+   "key": "a_bib",
+   "tpl": "TXT",
+   "name": "Bibliografia e webgrafia",
+   "arrows": true,
+   "geom": [],
+   "dele": []
+  },
+  {
+   "key": "a_aulas",
+   "tpl": "TXT",
+   "name": "Apresentação das quatro aulas",
+   "arrows": true,
+   "geom": [
+    [
+     45,
+     136,
+     45,
+     136,
+     1190,
+     300
+    ],
+    [
+     64,
+     152,
+     64,
+     152,
+     1152,
+     270
+    ]
+   ],
+   "dele": [
+    [
+     45,
+     608
+    ]
+   ]
+  },
+  {
+   "key": "a_demo",
+   "tpl": "TXT",
+   "name": "Demonstração dos materiais",
+   "arrows": true,
+   "geom": [
+    [
+     45,
+     136,
+     45,
+     136,
+     1190,
+     230
+    ],
+    [
+     64,
+     152,
+     64,
+     152,
+     1152,
+     200
+    ]
+   ],
+   "dele": [
+    [
+     45,
+     608
+    ]
+   ]
+  },
+  {
+   "key": "prof",
+   "tpl": "EMB",
+   "name": "Área do professor",
+   "iframe": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Professor/index.html"
+  },
+  {
+   "key": "mapa",
+   "tpl": "TXT",
+   "name": "Percurso B — Mapa da viagem",
+   "arrows": false,
+   "bg": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Recursos/Ilustracoes/web/mapa_viagem_pingo.jpg",
+   "geom": [],
+   "dele": [
+    [
+     45,
+     62
+    ],
+    [
+     45,
+     136
+    ],
+    [
+     64,
+     152
+    ],
+    [
+     45,
+     608
+    ]
+   ]
+  },
+  {
+   "key": "e1",
+   "tpl": "TXT",
+   "name": "Etapa 1 — A viagem começa",
+   "arrows": false,
+   "geom": [
+    [
+     45,
+     136,
+     45,
+     136,
+     590,
+     448
+    ],
+    [
+     64,
+     152,
+     64,
+     152,
+     552,
+     416
+    ]
+   ],
+   "dele": []
+  },
+  {
+   "key": "e1s0",
+   "tpl": "EMB",
+   "name": "E1.1 Introdução",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/00_Percurso/introducao.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e1s1",
+   "tpl": "EMB",
+   "name": "E1.2 Motivação",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/01_Motivacao/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e1s2",
+   "tpl": "EMB",
+   "name": "E1.3 Exploração",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/02_Desenvolvimento/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e1s3",
+   "tpl": "EMB",
+   "name": "E1.4 Atividade prática",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/03_Assimilacao/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e1s4",
+   "tpl": "EMB",
+   "name": "E1.5 Desafio interativo",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/04_Revisao/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e1s5",
+   "tpl": "EMB",
+   "name": "E1.6 Revisão",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/00_Percurso/revisao.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e1s6",
+   "tpl": "EMB",
+   "name": "E1.7 Conclusão",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/00_Percurso/conclusao.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e2",
+   "tpl": "TXT",
+   "name": "Etapa 2 — As transformações da gota",
+   "arrows": false,
+   "geom": [
+    [
+     45,
+     136,
+     45,
+     136,
+     590,
+     448
+    ],
+    [
+     64,
+     152,
+     64,
+     152,
+     552,
+     416
+    ]
+   ],
+   "dele": []
+  },
+  {
+   "key": "e2s0",
+   "tpl": "EMB",
+   "name": "E2.1 Introdução",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/00_Percurso/introducao.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e2s1",
+   "tpl": "EMB",
+   "name": "E2.2 Motivação",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/01_Motivacao/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e2s2",
+   "tpl": "EMB",
+   "name": "E2.3 Exploração",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/02_Desenvolvimento/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e2s3",
+   "tpl": "EMB",
+   "name": "E2.4 Atividade prática",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/00_Percurso/pratica.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e2s4",
+   "tpl": "EMB",
+   "name": "E2.5 Desafio interativo",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/04_Assimilacao/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e2s5",
+   "tpl": "EMB",
+   "name": "E2.6 Revisão",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/05_Revisao/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e2s6",
+   "tpl": "EMB",
+   "name": "E2.7 Conclusão",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/00_Percurso/conclusao.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e3",
+   "tpl": "TXT",
+   "name": "Etapa 3 — Os caminhos da gota",
+   "arrows": false,
+   "geom": [
+    [
+     45,
+     136,
+     45,
+     136,
+     590,
+     448
+    ],
+    [
+     64,
+     152,
+     64,
+     152,
+     552,
+     416
+    ]
+   ],
+   "dele": []
+  },
+  {
+   "key": "e3s0",
+   "tpl": "EMB",
+   "name": "E3.1 Introdução",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/00_Percurso/introducao.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e3s1",
+   "tpl": "EMB",
+   "name": "E3.2 Motivação",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/01_Motivacao/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e3h",
+   "tpl": "EMB",
+   "name": "E3.2b Motivação",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/02_Hipoteses/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e3s2",
+   "tpl": "EMB",
+   "name": "E3.3 Exploração",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/03_Desenvolvimento/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e3s3",
+   "tpl": "EMB",
+   "name": "E3.4 Atividade prática",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/04_Experiencia/grafico.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e3s4",
+   "tpl": "EMB",
+   "name": "E3.5 Desafio interativo",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/05_Jogo/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e3s5",
+   "tpl": "EMB",
+   "name": "E3.6 Revisão",
+   "iframe": "<iframe src=\"https://learningapps.org/watch?v=p1fkx6ext26\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e3s6",
+   "tpl": "EMB",
+   "name": "E3.7 Conclusão",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/00_Percurso/conclusao.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e4",
+   "tpl": "TXT",
+   "name": "Etapa 4 — A missão final",
+   "arrows": false,
+   "geom": [
+    [
+     45,
+     136,
+     45,
+     136,
+     590,
+     448
+    ],
+    [
+     64,
+     152,
+     64,
+     152,
+     552,
+     416
+    ]
+   ],
+   "dele": []
+  },
+  {
+   "key": "e4s0",
+   "tpl": "EMB",
+   "name": "E4.1 Introdução",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/00_Percurso/introducao.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e4s1",
+   "tpl": "EMB",
+   "name": "E4.2 Motivação",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/01_Motivacao/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e4s2",
+   "tpl": "EMB",
+   "name": "E4.3 Exploração",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/02_Mapa_conceitos/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e4s3",
+   "tpl": "EMB",
+   "name": "E4.4 Atividade prática",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/03_Escape_room/index.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e4s4",
+   "tpl": "EMB",
+   "name": "E4.5 Desafio interativo",
+   "iframe": "<iframe src=\"https://docs.google.com/forms/d/e/1FAIpQLSeddEUEnJqfIMKkr8KqMyIfGNKEdWdwZzdjnk1Ap8LmIVBiXg/viewform?embedded=true\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e4s5",
+   "tpl": "EMB",
+   "name": "E4.6 Revisão",
+   "iframe": "<iframe src=\"https://docs.google.com/forms/d/e/1FAIpQLSdnPxBMtqS9ydq94mACWGUKFdrt22pcpG1-862A3CJoSWAl1w/viewform?embedded=true\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  },
+  {
+   "key": "e4s6",
+   "tpl": "EMB",
+   "name": "E4.7 Conclusão",
+   "iframe": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/00_Percurso/conclusao.html\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+  }
+ ],
+ "ops": [
+  {
+   "key": "a_indice",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Índice"
+    ],
+    [
+     45,
+     62,
+     "Percurso A — Apresentação da formação"
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [
+    {
+     "text": "1 · Capa",
+     "x": 64,
+     "y": 132,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "capa"
+    },
+    {
+     "text": "2 · Identificação do formando",
+     "x": 64,
+     "y": 184,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "a_ident"
+    },
+    {
+     "text": "3 · Enquadramento do projeto",
+     "x": 64,
+     "y": 236,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "proj"
+    },
+    {
+     "text": "4 · Público-alvo",
+     "x": 64,
+     "y": 288,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "a_publico"
+    },
+    {
+     "text": "5 · Justificação da escolha do tema",
+     "x": 64,
+     "y": 340,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "just"
+    },
+    {
+     "text": "6 · Enquadramento curricular",
+     "x": 64,
+     "y": 392,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "curr"
+    },
+    {
+     "text": "7 · Objetivos gerais",
+     "x": 64,
+     "y": 444,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "obj"
+    },
+    {
+     "text": "8 · Aprendizagens Essenciais",
+     "x": 64,
+     "y": 496,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "a_ae"
+    },
+    {
+     "text": "9 · Competências do Perfil dos Alunos",
+     "x": 64,
+     "y": 548,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "a_perfil"
+    },
+    {
+     "text": "10 · Metodologias utilizadas",
+     "x": 64,
+     "y": 600,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "metod"
+    },
+    {
+     "text": "11 · Ferramentas digitais utilizadas",
+     "x": 654,
+     "y": 132,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "ferr"
+    },
+    {
+     "text": "12 · Planificação global",
+     "x": 654,
+     "y": 184,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "plan"
+    },
+    {
+     "text": "13 · Apresentação das quatro aulas",
+     "x": 654,
+     "y": 236,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "a_aulas"
+    },
+    {
+     "text": "14 · Demonstração dos materiais",
+     "x": 654,
+     "y": 288,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "a_demo"
+    },
+    {
+     "text": "15 · Estratégias de diferenciação pedagógica",
+     "x": 654,
+     "y": 340,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "a_dif"
+    },
+    {
+     "text": "16 · Avaliação das aprendizagens",
+     "x": 654,
+     "y": 392,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "aval"
+    },
+    {
+     "text": "17 · Vantagens e limitações dos recursos",
+     "x": 654,
+     "y": 444,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "a_vant"
+    },
+    {
+     "text": "18 · Reflexão crítica",
+     "x": 654,
+     "y": 496,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "refl"
+    },
+    {
+     "text": "19 · Bibliografia e webgrafia",
+     "x": 654,
+     "y": 548,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "a_bib"
+    },
+    {
+     "text": "Percurso B — mapa dos alunos →",
+     "x": 654,
+     "y": 600,
+     "w": 560,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "mapa"
+    }
+   ],
+   "fs": []
+  },
+  {
+   "key": "a_ident",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Identificação do formando"
+    ],
+    [
+     45,
+     62,
+     "Identificação do formando"
+    ],
+    [
+     64,
+     152,
+     "Formando: Hélio Martins\nAção de formação: «Recursos digitais e aprendizagem ativa em Ciências» — Centro de Formação da Casa do Professor\nAno letivo: 2026/2027\nProjeto: «Uma gota, muitas viagens — Uma aventura pelo ciclo da água»\nDisciplina e ano: Ciências Naturais · 5.º ano de escolaridade\nDuração: quatro aulas de 50 minutos\nProduto final: um Genially com dois percursos (apresentação da formação e área dos alunos) e uma área do professor; recursos interativos publicados na Web; planificações, protocolos, fichas e correções em Word e PDF."
+    ],
+    [
+     45,
+     608,
+     "← Índice"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "a_indice"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "a_publico",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Público-alvo"
+    ],
+    [
+     45,
+     62,
+     "Público-alvo"
+    ],
+    [
+     64,
+     152,
+     "Destinatários: alunos do 5.º ano de escolaridade (10–11 anos), na disciplina de Ciências Naturais.\nContexto de utilização: sala de aula com projetor e, sempre que possível, tablets ou computadores (um por par ou por grupo). Todas as atividades têm versão em papel.\nDiversidade: turmas heterogéneas, com ritmos de aprendizagem diferentes e, eventualmente, alunos de Português Língua Não Materna (PLNM). Para eles existem versões adaptadas, glossário ilustrado, narração e legendas.\nConhecimentos prévios: estados físicos da água (sólido, líquido e gasoso) e mudanças de estado, abordados no 1.º ciclo e no dia a dia.\nSegundo público: o formador e os restantes formandos, a quem se dirige este Percurso A."
+    ],
+    [
+     45,
+     608,
+     "← Índice"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "a_indice"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "a_ae",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Aprendizagens Essenciais"
+    ],
+    [
+     45,
+     62,
+     "Aprendizagens Essenciais (CN, 5.º ano)"
+    ],
+    [
+     64,
+     152,
+     "Tema «A água, o ar, as rochas e o solo – materiais terrestres». Descritores mobilizados (transcrição literal):\n• «interpretar informação diversificada sobre a disponibilidade e a circulação de água na Terra, valorizando saberes de outras disciplinas (ex.: História e Geografia de Portugal);» — Aulas 1 a 4\n• «identificar as propriedades da água, relacionando-as com a função da água nos seres vivos;» — Aulas 2 e 4\n• «explicar a importância dos agentes biológicos e atmosféricos na génese do solo a partir das rochas, indicando os seus constituintes, propriedades e funções;» — Aulas 3 e 4\n• «reconhecer a importância da gestão sustentável da água ao nível da sua proveniência, exploração, utilização e proteção, com exemplos locais, regionais, nacionais ou globais;» — Aula 3\nAções estratégicas: «realização de investigações simples sobre evaporação, […]» (Aula 2); «propor o desenvolvimento de uma atividade que ilustre a permeabilidade dos solos» (Aula 3).\nNota: «ciclo da água», «infiltração» e «escoamento» não aparecem literalmente nas AE; estes processos concretizam os descritores acima. Fonte: DGE, AE de Ciências Naturais, 5.º ano (versão de março de 2026), consultada a 5/12/2026."
+    ],
+    [
+     45,
+     608,
+     "← Índice"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "a_indice"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": [
+    [
+     64,
+     152,
+     15
+    ]
+   ]
+  },
+  {
+   "key": "a_perfil",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Perfil dos Alunos"
+    ],
+    [
+     45,
+     62,
+     "Competências do Perfil dos Alunos"
+    ],
+    [
+     64,
+     152,
+     "Áreas de competências do Perfil dos Alunos à Saída da Escolaridade Obrigatória (Despacho n.º 6478/2017) trabalhadas no projeto:\n• A — Linguagens e textos: vocabulário científico, glossário ilustrado e explicações orais e escritas.\n• B — Informação e comunicação: interpretar esquemas, imagens, cortes do solo e gráficos de barras.\n• C — Raciocínio e resolução de problemas: questões-problema, hipóteses e conclusões a partir de dados.\n• D — Pensamento crítico e pensamento criativo: discutir os limites dos modelos e das personagens.\n• E — Relacionamento interpessoal: trabalho em pares e em equipas (experiências e escape room).\n• F — Desenvolvimento pessoal e autonomia: autoavaliação e desafios de aprofundamento.\n• G — Bem-estar, saúde e ambiente: impermeabilização do solo e reaproveitamento da água.\n• I — Saber científico, técnico e tecnológico: experiências de condensação e de permeabilidade, medição e registo."
+    ],
+    [
+     45,
+     608,
+     "← Índice"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "a_indice"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": [
+    [
+     64,
+     152,
+     17
+    ]
+   ]
+  },
+  {
+   "key": "a_dif",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Diferenciação pedagógica"
+    ],
+    [
+     45,
+     62,
+     "Estratégias de diferenciação pedagógica"
+    ],
+    [
+     64,
+     152,
+     "Para alunos com ritmos diferentes e alunos de PLNM, cada aula prevê:\n• Versões adaptadas dos protocolos, das fichas e do questionário: frases curtas, vocabulário simples, instruções numeradas, apoio visual, mais espaço, palavras-chave destacadas e resposta por seleção ou associação.\n• Glossário ilustrado com os termos do ciclo da água, disponível em todas as aulas.\n• Vídeos com narração em português europeu e legendas; atividades com imagens e áudio.\n• Trabalho em pares e em equipas heterogéneas; pistas graduais nos jogos e no escape room.\n• Desafios de aprofundamento para quem termina mais cedo.\nOs materiais estão na pasta «06 – Diferenciação» e na Área do professor."
+    ],
+    [
+     45,
+     608,
+     "← Índice"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "a_indice"
+    ]
+   ],
+   "url": [],
+   "buttons": [
+    {
+     "text": "Glossário ilustrado ↗",
+     "x": 260,
+     "y": 608,
+     "w": 260,
+     "h": 40,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "url": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    },
+    {
+     "text": "Desafios de aprofundamento ↗",
+     "x": 532,
+     "y": 608,
+     "w": 300,
+     "h": 40,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "url": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Desafios_de_aprofundamento.pdf"
+    }
+   ],
+   "fs": [
+    [
+     64,
+     152,
+     17
+    ]
+   ]
+  },
+  {
+   "key": "a_vant",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Vantagens e limitações"
+    ],
+    [
+     45,
+     62,
+     "Vantagens e limitações dos recursos"
+    ],
+    [
+     64,
+     152,
+     "Vantagens\n• Feedback imediato e explicativo em todas as atividades interativas: o erro é seguido de explicação e de nova tentativa.\n• A narrativa do Pingo cria continuidade e motivação ao longo das quatro aulas.\n• Tudo funciona num navegador, sem instalar programas, e há versão em papel e versões adaptadas.\nLimitações\n• Algumas plataformas exigem Internet e conta do professor (Mentimeter, Google Forms, LearningApps).\n• Os modelos simplificam a realidade (o vapor de água é invisível; as gotas não têm rosto): é preciso discuti-lo.\n• As vozes são sintéticas e os recursos ainda não foram aplicados com alunos.\nComo ultrapassar: alternativas sem Internet e em papel, discussão explícita dos modelos e teste-piloto com uma turma. A análise de cada recurso está no documento de reflexão pedagógica."
+    ],
+    [
+     45,
+     608,
+     "← Índice"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "a_indice"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": [
+    [
+     64,
+     152,
+     16
+    ]
+   ]
+  },
+  {
+   "key": "a_bib",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Bibliografia e webgrafia"
+    ],
+    [
+     45,
+     62,
+     "Bibliografia e webgrafia"
+    ],
+    [
+     64,
+     152,
+     "• Direção-Geral da Educação. Aprendizagens Essenciais — Ciências Naturais, 5.º ano do ensino básico. https://www.dge.mec.pt/sites/default/files/5_ciencias_naturais.pdf (consultado a 5 de dezembro de 2026).\n• Despacho n.º 6944-A/2018, de 19 de julho — homologa as Aprendizagens Essenciais do ensino básico.\n• Despacho n.º 6478/2017, de 26 de julho — Perfil dos Alunos à Saída da Escolaridade Obrigatória.\n• Federal Interagency Stream Restoration Working Group (1998). Stream Corridor Restoration: Principles, Processes, and Practices — percentagens de referência de infiltração e escoamento usadas no corte do solo (Aula 3).\n• Plataformas utilizadas: Genially, Mentimeter, LearningApps, Google Forms e GitHub Pages; produção com Blender, Piper e FFmpeg."
+    ],
+    [
+     45,
+     608,
+     "← Índice"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "a_indice"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": [
+    [
+     64,
+     152,
+     16
+    ]
+   ]
+  },
+  {
+   "key": "a_aulas",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › As quatro aulas"
+    ],
+    [
+     45,
+     62,
+     "Apresentação das quatro aulas"
+    ],
+    [
+     64,
+     152,
+     "Aula 1 — O início da aventura: «Como consegue uma gota de água viajar do oceano até às nuvens e regressar à superfície terrestre?»\nAula 2 — As transformações da gota: «O que acontece à água quando uma poça seca?»\nAula 3 — Os caminhos da gota: «Porque é que a água da chuva se acumula em alguns locais e noutros se infiltra no solo?»\nAula 4 — A missão final da gota: escape room «Missão H₂O — O diário perdido da gota», questionário e autoavaliação.\nCada aula tem 50 minutos e uma página própria com sumário, momentos, recursos e ligação à etapa correspondente do mapa dos alunos."
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "fs": [
+    [
+     64,
+     152,
+     17
+    ]
+   ],
+   "buttons": [
+    {
+     "text": "Aula 1",
+     "x": 64,
+     "y": 470,
+     "w": 270,
+     "h": 64,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "aula1"
+    },
+    {
+     "text": "Aula 2",
+     "x": 352,
+     "y": 470,
+     "w": 270,
+     "h": 64,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "aula2"
+    },
+    {
+     "text": "Aula 3",
+     "x": 640,
+     "y": 470,
+     "w": 270,
+     "h": 64,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "aula3"
+    },
+    {
+     "text": "Aula 4",
+     "x": 928,
+     "y": 470,
+     "w": 270,
+     "h": 64,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#1F6A32",
+      "textColor": "#FFFFFF"
+     },
+     "go": "aula4"
+    }
+   ]
+  },
+  {
+   "key": "a_demo",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Demonstração dos materiais"
+    ],
+    [
+     45,
+     62,
+     "Demonstração dos materiais"
+    ],
+    [
+     64,
+     152,
+     "Todos os materiais estão integrados no Percurso B (área dos alunos), organizados no mapa da viagem por etapas e, em cada etapa, por sete secções: Introdução, Motivação, Exploração, Atividade prática, Desafio interativo, Revisão e Conclusão.\nPara demonstrar, escolha uma etapa e percorra as secções com os botões «Seguinte». Cada recurso pode também ser aberto numa janela nova. Os materiais da Aula 1 têm ainda páginas de demonstração com o respetivo modo pedagógico."
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "fs": [
+    [
+     64,
+     152,
+     17
+    ]
+   ],
+   "buttons": [
+    {
+     "text": "Mapa da viagem (Percurso B)",
+     "x": 64,
+     "y": 400,
+     "w": 560,
+     "h": 56,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0B3B66",
+      "hoverColor": "#1E63D6",
+      "textColor": "#FFFFFF"
+     },
+     "go": "mapa"
+    },
+    {
+     "text": "Aula 1 — demonstração e modo pedagógico",
+     "x": 654,
+     "y": 400,
+     "w": 560,
+     "h": 56,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "d1"
+    },
+    {
+     "text": "Etapa 1 — A viagem começa",
+     "x": 64,
+     "y": 476,
+     "w": 560,
+     "h": 48,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1"
+    },
+    {
+     "text": "Etapa 2 — As transformações da gota",
+     "x": 654,
+     "y": 476,
+     "w": 560,
+     "h": 48,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "e2"
+    },
+    {
+     "text": "Etapa 3 — Os caminhos da gota",
+     "x": 64,
+     "y": 538,
+     "w": 560,
+     "h": 48,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3"
+    },
+    {
+     "text": "Etapa 4 — A missão final",
+     "x": 654,
+     "y": 538,
+     "w": 560,
+     "h": 48,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#1F6A32",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4"
+    }
+   ]
+  },
+  {
+   "key": "menu",
+   "texts": [
+    [
+     37,
+     136,
+     "Escolhe um percurso. Os botões no topo trazem-te sempre de volta."
+    ],
+    [
+     960,
+     9,
+     "Mapa"
+    ],
+    [
+     400,
+     74,
+     "Percurso A\nApresentação da formação"
+    ],
+    [
+     819,
+     210,
+     "Percurso B\nÁrea dos alunos — mapa da viagem"
+    ],
+    [
+     610,
+     482,
+     "Área do professor\nplanificações, fichas e correções"
+    ]
+   ],
+   "go": [
+    [
+     960,
+     9,
+     "mapa"
+    ],
+    [
+     400,
+     74,
+     "a_indice"
+    ],
+    [
+     819,
+     210,
+     "mapa"
+    ],
+    [
+     610,
+     482,
+     "prof"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": [],
+   "newtexts": [],
+   "dele": [],
+   "name": "Menu",
+   "menu": {
+    "keep": [
+     [
+      400,
+      74,
+      400,
+      90
+     ],
+     [
+      819,
+      210,
+      820,
+      90
+     ],
+     [
+      610,
+      482,
+      610,
+      350
+     ]
+    ],
+    "size": [
+     380,
+     231
+    ],
+    "fs": 26,
+    "dele": [
+     [
+      610,
+      74
+     ],
+     [
+      819,
+      74
+     ],
+     [
+      1029,
+      74
+     ],
+     [
+      400,
+      210
+     ],
+     [
+      610,
+      210
+     ],
+     [
+      1029,
+      210
+     ],
+     [
+      400,
+      346
+     ],
+     [
+      610,
+      346
+     ],
+     [
+      819,
+      346
+     ],
+     [
+      1029,
+      346
+     ],
+     [
+      400,
+      482
+     ]
+    ]
+   }
+  },
+  {
+   "key": "proj",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Enquadramento do projeto"
+    ],
+    [
+     45,
+     62,
+     "Enquadramento do projeto"
+    ],
+    [
+     61,
+     164,
+     "Três gotas de água — o Pingo, a Gota e a Pinguinha — começam juntas no oceano. O Pingo, protagonista, conduz os alunos por quatro aulas: a primeira viagem, as transformações da água, os caminhos à superfície e debaixo do solo e a missão final."
+    ],
+    [
+     61,
+     322,
+     "Pergunta que atravessa o projeto"
+    ],
+    [
+     61,
+     352,
+     "Que viagens pode fazer uma gota de água na natureza — e porque é que nem todas seguem o mesmo caminho?"
+    ],
+    [
+     45,
+     488,
+     "As personagens"
+    ],
+    [
+     696,
+     472,
+     "Esquema da primeira viagem (Aula 1); as aulas seguintes acrescentam a transpiração, a infiltração, o escoamento superficial e a circulação subterrânea."
+    ]
+   ],
+   "go": [
+    [
+     45,
+     488,
+     "pers"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": [],
+   "newtexts": [],
+   "dele": [],
+   "name": "Enquadramento do projeto"
+  },
+  {
+   "key": "just",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Justificação da escolha do tema"
+    ],
+    [
+     45,
+     62,
+     "Justificação da escolha do tema"
+    ],
+    [
+     64,
+     152,
+     "O ciclo da água integra o tema «A água, o ar, as rochas e o solo – materiais terrestres» das Aprendizagens Essenciais de Ciências Naturais do 5.º ano e liga-se a situações que os alunos conhecem: poças que secam, roupa a secar, chuva no recreio, ruas que alagam.\nOs processos são, porém, abstratos: o vapor de água não se vê e a infiltração acontece debaixo dos nossos pés. Por isso, o projeto combina três estratégias:\n• uma narrativa com uma personagem (o Pingo) que dá um ponto de vista e continuidade às quatro aulas;\n• experiências simples (condensação num frasco; permeabilidade de três materiais) para observar e medir;\n• recursos digitais interativos com feedback imediato, que permitem explorar, errar e voltar a tentar.\nSempre que as personagens aparecem «no estado gasoso», os recursos indicam que se trata de uma representação: o vapor de água é invisível."
+    ],
+    [
+     45,
+     608,
+     "Fundamentação"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "fund"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": [
+    [
+     64,
+     152,
+     17
+    ]
+   ],
+   "newtexts": [],
+   "dele": [],
+   "name": "Justificação da escolha do tema",
+   "arrows_native": true
+  },
+  {
+   "key": "curr",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Enquadramento curricular"
+    ],
+    [
+     61,
+     160,
+     "Documentos curriculares de referência"
+    ],
+    [
+     61,
+     189,
+     "Aprendizagens Essenciais de Ciências Naturais, 5.º ano (DGE; versão de março de 2026) e Perfil dos Alunos à Saída da Escolaridade Obrigatória (Despacho n.º 6478/2017)."
+    ],
+    [
+     46,
+     312,
+     "Fonte: www.dge.mec.pt/sites/default/files/5_ciencias_naturais.pdf (consultado a 5/12/2026). Os descritores literais estão na página «Aprendizagens Essenciais»."
+    ],
+    [
+     61,
+     376,
+     "Conteúdos das quatro aulas"
+    ],
+    [
+     61,
+     405,
+     "Ciclo da água · energia solar · evaporação · transpiração · condensação · precipitação · infiltração · escoamento superficial · água subterrânea · permeabilidade."
+    ],
+    [
+     728,
+     160,
+     "Ligação ao Perfil dos Alunos"
+    ],
+    [
+     728,
+     192,
+     "A — Linguagens e textos\nB — Informação e comunicação\nC — Raciocínio e resolução de problemas\nD — Pensamento crítico e criativo\nE — Relacionamento interpessoal\nF — Desenvolvimento pessoal e autonomia\nG — Bem-estar, saúde e ambiente\nI — Saber científico, técnico e tecnológico\n(Exemplos na página «Competências do Perfil dos Alunos».)"
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [],
+   "fs": [],
+   "newtexts": [],
+   "dele": []
+  },
+  {
+   "key": "obj",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Objetivos gerais"
+    ],
+    [
+     45,
+     62,
+     "Objetivos gerais"
+    ],
+    [
+     46,
+     107,
+     "No final das quatro aulas, os alunos devem ser capazes de…"
+    ],
+    [
+     61,
+     197,
+     "Identificar e explicar os processos do ciclo da água: evaporação, transpiração, condensação e precipitação."
+    ],
+    [
+     461,
+     197,
+     "Compreender o papel da energia solar no ciclo da água."
+    ],
+    [
+     861,
+     197,
+     "Distinguir infiltração, escoamento superficial e circulação subterrânea."
+    ],
+    [
+     61,
+     413,
+     "Relacionar a permeabilidade dos materiais e a impermeabilização do solo com o percurso da água."
+    ],
+    [
+     461,
+     413,
+     "Realizar experiências simples, registar e interpretar resultados."
+    ],
+    [
+     861,
+     413,
+     "Cooperar, comunicar com vocabulário científico e refletir sobre as próprias aprendizagens."
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [],
+   "fs": [],
+   "newtexts": [],
+   "dele": [],
+   "name": "Objetivos gerais"
+  },
+  {
+   "key": "metod",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Metodologias"
+    ],
+    [
+     45,
+     62,
+     "Metodologias utilizadas"
+    ],
+    [
+     61,
+     208,
+     "O Pingo e as amigas dão sentido aos conceitos e ligam as quatro aulas."
+    ],
+    [
+     461,
+     165,
+     "Questões-problema e hipóteses"
+    ],
+    [
+     461,
+     208,
+     "Cada aula parte de uma pergunta; os alunos preveem antes de explorar e de experimentar."
+    ],
+    [
+     861,
+     165,
+     "Ensino experimental"
+    ],
+    [
+     861,
+     208,
+     "Condensação num frasco (Aula 2) e permeabilidade de três materiais com gráfico de barras (Aula 3)."
+    ],
+    [
+     461,
+     365,
+     "Gamificação e escape room"
+    ],
+    [
+     461,
+     408,
+     "Jogos sem eliminação e o escape room «Missão H₂O», resolvido em equipa."
+    ],
+    [
+     861,
+     365,
+     "Cooperação e diferenciação"
+    ],
+    [
+     861,
+     408,
+     "Pares e equipas heterogéneas, versões adaptadas, glossário ilustrado e desafios extra."
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [],
+   "fs": [],
+   "newtexts": [],
+   "dele": [],
+   "name": "Metodologias utilizadas"
+  },
+  {
+   "key": "ferr",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Ferramentas digitais"
+    ],
+    [
+     45,
+     62,
+     "Ferramentas digitais utilizadas"
+    ],
+    [
+     46,
+     107,
+     "Ferramentas efetivamente usadas na construção dos materiais"
+    ],
+    [
+     61,
+     150,
+     "Personagens, cenários 3D e animações"
+    ],
+    [
+     400,
+     150,
+     "Blender (modelação e renderização 3D)"
+    ],
+    [
+     61,
+     211,
+     "Vídeos das quatro aulas"
+    ],
+    [
+     400,
+     211,
+     "Blender · Piper (vozes em português europeu) · FFmpeg (montagem, música e legendas)"
+    ],
+    [
+     61,
+     272,
+     "Paisagens, corte do solo, jogos e escape room"
+    ],
+    [
+     400,
+     272,
+     "Aplicações Web criadas à medida (HTML, CSS, JavaScript), publicadas no GitHub Pages"
+    ],
+    [
+     61,
+     333,
+     "Hipóteses da turma (Aula 3)"
+    ],
+    [
+     400,
+     333,
+     "Mentimeter (nuvem de palavras e votações) · alternativa sem Internet"
+    ],
+    [
+     61,
+     394,
+     "Classificação de situações (Aula 3)"
+    ],
+    [
+     400,
+     394,
+     "LearningApps (agrupamento)"
+    ],
+    [
+     61,
+     454,
+     "Questionário e autoavaliação (Aula 4)"
+    ],
+    [
+     400,
+     454,
+     "Google Forms (teste com correção automática e feedback)"
+    ],
+    [
+     61,
+     515,
+     "Planificações, protocolos e fichas"
+    ],
+    [
+     400,
+     515,
+     "Documentos Word no modelo da formação · PDF"
+    ],
+    [
+     61,
+     576,
+     "Apresentação principal"
+    ],
+    [
+     400,
+     576,
+     "Genially (dois percursos e área do professor)"
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [],
+   "fs": [],
+   "newtexts": [
+    {
+     "text": "Conceção e produção: projeto concebido pelo formando, com apoio de ferramentas de inteligência artificial. Canva, CapCut, Wordwall e ElevenLabs, previstos no enunciado, não foram usados: as suas funções foram asseguradas pelas ferramentas acima.",
+     "x": 61,
+     "y": 622,
+     "w": 950,
+     "h": 44,
+     "fontSize": 13,
+     "color": "#3E5A73"
+    }
+   ],
+   "dele": [],
+   "name": "Ferramentas digitais utilizadas"
+  },
+  {
+   "key": "plan",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Planificação global"
+    ],
+    [
+     45,
+     62,
+     "Planificação global"
+    ],
+    [
+     360,
+     154,
+     "Desenvolvida"
+    ],
+    [
+     661,
+     154,
+     "Desenvolvida"
+    ],
+    [
+     962,
+     154,
+     "Desenvolvida"
+    ],
+    [
+     59,
+     178,
+     "Aula 1 — O início da aventura"
+    ],
+    [
+     360,
+     178,
+     "Aula 2 — As transformações da gota"
+    ],
+    [
+     661,
+     178,
+     "Aula 3 — Os caminhos da gota"
+    ],
+    [
+     962,
+     178,
+     "Aula 4 — A missão final da gota"
+    ],
+    [
+     59,
+     240,
+     "Evaporação, condensação e precipitação; energia solar; mudanças de estado."
+    ],
+    [
+     360,
+     240,
+     "Evaporação, transpiração, condensação e precipitação; papel do Sol; experiência de condensação."
+    ],
+    [
+     661,
+     240,
+     "Infiltração, escoamento superficial, água subterrânea e nascentes; experiência de permeabilidade."
+    ],
+    [
+     962,
+     240,
+     "Mapa de conceitos, escape room, questionário de 100 pontos e autoavaliação."
+    ],
+    [
+     46,
+     400,
+     "Exemplo — Aula 1 em 50 minutos (as restantes na página de cada aula)"
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [],
+   "fs": [],
+   "newtexts": [],
+   "dele": []
+  },
+  {
+   "key": "aula2",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Aula 2"
+    ],
+    [
+     45,
+     62,
+     "Aula 2 — As transformações da gota"
+    ],
+    [
+     46,
+     107,
+     "Questão-problema: «O que acontece à água quando uma poça seca?»"
+    ],
+    [
+     58,
+     149,
+     "Desenvolvida · 50 minutos · materiais prontos"
+    ],
+    [
+     61,
+     218,
+     "Sumário: os processos do ciclo da água — evaporação, transpiração, condensação e precipitação; o papel da energia solar; atividade experimental «Conseguimos formar gotas de água?».\nObjetivos: explicar a evaporação e a condensação; identificar formas de precipitação; reconhecer a transpiração das plantas e a importância do Sol."
+    ],
+    [
+     648,
+     218,
+     "Momentos (50 min):\n• Motivação · 5 min — vídeo e questão-problema\n• Desenvolvimento · 15 min — paisagem interativa\n• Atividade experimental · 15 min — condensação\n• Assimilação · 10 min — «Encontra o processo» e ficha do esquema\n• Revisão · 5 min — bilhete de saída"
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [
+    {
+     "text": "Abrir a Etapa 2 no mapa dos alunos →",
+     "x": 61,
+     "y": 600,
+     "w": 420,
+     "h": 44,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e2"
+    },
+    {
+     "text": "Planificação (PDF) ↗",
+     "x": 495,
+     "y": 600,
+     "w": 240,
+     "h": 44,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "url": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Professor/Planificacao_Aula_02.pdf"
+    }
+   ],
+   "fs": [
+    [
+     61,
+     218,
+     15
+    ],
+    [
+     648,
+     218,
+     15
+    ]
+   ],
+   "newtexts": [],
+   "dele": [],
+   "name": "Aula 2 — As transformações da gota"
+  },
+  {
+   "key": "aula3",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Aula 3"
+    ],
+    [
+     45,
+     62,
+     "Aula 3 — Os caminhos da gota"
+    ],
+    [
+     46,
+     107,
+     "Questão-problema: «Porque é que a água da chuva se acumula em alguns locais e noutros se infiltra no solo?»"
+    ],
+    [
+     58,
+     149,
+     "Desenvolvida · 50 minutos · materiais prontos"
+    ],
+    [
+     61,
+     218,
+     "Sumário: o que acontece à água da precipitação — infiltração, escoamento superficial, água subterrânea, circulação subterrânea e nascentes; atividade experimental «Todos os materiais deixam passar a água da mesma forma?».\nObjetivos: distinguir infiltração de escoamento; relacionar permeabilidade e impermeabilização com o percurso da água; interpretar resultados."
+    ],
+    [
+     648,
+     218,
+     "Momentos (50 min):\n• Motivação · 5 min — imagens comparativas e animação\n• Hipóteses · 5 min — Mentimeter\n• Desenvolvimento · 10 min — corte do solo interativo\n• Atividade experimental · 20 min — permeabilidade e gráfico\n• Assimilação e revisão · 10 min — jogo e LearningApps"
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [
+    {
+     "text": "Abrir a Etapa 3 no mapa dos alunos →",
+     "x": 61,
+     "y": 600,
+     "w": 420,
+     "h": 44,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3"
+    },
+    {
+     "text": "Planificação (PDF) ↗",
+     "x": 495,
+     "y": 600,
+     "w": 240,
+     "h": 44,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "url": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Professor/Planificacao_Aula_03.pdf"
+    }
+   ],
+   "fs": [
+    [
+     61,
+     218,
+     15
+    ],
+    [
+     648,
+     218,
+     15
+    ]
+   ],
+   "newtexts": [],
+   "dele": [],
+   "name": "Aula 3 — Os caminhos da gota"
+  },
+  {
+   "key": "aula4",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Aula 4"
+    ],
+    [
+     45,
+     62,
+     "Aula 4 — A missão final da gota"
+    ],
+    [
+     46,
+     107,
+     "Missão: reconstruir o diário perdido do Pingo"
+    ],
+    [
+     58,
+     149,
+     "Desenvolvida · 50 minutos · materiais prontos"
+    ],
+    [
+     61,
+     218,
+     "Sumário: revisão do ciclo da água num mapa de conceitos; escape room «Missão H₂O — O diário perdido da gota»; avaliação formativa e autoavaliação.\nObjetivos: mobilizar e relacionar os conhecimentos das aulas anteriores, aplicá-los a situações do quotidiano, cooperar e refletir sobre as aprendizagens."
+    ],
+    [
+     648,
+     218,
+     "Momentos (50 min):\n• Motivação · 5 min — vídeo da missão\n• Revisão · 10 min — mapa de conceitos\n• Consolidação · 20 min — escape room em equipas\n• Avaliação formativa · 10 min — questionário (Google Forms)\n• Autoavaliação · 5 min — Google Forms e certificado"
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [
+    {
+     "text": "Abrir a Etapa 4 no mapa dos alunos →",
+     "x": 61,
+     "y": 600,
+     "w": 420,
+     "h": 44,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4"
+    },
+    {
+     "text": "Planificação (PDF) ↗",
+     "x": 495,
+     "y": 600,
+     "w": 240,
+     "h": 44,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "url": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Professor/Planificacao_Aula_04.pdf"
+    }
+   ],
+   "fs": [
+    [
+     61,
+     218,
+     15
+    ],
+    [
+     648,
+     218,
+     15
+    ]
+   ],
+   "newtexts": [],
+   "dele": [],
+   "name": "Aula 4 — A missão final da gota"
+  },
+  {
+   "key": "aula1",
+   "texts": [],
+   "go": [],
+   "url": [],
+   "buttons": [
+    {
+     "text": "Abrir a Etapa 1 no mapa dos alunos →",
+     "x": 46,
+     "y": 612,
+     "w": 420,
+     "h": 40,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1"
+    }
+   ],
+   "fs": [],
+   "newtexts": [],
+   "dele": []
+  },
+  {
+   "key": "aval",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Avaliação"
+    ],
+    [
+     45,
+     62,
+     "Avaliação das aprendizagens"
+    ],
+    [
+     46,
+     107,
+     "Avaliação formativa ao longo das quatro aulas"
+    ],
+    [
+     53,
+     149,
+     "Tipo"
+    ],
+    [
+     54,
+     195,
+     "Diagnóstica"
+    ],
+    [
+     298,
+     195,
+     "Hipóteses sobre as questões-problema; nuvem de palavras e votações (Aula 3)"
+    ],
+    [
+     794,
+     195,
+     "Oral; ideias registadas e retomadas no fim da aula"
+    ],
+    [
+     54,
+     278,
+     "Formativa, durante a aula"
+    ],
+    [
+     298,
+     278,
+     "Explorações interativas, protocolos experimentais, gráfico de barras, mapa de conceitos e escape room"
+    ],
+    [
+     794,
+     278,
+     "Automático e explicativo; questionamento do professor"
+    ],
+    [
+     54,
+     362,
+     "Formativa, no fim da aula"
+    ],
+    [
+     298,
+     362,
+     "Ficha digital (Aula 1), bilhete de saída (Aula 2), jogo e LearningApps (Aula 3), questionário de 100 pontos (Aula 4)"
+    ],
+    [
+     794,
+     362,
+     "Explicação para a resposta certa e para a errada; pontuação"
+    ],
+    [
+     54,
+     445,
+     "Autoavaliação"
+    ],
+    [
+     298,
+     445,
+     "Grelha de 8 afirmações × 4 níveis e 3 perguntas abertas (Google Forms ou papel)"
+    ],
+    [
+     794,
+     445,
+     "Reflexão do aluno; orienta o reforço"
+    ],
+    [
+     61,
+     546,
+     "Critérios das respostas abertas: identifica o processo; descreve a mudança de estado ou o percurso da água; indica a causa (energia do Sol, arrefecimento, permeabilidade); usa vocabulário científico. Soluções e critérios na Área do professor."
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [],
+   "fs": [
+    [
+     298,
+     195,
+     14
+    ],
+    [
+     298,
+     278,
+     14
+    ],
+    [
+     298,
+     362,
+     14
+    ],
+    [
+     298,
+     445,
+     14
+    ],
+    [
+     794,
+     195,
+     14
+    ],
+    [
+     794,
+     278,
+     14
+    ],
+    [
+     794,
+     362,
+     14
+    ],
+    [
+     794,
+     445,
+     14
+    ]
+   ],
+   "newtexts": [],
+   "dele": [],
+   "name": "Avaliação das aprendizagens"
+  },
+  {
+   "key": "refl",
+   "texts": [
+    [
+     264,
+     11,
+     "Percurso A › Reflexão crítica"
+    ],
+    [
+     45,
+     62,
+     "Reflexão crítica"
+    ],
+    [
+     61,
+     200,
+     "Construir uma sequência de quatro aulas em que os alunos imaginam o invisível sem ficarem com ideias erradas, investigam com experiências simples e percebem que a água pode seguir vários caminhos. A narrativa do Pingo dá continuidade e sentido às aulas."
+    ],
+    [
+     461,
+     200,
+     "Os modelos simplificam a realidade e têm de ser discutidos com a turma. As vozes são sintéticas. Algumas plataformas exigem Internet e conta do professor. A sequência ainda não foi aplicada com alunos, pelo que não há resultados a apresentar."
+    ],
+    [
+     861,
+     200,
+     "Aplicar a sequência com uma turma, recolher a opinião dos alunos e os resultados do questionário, e ajustar os tempos, as pistas e as versões adaptadas."
+    ],
+    [
+     184,
+     512,
+     "«Agora já sabes que a minha viagem nunca termina.» — a mensagem final do Pingo resume a ideia central do projeto: o ciclo da água não tem princípio nem fim."
+    ]
+   ],
+   "go": [],
+   "url": [],
+   "buttons": [],
+   "fs": [],
+   "newtexts": [],
+   "dele": [],
+   "name": "Reflexão crítica"
+  },
+  {
+   "key": "orient",
+   "texts": [
+    [
+     264,
+     11,
+     "Área do professor › Orientações"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     632,
+     "prof"
+    ]
+   ],
+   "url": [],
+   "buttons": [],
+   "fs": [],
+   "newtexts": [],
+   "dele": []
+  },
+  {
+   "key": "prof",
+   "texts": [
+    [
+     264,
+     11,
+     "Área do professor"
+    ],
+    [
+     45,
+     59,
+     "Área do professor"
+    ],
+    [
+     46,
+     94,
+     "Planificações, guiões, fichas, correções e plataformas — não projetar durante as atividades"
+    ],
+    [
+     984,
+     64,
+     "Orientações de utilização"
+    ],
+    [
+     45,
+     672,
+     "← Menu"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Percurso A — índice"
+    ],
+    [
+     960,
+     9,
+     "Mapa"
+    ],
+    [
+     1056,
+     9,
+     "Área do professor"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "orient"
+    ],
+    [
+     45,
+     672,
+     "menu"
+    ],
+    [
+     1032,
+     672,
+     "a_indice"
+    ],
+    [
+     864,
+     9,
+     "menu"
+    ],
+    [
+     960,
+     9,
+     "mapa"
+    ],
+    [
+     1056,
+     9,
+     "prof"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Professor/index.html"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "mapa",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Mapa da viagem"
+    ],
+    [
+     960,
+     9,
+     "Mapa"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     864,
+     9,
+     "menu"
+    ],
+    [
+     960,
+     9,
+     "mapa"
+    ]
+   ],
+   "url": [
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "fs": [],
+   "buttons": [
+    {
+     "text": "Etapa 1 · A viagem começa",
+     "x": 46,
+     "y": 446,
+     "w": 300,
+     "h": 46,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1"
+    },
+    {
+     "text": "Etapa 2 · As transformações da gota",
+     "x": 604,
+     "y": 108,
+     "w": 340,
+     "h": 46,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "e2"
+    },
+    {
+     "text": "Etapa 3 · Os caminhos da gota",
+     "x": 600,
+     "y": 516,
+     "w": 320,
+     "h": 46,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B6E66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3"
+    },
+    {
+     "text": "Etapa 4 · A missão final",
+     "x": 958,
+     "y": 446,
+     "w": 280,
+     "h": 46,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#1F6A32",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4"
+    }
+   ]
+  },
+  {
+   "key": "e1",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 1"
+    ],
+    [
+     45,
+     62,
+     "Etapa 1 — A viagem começa"
+    ],
+    [
+     64,
+     152,
+     "Aula 1 — O início da aventura\n\nQuestão-problema:\n«Como consegue uma gota de água viajar do oceano até às nuvens e regressar à superfície terrestre?»\n\nNesta etapa vais:\n• Descobrir de onde vem a energia que põe a água em movimento.\n• Conhecer a evaporação, a condensação e a precipitação.\n• Explicar, por ordem, a primeira viagem do Pingo."
+    ],
+    [
+     45,
+     608,
+     "← Mapa"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 1"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "mapa"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e1"
+    ]
+   ],
+   "url": [
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "fs": [
+    [
+     64,
+     152,
+     19
+    ]
+   ],
+   "buttons": [
+    {
+     "text": "1 · Introdução",
+     "x": 668,
+     "y": 140,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1s0"
+    },
+    {
+     "text": "2 · Motivação · vídeo",
+     "x": 668,
+     "y": 204,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1s1"
+    },
+    {
+     "text": "3 · Exploração · paisagem interativa",
+     "x": 668,
+     "y": 268,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1s2"
+    },
+    {
+     "text": "4 · Atividade prática · ficha digital",
+     "x": 668,
+     "y": 332,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1s3"
+    },
+    {
+     "text": "5 · Desafio · jogo das três gotas",
+     "x": 668,
+     "y": 396,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1s4"
+    },
+    {
+     "text": "6 · Revisão · palavras-chave",
+     "x": 668,
+     "y": 460,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1s5"
+    },
+    {
+     "text": "7 · Conclusão",
+     "x": 668,
+     "y": 524,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#1E63D6",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e1s6"
+    },
+    {
+     "text": "Etapa 2 →",
+     "x": 1032,
+     "y": 668,
+     "w": 208,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "e2"
+    }
+   ]
+  },
+  {
+   "key": "e1s0",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 1 › Introdução"
+    ],
+    [
+     45,
+     59,
+     "Introdução — A viagem começa"
+    ],
+    [
+     46,
+     94,
+     "Etapa 1 · secção 1 de 7 · Início da aula — parte da motivação"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 1"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 1"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e1"
+    ],
+    [
+     45,
+     672,
+     "e1"
+    ],
+    [
+     1032,
+     672,
+     "e1s1"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e1"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/00_Percurso/introducao.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e1s1",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 1 › Motivação"
+    ],
+    [
+     45,
+     59,
+     "Motivação — vídeo «O início da aventura»"
+    ],
+    [
+     46,
+     94,
+     "Etapa 1 · secção 2 de 7 · Motivação · 5 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 1"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 1"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e1s0"
+    ],
+    [
+     45,
+     672,
+     "e1"
+    ],
+    [
+     1032,
+     672,
+     "e1s2"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e1"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/01_Motivacao/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e1s2",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 1 › Exploração"
+    ],
+    [
+     45,
+     59,
+     "Exploração — paisagem interativa"
+    ],
+    [
+     46,
+     94,
+     "Etapa 1 · secção 3 de 7 · Desenvolvimento · 20 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 1"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 1"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e1s1"
+    ],
+    [
+     45,
+     672,
+     "e1"
+    ],
+    [
+     1032,
+     672,
+     "e1s3"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e1"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/02_Desenvolvimento/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e1s3",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 1 › Atividade prática"
+    ],
+    [
+     45,
+     59,
+     "Atividade prática — ficha digital"
+    ],
+    [
+     46,
+     94,
+     "Etapa 1 · secção 4 de 7 · Assimilação · 15 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 1"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 1"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e1s2"
+    ],
+    [
+     45,
+     672,
+     "e1"
+    ],
+    [
+     1032,
+     672,
+     "e1s4"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e1"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/03_Assimilacao/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e1s4",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 1 › Desafio interativo"
+    ],
+    [
+     45,
+     59,
+     "Desafio interativo — jogo das três gotas"
+    ],
+    [
+     46,
+     94,
+     "Etapa 1 · secção 5 de 7 · Revisão · 10 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 1"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 1"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e1s3"
+    ],
+    [
+     45,
+     672,
+     "e1"
+    ],
+    [
+     1032,
+     672,
+     "e1s5"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e1"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/04_Revisao/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e1s5",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 1 › Revisão"
+    ],
+    [
+     45,
+     59,
+     "Revisão — três palavras-chave"
+    ],
+    [
+     46,
+     94,
+     "Etapa 1 · secção 6 de 7 · Fecho — parte da revisão"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 1"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 1"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e1s4"
+    ],
+    [
+     45,
+     672,
+     "e1"
+    ],
+    [
+     1032,
+     672,
+     "e1s6"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e1"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/00_Percurso/revisao.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e1s6",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 1 › Conclusão"
+    ],
+    [
+     45,
+     59,
+     "Conclusão — o que descobri na Etapa 1"
+    ],
+    [
+     46,
+     94,
+     "Etapa 1 · secção 7 de 7 · Fecho da aula"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 1"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Mapa da viagem →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 1"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e1s5"
+    ],
+    [
+     45,
+     672,
+     "e1"
+    ],
+    [
+     1032,
+     672,
+     "mapa"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e1"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/00_Percurso/conclusao.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e2",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 2"
+    ],
+    [
+     45,
+     62,
+     "Etapa 2 — As transformações da gota"
+    ],
+    [
+     64,
+     152,
+     "Aula 2 — As transformações da gota\n\nQuestão-problema:\n«O que acontece à água quando uma poça seca?»\n\nNesta etapa vais:\n• Explicar a evaporação e a condensação.\n• Descobrir a transpiração das plantas.\n• Conhecer as formas de precipitação.\n• Perceber o papel do Sol."
+    ],
+    [
+     45,
+     608,
+     "← Mapa"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 2"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "mapa"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e2"
+    ]
+   ],
+   "url": [
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "fs": [
+    [
+     64,
+     152,
+     19
+    ]
+   ],
+   "buttons": [
+    {
+     "text": "1 · Introdução",
+     "x": 668,
+     "y": 140,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "e2s0"
+    },
+    {
+     "text": "2 · Motivação · vídeo e pergunta",
+     "x": 668,
+     "y": 204,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "e2s1"
+    },
+    {
+     "text": "3 · Exploração · paisagem do ciclo",
+     "x": 668,
+     "y": 268,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "e2s2"
+    },
+    {
+     "text": "4 · Atividade prática · experiência",
+     "x": 668,
+     "y": 332,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "e2s3"
+    },
+    {
+     "text": "5 · Desafio · encontra o processo",
+     "x": 668,
+     "y": 396,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "e2s4"
+    },
+    {
+     "text": "6 · Revisão · bilhete de saída",
+     "x": 668,
+     "y": 460,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "e2s5"
+    },
+    {
+     "text": "7 · Conclusão",
+     "x": 668,
+     "y": 524,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#5FB4F0",
+      "hoverColor": "#9FD0F5",
+      "textColor": "#0B3B66"
+     },
+     "go": "e2s6"
+    },
+    {
+     "text": "Etapa 3 →",
+     "x": 1032,
+     "y": 668,
+     "w": 208,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "e3"
+    }
+   ]
+  },
+  {
+   "key": "e2s0",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 2 › Introdução"
+    ],
+    [
+     45,
+     59,
+     "Introdução — As transformações da gota"
+    ],
+    [
+     46,
+     94,
+     "Etapa 2 · secção 1 de 7 · Início da aula — parte da motivação"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 2"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 2"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e2"
+    ],
+    [
+     45,
+     672,
+     "e2"
+    ],
+    [
+     1032,
+     672,
+     "e2s1"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e2"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/00_Percurso/introducao.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e2s1",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 2 › Motivação"
+    ],
+    [
+     45,
+     59,
+     "Motivação — vídeo e questão-problema"
+    ],
+    [
+     46,
+     94,
+     "Etapa 2 · secção 2 de 7 · Motivação · 5 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 2"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 2"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e2s0"
+    ],
+    [
+     45,
+     672,
+     "e2"
+    ],
+    [
+     1032,
+     672,
+     "e2s2"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e2"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/01_Motivacao/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e2s2",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 2 › Exploração"
+    ],
+    [
+     45,
+     59,
+     "Exploração — paisagem do ciclo da água"
+    ],
+    [
+     46,
+     94,
+     "Etapa 2 · secção 3 de 7 · Desenvolvimento · 15 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 2"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 2"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e2s1"
+    ],
+    [
+     45,
+     672,
+     "e2"
+    ],
+    [
+     1032,
+     672,
+     "e2s3"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e2"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/02_Desenvolvimento/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e2s3",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 2 › Atividade prática"
+    ],
+    [
+     45,
+     59,
+     "Atividade prática — conseguimos formar gotas?"
+    ],
+    [
+     46,
+     94,
+     "Etapa 2 · secção 4 de 7 · Atividade experimental · 15 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 2"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 2"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e2s2"
+    ],
+    [
+     45,
+     672,
+     "e2"
+    ],
+    [
+     1032,
+     672,
+     "e2s4"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e2"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/00_Percurso/pratica.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e2s4",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 2 › Desafio interativo"
+    ],
+    [
+     45,
+     59,
+     "Desafio interativo — encontra o processo"
+    ],
+    [
+     46,
+     94,
+     "Etapa 2 · secção 5 de 7 · Assimilação · 10 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 2"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 2"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e2s3"
+    ],
+    [
+     45,
+     672,
+     "e2"
+    ],
+    [
+     1032,
+     672,
+     "e2s5"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e2"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/04_Assimilacao/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e2s5",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 2 › Revisão"
+    ],
+    [
+     45,
+     59,
+     "Revisão — bilhete de saída"
+    ],
+    [
+     46,
+     94,
+     "Etapa 2 · secção 6 de 7 · Revisão · 5 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 2"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 2"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e2s4"
+    ],
+    [
+     45,
+     672,
+     "e2"
+    ],
+    [
+     1032,
+     672,
+     "e2s6"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e2"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/05_Revisao/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e2s6",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 2 › Conclusão"
+    ],
+    [
+     45,
+     59,
+     "Conclusão — o que descobri na Etapa 2"
+    ],
+    [
+     46,
+     94,
+     "Etapa 2 · secção 7 de 7 · Fecho da aula"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 2"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Mapa da viagem →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 2"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e2s5"
+    ],
+    [
+     45,
+     672,
+     "e2"
+    ],
+    [
+     1032,
+     672,
+     "mapa"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e2"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_02/00_Percurso/conclusao.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e3",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 3"
+    ],
+    [
+     45,
+     62,
+     "Etapa 3 — Os caminhos da gota"
+    ],
+    [
+     64,
+     152,
+     "Aula 3 — Os caminhos da gota\n\nQuestão-problema:\n«Porque é que a água da chuva se acumula em alguns locais e noutros se infiltra no solo?»\n\nNesta etapa vais:\n• Distinguir infiltração de escoamento superficial.\n• Descobrir a água subterrânea e as nascentes.\n• Testar a permeabilidade de três materiais."
+    ],
+    [
+     45,
+     608,
+     "← Mapa"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 3"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "mapa"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e3"
+    ]
+   ],
+   "url": [
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "fs": [
+    [
+     64,
+     152,
+     19
+    ]
+   ],
+   "buttons": [
+    {
+     "text": "1 · Introdução",
+     "x": 668,
+     "y": 140,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3s0"
+    },
+    {
+     "text": "2 · Motivação · imagens e hipóteses",
+     "x": 668,
+     "y": 204,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3s1"
+    },
+    {
+     "text": "3 · Exploração · corte do solo",
+     "x": 668,
+     "y": 268,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3s2"
+    },
+    {
+     "text": "4 · Atividade prática · experiência e gráfico",
+     "x": 668,
+     "y": 332,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3s3"
+    },
+    {
+     "text": "5 · Desafio · que caminho seguirá a gota?",
+     "x": 668,
+     "y": 396,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3s4"
+    },
+    {
+     "text": "6 · Revisão · LearningApps",
+     "x": 668,
+     "y": 460,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3s5"
+    },
+    {
+     "text": "7 · Conclusão",
+     "x": 668,
+     "y": 524,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#0F9E93",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e3s6"
+    },
+    {
+     "text": "Etapa 4 →",
+     "x": 1032,
+     "y": 668,
+     "w": 208,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "e4"
+    }
+   ]
+  },
+  {
+   "key": "e3s0",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 3 › Introdução"
+    ],
+    [
+     45,
+     59,
+     "Introdução — Os caminhos da gota"
+    ],
+    [
+     46,
+     94,
+     "Etapa 3 · secção 1 de 7 · Início da aula — parte da motivação"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 3"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 3"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e3"
+    ],
+    [
+     45,
+     672,
+     "e3"
+    ],
+    [
+     1032,
+     672,
+     "e3s1"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e3"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/00_Percurso/introducao.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e3s1",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 3 › Motivação"
+    ],
+    [
+     45,
+     59,
+     "Motivação — dois caminhos para a chuva"
+    ],
+    [
+     46,
+     94,
+     "Etapa 3 · secção 2 de 7 · Motivação · 5 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 3"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 3"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e3s0"
+    ],
+    [
+     45,
+     672,
+     "e3"
+    ],
+    [
+     1032,
+     672,
+     "e3h"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e3"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/01_Motivacao/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e3h",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 3 › Motivação"
+    ],
+    [
+     45,
+     59,
+     "Hipóteses da turma"
+    ],
+    [
+     46,
+     94,
+     "Etapa 3 · secção 2 de 7 · Formulação de hipóteses · 5 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 3"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 3"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e3s1"
+    ],
+    [
+     45,
+     672,
+     "e3"
+    ],
+    [
+     1032,
+     672,
+     "e3s2"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e3"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/02_Hipoteses/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e3s2",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 3 › Exploração"
+    ],
+    [
+     45,
+     59,
+     "Exploração — corte do solo interativo"
+    ],
+    [
+     46,
+     94,
+     "Etapa 3 · secção 3 de 7 · Desenvolvimento · 10 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 3"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 3"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e3h"
+    ],
+    [
+     45,
+     672,
+     "e3"
+    ],
+    [
+     1032,
+     672,
+     "e3s3"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e3"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/03_Desenvolvimento/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e3s3",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 3 › Atividade prática"
+    ],
+    [
+     45,
+     59,
+     "Atividade prática — permeabilidade e gráfico"
+    ],
+    [
+     46,
+     94,
+     "Etapa 3 · secção 4 de 7 · Atividade experimental · 20 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 3"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 3"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e3s2"
+    ],
+    [
+     45,
+     672,
+     "e3"
+    ],
+    [
+     1032,
+     672,
+     "e3s4"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e3"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/04_Experiencia/grafico.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e3s4",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 3 › Desafio interativo"
+    ],
+    [
+     45,
+     59,
+     "Desafio interativo — que caminho seguirá a gota?"
+    ],
+    [
+     46,
+     94,
+     "Etapa 3 · secção 5 de 7 · Assimilação e revisão · 10 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 3"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 3"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e3s3"
+    ],
+    [
+     45,
+     672,
+     "e3"
+    ],
+    [
+     1032,
+     672,
+     "e3s5"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e3"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/05_Jogo/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e3s5",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 3 › Revisão"
+    ],
+    [
+     45,
+     59,
+     "Revisão — infiltra-se, escorre ou circula?"
+    ],
+    [
+     46,
+     94,
+     "Etapa 3 · secção 6 de 7 · Assimilação e revisão — para quem terminar"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 3"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 3"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e3s4"
+    ],
+    [
+     45,
+     672,
+     "e3"
+    ],
+    [
+     1032,
+     672,
+     "e3s6"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e3"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://learningapps.org/watch?v=p1fkx6ext26"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e3s6",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 3 › Conclusão"
+    ],
+    [
+     45,
+     59,
+     "Conclusão — o que descobri na Etapa 3"
+    ],
+    [
+     46,
+     94,
+     "Etapa 3 · secção 7 de 7 · Fecho da aula"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 3"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Mapa da viagem →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 3"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e3s5"
+    ],
+    [
+     45,
+     672,
+     "e3"
+    ],
+    [
+     1032,
+     672,
+     "mapa"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e3"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_03/00_Percurso/conclusao.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e4",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 4"
+    ],
+    [
+     45,
+     62,
+     "Etapa 4 — A missão final"
+    ],
+    [
+     64,
+     152,
+     "Aula 4 — A missão final da gota\n\nMissão: reconstruir o diário perdido do Pingo.\n\nNesta etapa vais:\n• Rever o ciclo da água num mapa de conceitos.\n• Resolver o escape room em equipa.\n• Responder ao questionário e fazer a autoavaliação."
+    ],
+    [
+     45,
+     608,
+     "← Mapa"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 4"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     45,
+     608,
+     "mapa"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e4"
+    ]
+   ],
+   "url": [
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "fs": [
+    [
+     64,
+     152,
+     19
+    ]
+   ],
+   "buttons": [
+    {
+     "text": "1 · Introdução",
+     "x": 668,
+     "y": 140,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4s0"
+    },
+    {
+     "text": "2 · Motivação · vídeo da missão",
+     "x": 668,
+     "y": 204,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4s1"
+    },
+    {
+     "text": "3 · Exploração · mapa de conceitos",
+     "x": 668,
+     "y": 268,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4s2"
+    },
+    {
+     "text": "4 · Atividade prática · escape room",
+     "x": 668,
+     "y": 332,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4s3"
+    },
+    {
+     "text": "5 · Desafio · questionário final",
+     "x": 668,
+     "y": 396,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4s4"
+    },
+    {
+     "text": "6 · Revisão · autoavaliação",
+     "x": 668,
+     "y": 460,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4s5"
+    },
+    {
+     "text": "7 · Conclusão · certificado",
+     "x": 668,
+     "y": 524,
+     "w": 566,
+     "h": 50,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#2F8A44",
+      "hoverColor": "#0B3B66",
+      "textColor": "#FFFFFF"
+     },
+     "go": "e4s6"
+    },
+    {
+     "text": "Voltar ao menu",
+     "x": 1032,
+     "y": 668,
+     "w": 208,
+     "h": 42,
+     "style": {
+      "shape": "pill",
+      "bold": true,
+      "fontFamily": "Baloo 2",
+      "defaultColor": "#FFFFFF",
+      "hoverColor": "#EEF6FB",
+      "textColor": "#0B3B66",
+      "showBorder": true,
+      "borderColor": "#1E63D6"
+     },
+     "go": "menu"
+    }
+   ]
+  },
+  {
+   "key": "e4s0",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 4 › Introdução"
+    ],
+    [
+     45,
+     59,
+     "Introdução — A missão final"
+    ],
+    [
+     46,
+     94,
+     "Etapa 4 · secção 1 de 7 · Início da aula — parte da motivação"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 4"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 4"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e4"
+    ],
+    [
+     45,
+     672,
+     "e4"
+    ],
+    [
+     1032,
+     672,
+     "e4s1"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e4"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/00_Percurso/introducao.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e4s1",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 4 › Motivação"
+    ],
+    [
+     45,
+     59,
+     "Motivação — vídeo «A missão final da gota»"
+    ],
+    [
+     46,
+     94,
+     "Etapa 4 · secção 2 de 7 · Motivação · 5 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 4"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 4"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e4s0"
+    ],
+    [
+     45,
+     672,
+     "e4"
+    ],
+    [
+     1032,
+     672,
+     "e4s2"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e4"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/01_Motivacao/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e4s2",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 4 › Exploração"
+    ],
+    [
+     45,
+     59,
+     "Exploração — mapa de conceitos"
+    ],
+    [
+     46,
+     94,
+     "Etapa 4 · secção 3 de 7 · Revisão · 10 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 4"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 4"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e4s1"
+    ],
+    [
+     45,
+     672,
+     "e4"
+    ],
+    [
+     1032,
+     672,
+     "e4s3"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e4"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/02_Mapa_conceitos/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e4s3",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 4 › Atividade prática"
+    ],
+    [
+     45,
+     59,
+     "Atividade prática — escape room «Missão H₂O»"
+    ],
+    [
+     46,
+     94,
+     "Etapa 4 · secção 4 de 7 · Consolidação · 20 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 4"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 4"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e4s2"
+    ],
+    [
+     45,
+     672,
+     "e4"
+    ],
+    [
+     1032,
+     672,
+     "e4s4"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e4"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/03_Escape_room/index.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e4s4",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 4 › Desafio interativo"
+    ],
+    [
+     45,
+     59,
+     "Desafio interativo — questionário final"
+    ],
+    [
+     46,
+     94,
+     "Etapa 4 · secção 5 de 7 · Avaliação formativa · 10 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 4"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 4"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e4s3"
+    ],
+    [
+     45,
+     672,
+     "e4"
+    ],
+    [
+     1032,
+     672,
+     "e4s5"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e4"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://docs.google.com/forms/d/e/1FAIpQLSeddEUEnJqfIMKkr8KqMyIfGNKEdWdwZzdjnk1Ap8LmIVBiXg/viewform"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e4s5",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 4 › Revisão"
+    ],
+    [
+     45,
+     59,
+     "Revisão — autoavaliação"
+    ],
+    [
+     46,
+     94,
+     "Etapa 4 · secção 6 de 7 · Autoavaliação · 5 min"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 4"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Seguinte →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 4"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e4s4"
+    ],
+    [
+     45,
+     672,
+     "e4"
+    ],
+    [
+     1032,
+     672,
+     "e4s6"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e4"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://docs.google.com/forms/d/e/1FAIpQLSdnPxBMtqS9ydq94mACWGUKFdrt22pcpG1-862A3CJoSWAl1w/viewform"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  },
+  {
+   "key": "e4s6",
+   "texts": [
+    [
+     264,
+     11,
+     "Área dos alunos › Etapa 4 › Conclusão"
+    ],
+    [
+     45,
+     59,
+     "Conclusão — certificado de explorador"
+    ],
+    [
+     46,
+     94,
+     "Etapa 4 · secção 7 de 7 · Fecho do projeto"
+    ],
+    [
+     984,
+     64,
+     "◀ Anterior"
+    ],
+    [
+     45,
+     672,
+     "← Etapa 4"
+    ],
+    [
+     216,
+     672,
+     "Abrir numa janela nova ↗"
+    ],
+    [
+     1032,
+     672,
+     "Mapa da viagem →"
+    ],
+    [
+     864,
+     9,
+     "Mapa"
+    ],
+    [
+     960,
+     9,
+     "Etapa 4"
+    ],
+    [
+     1056,
+     9,
+     "Glossário ilustrado ↗"
+    ]
+   ],
+   "go": [
+    [
+     984,
+     64,
+     "e4s5"
+    ],
+    [
+     45,
+     672,
+     "e4"
+    ],
+    [
+     1032,
+     672,
+     "mapa"
+    ],
+    [
+     864,
+     9,
+     "mapa"
+    ],
+    [
+     960,
+     9,
+     "e4"
+    ]
+   ],
+   "url": [
+    [
+     216,
+     672,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_04/00_Percurso/conclusao.html"
+    ],
+    [
+     1056,
+     9,
+     "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Diferenciacao/Glossario_ilustrado.pdf"
+    ]
+   ],
+   "buttons": [],
+   "fs": []
+  }
+ ],
+ "seqA": [
+  "a_indice",
+  "a_ident",
+  "proj",
+  "a_publico",
+  "just",
+  "curr",
+  "obj",
+  "a_ae",
+  "a_perfil",
+  "metod",
+  "ferr",
+  "plan",
+  "a_aulas",
+  "aula1",
+  "aula2",
+  "aula3",
+  "aula4",
+  "a_demo",
+  "a_dif",
+  "aval",
+  "a_vant",
+  "refl",
+  "a_bib"
+ ],
+ "order": [
+  "capa",
+  "menu",
+  "a_indice",
+  "a_ident",
+  "proj",
+  "a_publico",
+  "just",
+  "curr",
+  "obj",
+  "a_ae",
+  "a_perfil",
+  "metod",
+  "ferr",
+  "plan",
+  "a_aulas",
+  "aula1",
+  "aula2",
+  "aula3",
+  "aula4",
+  "a_demo",
+  "a_dif",
+  "aval",
+  "a_vant",
+  "refl",
+  "a_bib",
+  "fund",
+  "pers",
+  "banco",
+  "plan1",
+  "d1",
+  "p1",
+  "d2",
+  "p2",
+  "d3",
+  "p3",
+  "d4",
+  "p4",
+  "mapa",
+  "e1",
+  "e1s0",
+  "e1s1",
+  "e1s2",
+  "e1s3",
+  "e1s4",
+  "e1s5",
+  "e1s6",
+  "e2",
+  "e2s0",
+  "e2s1",
+  "e2s2",
+  "e2s3",
+  "e2s4",
+  "e2s5",
+  "e2s6",
+  "e3",
+  "e3s0",
+  "e3s1",
+  "e3h",
+  "e3s2",
+  "e3s3",
+  "e3s4",
+  "e3s5",
+  "e3s6",
+  "e4",
+  "e4s0",
+  "e4s1",
+  "e4s2",
+  "e4s3",
+  "e4s4",
+  "e4s5",
+  "e4s6",
+  "prof",
+  "orient"
+ ],
+ "anexo": {
+  "fund": "metod",
+  "pers": "proj",
+  "banco": "ferr",
+  "plan1": "plan"
+ },
+ "fix_embed": {
+  "d2": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/02_Desenvolvimento/index.html",
+  "d3": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/03_Assimilacao/index.html",
+  "d4": "https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/Aula_01/04_Revisao/index.html"
+ },
+ "iframe_tpl": "<iframe src=\"https://kriartstudiooffice-design.github.io/uma-gota-muitas-viagens/X\" width=\"960\" height=\"540\" style=\"border:0\" allow=\"autoplay; fullscreen\" allowfullscreen></iframe>"
+}
