@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etapa 1 — Revisão | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/percurso.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+
+</head>
+<body>
+<main class="rev">
+  <div><div class="kicker">Etapa 1 · Revisão</div><h1>Três palavras-chave da viagem do Pingo</h1></div>
+  <div class="cartas"><button class="carta" aria-pressed="false"><div class="in"><div class="f"><img src="../../Recursos/Ilustracoes/web/ex1_evaporacao.webp" alt=""><b>Evaporação</b><span class="nota">Toca para virar</span></div><div class="t">Com a energia do Sol, a água líquida passa a vapor de água (estado gasoso), que é invisível.</div></div></button><button class="carta" aria-pressed="false"><div class="in"><div class="f"><img src="../../Recursos/Ilustracoes/web/ex1_condensacao.webp" alt=""><b>Condensação</b><span class="nota">Toca para virar</span></div><div class="t">Nas camadas altas e frias da atmosfera, o vapor de água arrefece e forma gotículas de água: nascem as nuvens.</div></div></button><button class="carta" aria-pressed="false"><div class="in"><div class="f"><img src="../../Recursos/Ilustracoes/web/ex1_precipitacao.webp" alt=""><b>Precipitação</b><span class="nota">Toca para virar</span></div><div class="t">As gotas das nuvens juntam-se, ficam pesadas e caem para a superfície terrestre (chuva, neve ou granizo).</div></div></button></div>
+  <section class="ordem"><b>Põe a primeira viagem do Pingo pela ordem certa: toca nos processos, um de cada vez.</b>
+    <div class="ops"><button data-p="Precipitação">Precipitação</button><button data-p="Evaporação">Evaporação</button><button data-p="Condensação">Condensação</button></div>
+    <div class="seq" id="seq" aria-live="polite">Oceano →</div>
+    <div class="fb" id="fb" role="status"></div>
+    <div class="bts"><button class="btn sec" id="rep">Recomeçar</button></div>
+  </section>
+</main>
+<script>
+document.querySelectorAll('.carta').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('v');b.setAttribute('aria-pressed',b.classList.contains('v'))}));
+const certa=['Evaporação','Condensação','Precipitação'];let esc=[];
+const seq=document.getElementById('seq'),fb=document.getElementById('fb');
+function des(){seq.textContent='Oceano → '+esc.join(' → ')+(esc.length===3?' → superfície terrestre':'');}
+document.querySelectorAll('.ops button').forEach(b=>b.addEventListener('click',()=>{esc.push(b.dataset.p);b.disabled=true;des();
+ if(esc.length===3){const ok=esc.every((p,i)=>p===certa[i]);fb.className='fb '+(ok?'ok':'no');
+ fb.textContent=ok?'Muito bem! Primeiro a água evapora, depois o vapor de água condensa nas nuvens e, por fim, a água cai na precipitação.':'Ainda não. Pensa: primeiro a água tem de subir para o ar (evaporação); só depois formam-se as nuvens (condensação) e a água volta a cair (precipitação). Toca em «Recomeçar».';}}));
+document.getElementById('rep').addEventListener('click',()=>{esc=[];fb.className='fb';document.querySelectorAll('.ops button').forEach(b=>b.disabled=false);des();});
+</script>
+</body>
+</html>
