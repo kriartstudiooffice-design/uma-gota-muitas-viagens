@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uma gota, muitas viagens — Uma aventura pelo ciclo da água</title>
+<meta name="description" content="Projeto educativo digital sobre o ciclo da água para o 5.º ano de Ciências Naturais: apresentação, portefólio e ambiente de aprendizagem da Aula 1.">
+<link rel="icon" href="Recursos/Identidade_visual/favicon.png">
+<link rel="stylesheet" href="Recursos/Identidade_visual/tema.css">
+<style>
+html,body{height:100%;overflow:hidden;background:#06233d}
+#vp{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at center,#0e3a63 0%,#06233d 70%)}
+#stage{width:1600px;height:900px;position:relative;flex:none;transform-origin:center center;overflow:hidden;background:#eaf4fb;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pg{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s;overflow:hidden}
+.pg.on{opacity:1;visibility:visible}
+.pg .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg .velo{position:absolute;inset:0}
+/* barra superior e navegação */
+#top{position:absolute;top:0;left:0;right:0;height:64px;display:flex;align-items:center;gap:14px;padding:0 18px;z-index:50;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.9));box-shadow:0 2px 14px rgba(11,59,102,.14);transition:transform .4s}
+#top.oculto{transform:translateY(-70px)}
+#top .marca{display:flex;align-items:center;gap:10px;cursor:pointer;background:none;border:0;padding:0}
+#top .marca svg{width:28px;height:36px}
+#top .marca span{font-family:var(--f-titulo);font-weight:800;font-size:22px;color:var(--oceano)}
+#top .migalha{margin-left:12px;font-weight:700;color:var(--texto-suave);font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top .btn{font-size:15px;padding:9px 16px}
+#top .btn-ico{width:42px;height:42px;padding:0}
+#nav{position:absolute;left:0;right:0;bottom:0;height:58px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:50;pointer-events:none}
+#nav>*{pointer-events:auto}
+#nav .seta{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:var(--sombra-leve);font-size:20px;font-weight:800;color:var(--oceano);cursor:pointer}
+#nav .num{background:rgba(255,255,255,.92);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--oceano);font-size:15px;box-shadow:var(--sombra-leve)}
+#nav.escuro .seta,#nav.escuro .num{background:rgba(11,59,102,.75);color:#fff}
+.cont{position:absolute;top:84px;left:60px;right:60px;bottom:74px}
+.cab-sec{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.cab-sec .ico{width:64px;height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:32px;background:#fff;box-shadow:var(--sombra-leve);flex:none}
+.cab-sec h1{font-size:46px;margin:0}
+.cab-sec .sub{font-weight:700;color:var(--texto-suave);font-size:18px;margin-top:2px}
+.lead{font-size:22px;line-height:1.45;margin:0 0 18px;max-width:900px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border-radius:22px;box-shadow:var(--sombra);padding:20px 22px;position:relative}
+.card h3{font-size:24px;margin:0 0 6px}
+.card p{margin:0;font-size:17px}
+.card.vidro{background:rgba(255,255,255,.9);backdrop-filter:blur(6px)}
+.mais{margin-top:12px;font-size:15px;padding:8px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--nevoa);border-radius:999px;padding:6px 14px;font-weight:800;color:var(--oceano);font-size:15px}
+.chip b{color:var(--pingo)}
+/* capa */
+#capa .titulo{position:absolute;left:90px;top:150px;width:860px;color:#fff}
+#capa .titulo .et{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6);color:#fff;font-size:15px}
+#capa h1{color:#fff;font-size:104px;line-height:.98;margin:18px 0 6px;text-shadow:0 6px 30px rgba(0,40,80,.45)}
+#capa .st{font-family:var(--f-titulo);font-weight:700;font-size:38px;color:#e4f4ff;text-shadow:0 3px 14px rgba(0,40,80,.5)}
+#capa .info{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+#capa .info span{background:rgba(255,255,255,.92);color:var(--oceano);font-weight:800;border-radius:999px;padding:8px 18px;font-size:18px}
+#capa .entrar{margin-top:34px;font-size:24px;padding:16px 34px}
+#capa .trio{position:absolute;right:40px;bottom:40px;display:flex;align-items:flex-end}
+#capa .trio img{width:330px;margin-left:-90px;filter:drop-shadow(0 18px 18px rgba(0,30,60,.35));animation:flut 4s ease-in-out infinite}
+#capa .trio img:nth-child(2){animation-delay:-1.3s;width:350px}#capa .trio img:nth-child(3){animation-delay:-2.6s}
+@keyframes flut{50%{transform:translateY(-14px)}}
+#capa .rod{position:absolute;left:90px;bottom:38px;display:flex;align-items:center;gap:18px;background:rgba(255,255,255,.94);border-radius:18px;padding:12px 20px;box-shadow:var(--sombra)}
+#capa .rod img{height:44px}
+#capa .rod div{font-size:15px;line-height:1.3;color:var(--texto)}
+#capa .rod b{font-family:var(--f-titulo);font-size:17px;color:var(--oceano)}
+/* menu */
+#menu .painel{position:absolute;left:44px;top:92px;width:420px;color:#fff}
+#menu .painel h1{color:#fff;font-size:64px;line-height:1;margin:0;text-shadow:0 4px 20px rgba(0,30,60,.5)}
+#menu .painel p{font-size:20px;font-weight:700;text-shadow:0 2px 10px rgba(0,30,60,.6)}
+#menu .painel img{width:200px;margin-top:10px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))}
+#menu .tiles{position:absolute;left:500px;right:44px;top:92px;bottom:80px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:14px}
+.tile{border:0;text-align:left;cursor:pointer;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:20px;padding:14px 16px;box-shadow:var(--sombra);display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s,box-shadow .15s;font-family:var(--f-texto);color:var(--texto)}
+.tile:hover,.tile:focus-visible{transform:translateY(-4px);box-shadow:0 16px 34px rgba(11,59,102,.25)}
+.tile .i{font-size:30px}
+.tile b{font-family:var(--f-titulo);font-size:21px;line-height:1.1;color:var(--oceano)}
+.tile small{font-weight:700;color:var(--texto-suave);font-size:13px}
+.tile.aula{background:linear-gradient(135deg,#1E63D6,#0F9E93);color:#fff}
+.tile.aula b,.tile.aula small{color:#fff}
+.tile.aula.pend{background:rgba(255,255,255,.75);color:var(--texto-suave)}
+.tile.aula.pend b{color:#6b8299}
+.tile .st{align-self:flex-start;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:2px 9px;background:rgba(255,255,255,.25)}
+.tile.pend .st{background:#e7edf3;color:#6b8299}
+.tile.prof{background:#f5ecdc;border:2px solid #d9c49b}
+/* aula 1 */
+.linha50{display:flex;height:58px;border-radius:16px;overflow:hidden;box-shadow:var(--sombra-leve);margin:6px 0 22px}
+.linha50 div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:var(--f-titulo);font-size:18px}
+.entrada{border:0;padding:0;cursor:pointer;background:#fff;border-radius:22px;box-shadow:var(--sombra);overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s}
+.entrada:hover,.entrada:focus-visible{transform:translateY(-5px)}
+.entrada img{width:100%;height:190px;object-fit:cover;display:block;background:#dfeaf3}
+.entrada .tx{padding:14px 18px 16px}
+.entrada .n{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:#fff;border-radius:999px;padding:3px 12px;margin-bottom:6px}
+.entrada b{display:block;font-family:var(--f-titulo);font-size:24px;color:var(--oceano);line-height:1.1}
+.entrada span.d{font-size:15px;color:var(--texto-suave);font-weight:700}
+/* páginas de material */
+.mat-cab{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.mat-cab .n{font-weight:800;color:#fff;border-radius:999px;padding:6px 16px;font-size:16px}
+.mat-cab h1{font-size:30px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:1060px}
+.abas{display:flex;gap:8px}
+.aba{border:0;border-radius:999px;padding:10px 18px;font-family:var(--f-titulo);font-weight:800;font-size:17px;cursor:pointer;background:#fff;color:var(--oceano);box-shadow:var(--sombra-leve)}
+.aba[aria-selected=true]{background:var(--oceano);color:#fff}
+.demo{position:absolute;top:66px;left:0;right:0;bottom:0;border-radius:20px;overflow:hidden;box-shadow:var(--sombra);background:#0B3B66}
+.demo iframe{width:100%;height:100%;border:0;display:block;background:#0B3B66}
+.demo .acao{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:2}
+.demo .acao .btn{font-size:14px;padding:7px 14px;opacity:.92}
+.ped{position:absolute;top:66px;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto 1fr;gap:14px}
+.ped .card{padding:14px 18px;overflow:auto}
+.ped h3{font-size:19px;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.ped p,.ped li{font-size:15px;line-height:1.4}
+.ped ul,.ped ol{margin:0;padding-left:20px}
+.ped li{margin:3px 0}
+.ped .vt b{color:var(--certo)} .ped .dv b{color:var(--tentar)}
+.ped .span2{grid-column:span 2}
+.navmat{position:absolute;right:0;top:-2px;display:flex;gap:8px}
+.navmat .btn{font-size:14px;padding:8px 14px}
+/* aulas por desenvolver */
+.faixa-pend{display:inline-block;background:#fff3d6;color:#8a5a00;border:2px dashed #e4b85a;border-radius:14px;padding:8px 16px;font-weight:800;font-size:18px;margin-bottom:16px}
+/* tabelas */
+table.tab{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:var(--sombra);font-size:15px}
+table.tab th{background:var(--oceano);color:#fff;text-align:left;padding:10px 12px;font-family:var(--f-titulo);font-size:16px}
+table.tab td{padding:9px 12px;border-bottom:1px solid #e3edf4;vertical-align:top}
+table.tab tr:last-child td{border-bottom:0}
+/* semáforo */
+.sem{display:flex;gap:6px}
+.sem button{width:38px;height:38px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:var(--sombra-leve);opacity:.35}
+.sem button[aria-pressed=true]{opacity:1;transform:scale(1.12)}
+/* professor */
+#professor{background:linear-gradient(135deg,#f6efe2,#efe3cc)}
+#professor .cab-sec .ico{background:#5a4318;color:#fff}
+#professor h1{color:#4a3510}
+.ptile{display:flex;gap:14px;align-items:flex-start;background:#fffdf8;border:2px solid #e3d2b0;border-radius:18px;padding:14px 16px;box-shadow:0 6px 16px rgba(90,67,24,.12)}
+.ptile .i{font-size:30px}
+.ptile b{font-family:var(--f-titulo);font-size:20px;color:#4a3510;display:block}
+.ptile p{margin:2px 0 8px;font-size:14.5px;color:#5e4a26}
+.ptile .lk{display:flex;gap:6px;flex-wrap:wrap}
+.ptile .lk a,.ptile .lk button{font-size:13.5px;padding:6px 12px;border-radius:999px;background:#5a4318;color:#fff;text-decoration:none;font-weight:800;border:0;cursor:pointer;font-family:var(--f-titulo)}
+.ptile .lk a.sec{background:#fff;color:#5a4318;border:2px solid #cdb58a}
+/* janelas */
+#jan{position:absolute;inset:0;z-index:80;background:rgba(6,30,52,.6);display:none;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+#jan.on{display:flex}
+#jan .caixa{width:1100px;max-height:780px;background:#fff;border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+#jan .jc{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid #e1ebf2}
+#jan .jc h2{flex:1;margin:0;font-size:30px}
+#jan .jb{padding:18px 26px 24px;overflow:auto;font-size:18px;line-height:1.5}
+#jan .jb h3{font-size:22px;margin:16px 0 6px}
+#jan .jb ul{padding-left:22px;margin:6px 0}
+#jan .galeria{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+#jan .galeria figure{margin:0;background:var(--nevoa);border-radius:14px;padding:6px;text-align:center;font-size:12.5px;font-weight:700;color:var(--texto-suave)}
+#jan .galeria img{width:100%;aspect-ratio:1;object-fit:contain}
+#notas{position:absolute;right:16px;bottom:66px;width:460px;max-height:330px;overflow:auto;background:#fffbe9;border:2px solid #e9cf7b;border-radius:16px;padding:12px 16px;z-index:70;font-size:15px;box-shadow:var(--sombra);display:none}
+#notas.on{display:block}
+#notas b{font-family:var(--f-titulo);color:#7a5a00}
+.ref{font-size:13px;color:var(--texto-suave)}
+blockquote.ae{margin:0;background:#fff;border-left:8px solid var(--gota);border-radius:14px;padding:14px 18px;font-size:19px;font-weight:700;color:var(--oceano);box-shadow:var(--sombra-leve)}
+#rodar{display:none}
+[hidden]{display:none!important}
+[tabindex="-1"]:focus{outline:none}
+@media (orientation:portrait) and (max-width:700px){#rodar{display:block;position:fixed;left:10px;right:10px;bottom:10px;background:#fff;border-radius:12px;padding:8px 12px;font-weight:700;z-index:100;text-align:center;font-size:14px}}
+</style>
+</head>
+<body>
+<div id="vp"><div id="stage" role="application" aria-roledescription="apresentação interativa">
+
+<header id="top">
+  <button class="marca" data-ir="menu" aria-label="Ir para o menu principal"><svg viewBox="0 0 28 36"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5FB4F0"/><stop offset="1" stop-color="#1E63D6"/></linearGradient></defs><path d="M14 1C14 1 2 16 2 23.5A12 12 0 0 0 26 23.5C26 16 14 1 14 1Z" fill="url(#lg)"/><ellipse cx="9.5" cy="21" rx="2.6" ry="4" fill="#fff" opacity=".6"/></svg><span>Uma gota, muitas viagens</span></button>
+  <div class="migalha" id="migalha" aria-live="polite"></div>
+  <button class="btn sec" data-ir="menu">⌂ Menu</button>
+  <button class="btn" data-ir="aula1" style="background:var(--gota);box-shadow:0 4px 0 #0a7068">Aula 1</button>
+  <button class="btn sec" data-ir="professor" style="background:#f5ecdc;color:#4a3510;box-shadow:0 4px 0 #d9c49b">Área do professor</button>
+  <button class="btn sec btn-ico" id="bNotas" title="Notas do apresentador (tecla N)" aria-label="Notas do apresentador" aria-pressed="false">🗒</button>
+  <button class="btn sec btn-ico" id="bEcra" title="Ecrã inteiro (tecla F)" aria-label="Ecrã inteiro">⛶</button>
+</header>
+
+<!-- CAPA -->
+<section class="pg" id="capa" data-t="Capa" aria-label="Capa">
+  <img class="bgimg" src="Recursos/Cenarios/web/oceano.webp" alt="">
+  <div class="velo" style="background:linear-gradient(90deg,rgba(6,40,74,.72) 0%,rgba(6,40,74,.35) 50%,rgba(6,40,74,0) 75%)"></div>
+  <div class="titulo">
+    <span class="etiqueta et">Projeto educativo digital · Ciências Naturais · 5.º ano</span>
+    <h1>Uma gota,<br>muitas viagens</h1>
+    <div class="st">Uma aventura pelo ciclo da água</div>
+    <div class="info"><span>4 aulas de 50 minutos</span><span>Aula 1 — O início da aventura</span></div>
+    <button class="btn verde entrar" data-ir="menu">Entrar ▶</button>
+  </div>
+  <div class="trio" aria-hidden="true">
+    <img src="Recursos/Personagens/web/pingo_entusiasmado_acenar.webp" alt="">
+    <img src="Recursos/Personagens/web/gota_feliz_em_pe.webp" alt="">
+    <img src="Recursos/Personagens/web/pinguinha_alegre_saltar.webp" alt="">
+  </div>
+  <div class="rod"><img src="Recursos/Identidade_visual/logo_centro_formacao.png" alt="Centro de Formação Casa do Professor"><div><b>Recursos digitais e aprendizagem ativa em Ciências</b><br>Formando: Hélio Martins · Ano letivo 2026/2027</div></div>
+</section>
+
+<!-- MENU -->
+<section class="pg" id="menu" data-t="Menu principal" aria-label="Menu principal">
+  <img class="bgimg" src="Recursos/Cenarios/web/paisagem_ciclo_agua.webp" alt="">
+  <div class="velo" style="background:linear-gradient(90deg,rgba(6,40,74,.75),rgba(6,40,74,.35) 40%,rgba(6,40,74,.15))"></div>
+  <div class="painel">
+    <h1>Menu</h1>
+    <p>Escolhe uma secção. Os botões no topo trazem-te sempre de volta.</p>
+    <img src="Recursos/Personagens/web/gota_curioso_pensar.webp" alt="Gota, a personagem turquesa de óculos, a pensar">
+  </div>
+  <nav class="tiles" aria-label="Secções do projeto">
+    <button class="tile" data-ir="projeto"><span class="i">💧</span><b>Apresentação do projeto</b><small>Narrativa, questão-problema e estrutura</small></button>
+    <button class="tile" data-ir="curriculo"><span class="i">📚</span><b>Enquadramento curricular</b><small>Aprendizagens Essenciais e Perfil dos Alunos</small></button>
+    <button class="tile" data-ir="objetivos"><span class="i">🎯</span><b>Objetivos pedagógicos</b><small>O que os alunos vão aprender</small></button>
+    <button class="tile" data-ir="metodologias"><span class="i">🧪</span><b>Metodologias de aprendizagem ativa</b><small>Como se aprende nesta sequência</small></button>
+    <button class="tile" data-ir="personagens"><span class="i">🌊</span><b>Apresentação das personagens</b><small>Pingo, Gota e Pinguinha</small></button>
+    <button class="tile" data-ir="planificacao"><span class="i">🗓️</span><b>Planificação geral</b><small>As quatro aulas</small></button>
+    <button class="tile aula" data-ir="aula1"><span class="st">Desenvolvida</span><b>Aula 1<br>O início da aventura</b><small>4 materiais · 50 min</small></button>
+    <button class="tile aula pend" data-ir="aula2"><span class="st">Ainda não desenvolvida</span><b>Aula 2</b><small>Estrutura preparada</small></button>
+    <button class="tile aula pend" data-ir="aula3"><span class="st">Ainda não desenvolvida</span><b>Aula 3</b><small>Estrutura preparada</small></button>
+    <button class="tile aula pend" data-ir="aula4"><span class="st">Ainda não desenvolvida</span><b>Aula 4</b><small>Estrutura preparada</small></button>
+    <button class="tile" data-ir="ferramentas"><span class="i">🛠️</span><b>Ferramentas digitais</b><small>O que foi usado em cada material</small></button>
+    <button class="tile" data-ir="avaliacao"><span class="i">✅</span><b>Avaliação</b><small>Formativa, ao longo da aula</small></button>
+    <button class="tile" data-ir="reflexao"><span class="i">💭</span><b>Reflexão final</b><small>Balanço e próximos passos</small></button>
+    <button class="tile prof" data-ir="professor"><span class="i">🧑‍🏫</span><b>Área do professor</b><small>Planificação, fichas de análise, PDF</small></button>
+  </nav>
+</section>
+
+<!-- APRESENTAÇÃO DO PROJETO -->
+<section class="pg" id="projeto" data-t="Apresentação do projeto" aria-label="Apresentação do projeto">
+  <img class="bgimg" src="Recursos/Cenarios/web/oceano.webp" alt="" style="opacity:.28">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">💧</div><div><h1>Apresentação do projeto</h1><div class="sub">Uma gota, muitas viagens — Uma aventura pelo ciclo da água</div></div></div>
+    <div class="g2" style="grid-template-columns:1.25fr 1fr">
+      <div>
+        <p class="lead">Três gotas de água — o <b style="color:var(--pingo)">Pingo</b>, a <b style="color:var(--gota)">Gota</b> e a <b style="color:#2e8fd6">Pinguinha</b> — começam juntas no oceano. Na Aula 1 sobem às nuvens e regressam à superfície terrestre; a partir da Aula 2, cada uma segue um caminho diferente.</p>
+        <div class="card" style="border-left:8px solid var(--sol)"><h3>Questão-problema da Aula 1</h3><p style="font-size:21px;font-weight:700;color:var(--oceano)">Como consegue uma gota de água viajar do oceano até às nuvens e regressar à superfície terrestre?</p></div>
+        <div class="chips" style="margin-top:18px"><span class="chip">Disciplina: <b>Ciências Naturais</b></span><span class="chip">Ano: <b>5.º</b></span><span class="chip">Sequência: <b>4 × 50 min</b></span><span class="chip">Formato: <b>ambiente digital + papel</b></span></div>
+        <div style="display:flex;gap:10px;margin-top:20px"><button class="btn mais" data-jan="narrativa">Porquê uma narrativa?</button><button class="btn sec mais" data-jan="estrutura">Estrutura da sequência</button><button class="btn sec mais" data-jan="ambiente">Este ambiente digital</button></div>
+      </div>
+      <div class="card vidro" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+        <img src="Recursos/Ilustracoes/web/esquema_ciclo_aula1.webp" alt="Esquema da viagem da Aula 1 sobre a paisagem: evaporação a partir do oceano, condensação nas nuvens e precipitação sobre as montanhas." style="border-radius:16px;width:100%">
+        <p style="margin-top:10px;font-weight:700;color:var(--texto-suave)">A viagem da Aula 1: oceano → evaporação → condensação → precipitação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUADRAMENTO CURRICULAR -->
+<section class="pg" id="curriculo" data-t="Enquadramento curricular" aria-label="Enquadramento curricular">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">📚</div><div><h1>Enquadramento curricular</h1><div class="sub">Ciências Naturais · 5.º ano · Tema «A água, o ar, as rochas e o solo – materiais terrestres»</div></div></div>
+    <div class="g2" style="grid-template-columns:1.2fr 1fr">
+      <div>
+        <h3 style="font-size:22px;margin:0 0 8px">Aprendizagem Essencial trabalhada</h3>
+        <blockquote class="ae">«Interpretar informação diversificada sobre a disponibilidade e a circulação de água na Terra, valorizando saberes de outras disciplinas (ex.: História e Geografia de Portugal);»</blockquote>
+        <p class="ref" style="margin:8px 0 18px">Fonte: DGE — Aprendizagens Essenciais de Ciências Naturais, 5.º ano (julho de 2018). A versão revista publicada pela DGE em março de 2026 mantém a mesma formulação.</p>
+        <div class="card"><h3>Conteúdos da Aula 1</h3><p>Ciclo da água · evaporação · condensação · precipitação · energia solar · mudanças de estado físico (líquido ⇄ gasoso).</p></div>
+        <button class="btn mais" data-jan="ae">Ver articulação e fontes</button>
+      </div>
+      <div class="card">
+        <h3>Perfil dos Alunos — áreas de competências mobilizadas</h3>
+        <ul style="margin:6px 0 0;padding-left:20px;font-size:16px;line-height:1.5">
+          <li><b>A</b> — Linguagens e textos: vocabulário científico, leitura de esquemas.</li>
+          <li><b>B</b> — Informação e comunicação: interpretar representações do ciclo.</li>
+          <li><b>C</b> — Raciocínio e resolução de problemas: questão-problema.</li>
+          <li><b>D</b> — Pensamento crítico e criativo: limites dos modelos.</li>
+          <li><b>E</b> — Relacionamento interpessoal: trabalho em pares.</li>
+          <li><b>F</b> — Desenvolvimento pessoal e autonomia: exploração autónoma.</li>
+          <li><b>I</b> — Saber científico, técnico e tecnológico: modelo de partículas.</li>
+        </ul>
+        <p class="ref" style="margin-top:8px">Perfil dos Alunos à Saída da Escolaridade Obrigatória (Despacho n.º 6478/2017).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJETIVOS -->
+<section class="pg" id="objetivos" data-t="Objetivos pedagógicos" aria-label="Objetivos pedagógicos">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">🎯</div><div><h1>Objetivos pedagógicos</h1><div class="sub">Aula 1 — no final, os alunos devem ser capazes de…</div></div></div>
+    <div class="g3" id="objGrid"></div>
+  </div>
+</section>
+
+<!-- METODOLOGIAS -->
+<section class="pg" id="metodologias" data-t="Metodologias de aprendizagem ativa" aria-label="Metodologias de aprendizagem ativa">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">🧪</div><div><h1>Metodologias de aprendizagem ativa</h1><div class="sub">O aluno observa, experimenta, decide, erra, corrige e explica</div></div></div>
+    <div class="g3" id="metGrid"></div>
+    <button class="btn mais" data-jan="fundamentacao" style="margin-top:16px">Fundamentação das opções pedagógicas</button>
+  </div>
+</section>
+
+<!-- PERSONAGENS -->
+<section class="pg" id="personagens" data-t="Apresentação das personagens" aria-label="Apresentação das personagens">
+  <img class="bgimg" src="Recursos/Cenarios/web/nuvem.webp" alt="" style="opacity:.35">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">🌊</div><div><h1>As personagens</h1><div class="sub">Mesmo universo, mesmas proporções, personalidades diferentes</div></div></div>
+    <div class="g3" id="persGrid"></div>
+    <div style="text-align:center;margin-top:14px"><button class="btn mais" data-jan="banco">Ver o banco de imagens das personagens</button></div>
+  </div>
+</section>
+
+<!-- PLANIFICAÇÃO GERAL -->
+<section class="pg" id="planificacao" data-t="Planificação geral" aria-label="Planificação geral">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">🗓️</div><div><h1>Planificação geral</h1><div class="sub">Quatro aulas de 50 minutos ligadas pela mesma narrativa</div></div></div>
+    <div class="g4">
+      <div class="card" style="border-top:8px solid var(--folha)"><span class="etiqueta">Desenvolvida</span><h3 style="margin-top:8px">Aula 1 — O início da aventura</h3><p>Ciclo da água: evaporação, condensação e precipitação; papel da energia solar; mudanças de estado.</p><p style="margin-top:8px;font-weight:700;color:var(--texto-suave)">Vídeo · Paisagem interativa · Ficha digital · Jogo</p><button class="btn verde mais" data-ir="aula1">Abrir a Aula 1</button></div>
+      <div class="card" style="border-top:8px solid #c9d6e1"><span class="etiqueta" style="background:#fff3d6;color:#8a5a00">Ainda não desenvolvida</span><h3 style="margin-top:8px">Aula 2</h3><p>Foco previsto: infiltração, escorrência superficial e absorção da água pelas plantas — os caminhos diferentes das três gotas.</p></div>
+      <div class="card" style="border-top:8px solid #c9d6e1"><span class="etiqueta" style="background:#fff3d6;color:#8a5a00">Ainda não desenvolvida</span><h3 style="margin-top:8px">Aula 3</h3><p>Conteúdos a definir. Continuação dos percursos individuais das personagens.</p></div>
+      <div class="card" style="border-top:8px solid #c9d6e1"><span class="etiqueta" style="background:#fff3d6;color:#8a5a00">Ainda não desenvolvida</span><h3 style="margin-top:8px">Aula 4</h3><p>Conteúdos a definir. Conclusão da sequência e síntese do ciclo da água.</p></div>
+    </div>
+    <h3 style="font-size:24px;margin:24px 0 6px">Aula 1 em 50 minutos</h3>
+    <div class="linha50"><div style="flex:5;background:var(--pingo)">Motivação · 5′</div><div style="flex:20;background:var(--gota)">Desenvolvimento · 20′</div><div style="flex:15;background:#2e8fd6">Assimilação · 15′</div><div style="flex:10;background:var(--folha)">Revisão · 10′</div></div>
+    <div style="display:flex;gap:10px"><button class="btn mais" data-jan="planDet">Ver a planificação detalhada</button><a class="btn sec mais" href="Professor/Planificacao_Aula_01.pdf" target="_blank" rel="noopener">Planificação (PDF)</a><a class="btn sec mais" href="Professor/Planificacao_Aula_01.docx">Planificação (Word)</a></div>
+  </div>
+</section>
+
+<!-- AULA 1 -->
+<section class="pg" id="aula1" data-t="Aula 1 — O início da aventura" aria-label="Aula 1">
+  <img class="bgimg" src="Recursos/Cenarios/web/paisagem_ciclo_agua.webp" alt="" style="opacity:.25">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico" style="background:var(--gota);color:#fff">1</div><div><h1>Aula 1 — O início da aventura</h1><div class="sub">Como consegue uma gota de água viajar do oceano até às nuvens e regressar à superfície terrestre?</div></div></div>
+    <div class="linha50"><div style="flex:5;background:var(--pingo)">5′</div><div style="flex:20;background:var(--gota)">20′</div><div style="flex:15;background:#2e8fd6">15′</div><div style="flex:10;background:var(--folha)">10′</div></div>
+    <div class="g4">
+      <button class="entrada" data-ir="m1"><img src="Recursos/Capturas/m1.webp" alt="Captura do vídeo: as três gotas no oceano"><div class="tx"><span class="n" style="background:var(--pingo)">1 · Motivação · 5 min</span><b>Descobrir</b><span class="d">Vídeo «O início da aventura»</span></div></button>
+      <button class="entrada" data-ir="m2"><img src="Recursos/Capturas/m2.webp" alt="Captura da paisagem interativa com três pontos numerados"><div class="tx"><span class="n" style="background:var(--gota)">2 · Desenvolvimento · 20 min</span><b>Explorar</b><span class="d">Paisagem interativa</span></div></button>
+      <button class="entrada" data-ir="m3"><img src="Recursos/Capturas/m3.webp" alt="Captura da ficha digital"><div class="tx"><span class="n" style="background:#2e8fd6">3 · Assimilação · 15 min</span><b>Aplicar</b><span class="d">Ficha digital interativa</span></div></button>
+      <button class="entrada" data-ir="m4"><img src="Recursos/Capturas/m4.webp" alt="Captura do jogo com o mapa da missão"><div class="tx"><span class="n" style="background:var(--folha)">4 · Revisão · 10 min</span><b>Consolidar</b><span class="d">Jogo «A missão das três gotas»</span></div></button>
+    </div>
+    <p style="margin-top:16px;font-weight:700;color:var(--texto-suave);font-size:16px">Cada momento tem um <b>modo demonstração</b> (usar o material como na sala de aula) e um <b>modo pedagógico</b> (objetivos, ferramentas, vantagens, limitações e avaliação).</p>
+  </div>
+</section>
+
+
+<section class="pg" id="m1" data-t="Motivação — Vídeo de animação" aria-label="Motivação: Vídeo de animação «O início da aventura»">
+  <div class="cont">
+    <div class="mat-cab"><span class="n" style="background:var(--pingo)">1 · Motivação · 5 minutos</span><h1>Descobrir: Vídeo de animação «O início da aventura»</h1></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;position:absolute;top:56px;left:0;right:0;height:0">
+    </div>
+    <div class="abas" role="tablist" aria-label="Modo de exploração" style="position:absolute;top:-2px;right:0"><button class="aba" role="tab" data-m="demo" aria-selected="true">▶ Modo demonstração</button><button class="aba" role="tab" data-m="ped" aria-selected="false">📘 Modo pedagógico</button></div>
+    <div class="demo"><div class="acao"><button class="btn sec" data-ir="aula1">← Aula 1</button><a class="btn sec" href="Aula_01/01_Motivacao/index.html" target="_blank" rel="noopener">Abrir numa janela nova ↗</a><button class="btn" data-ir="m2">Seguinte: Desenvolvimento →</button></div><iframe data-src="Aula_01/01_Motivacao/index.html" title="Vídeo de animação «O início da aventura»" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>
+    <div class="ped" hidden>
+      <div class="card"><h3>📝 Descrição e finalidade</h3><p>Animação original com 2 min 10 s, em Full HD (16:9), que apresenta o Pingo, a Gota e a Pinguinha e introduz a evaporação, a condensação e a precipitação através de uma narrativa em seis cenas. Inclui um modelo simplificado de partículas, a indicação explícita de que o vapor de água é invisível e a clarificação de que as nuvens são formadas por gotículas de água e/ou cristais de gelo. Termina com a pergunta «Será que todas as gotas de água seguem o mesmo caminho?», que liga à Aula 2.</p><p style="margin-top:6px"><b>Finalidade:</b> Mobilizar a atenção dos alunos, criar uma referência visual comum para o resto da aula e levantar hipóteses sobre a questão-problema.</p><p style="margin-top:6px"><b>Público-alvo:</b> Alunos do 5.º ano de Ciências Naturais (10–11 anos), em grande grupo (projeção na sala).</p></div>
+      <div class="card vt"><h3>👍 Três vantagens</h3><ol><li><b>Torna imaginável o que não se vê, sem enganar.</b> A lupa de partículas e as personagens «em estado gasoso» ajudam a imaginar a evaporação, mas o vídeo diz e escreve que o vapor de água é invisível, prevenindo uma conceção alternativa frequente.</li><li><b>Cria o fio condutor das quatro aulas.</b> As personagens e a pergunta final deixam a narrativa em suspenso e preparam diretamente a exploração da infiltração, da escorrência e da absorção na Aula 2.</li><li><b>É acessível e fácil de reutilizar.</b> Tem legendas em português europeu, capítulos por cena, transcrição e guião, e pode ser projetado a partir da pasta local, sem depender da rede da escola.</li></ol></div>
+      <div class="card dv"><h3>⚠️ Limitações reais</h3><ol><li><b>As vozes são sintéticas.</b> A narração foi gerada por síntese de voz e as vozes das personagens resultam da mesma voz com o tom alterado; soam artificiais e menos expressivas do que vozes humanas.</li><li><b>A animação é limitada.</b> Os cenários 3D são imagens fixas animadas por movimentos de câmara e camadas 2D; as personagens mudam de expressão e de posição, mas não têm animação corporal contínua nem sincronização labial precisa.</li><li><b>É um recurso de receção passiva.</b> Durante os 2 minutos de visionamento os alunos não interagem; alguns podem distrair-se ou reter apenas a imagem das personagens «a voar» sem compreender a mudança de estado.</li></ol><h3 style="margin-top:8px">🛟 Como minimizar</h3><ul><li>Pausar nas mudanças de cena (capítulos) e perguntar «o que achas que vai acontecer?».</li><li>Convidar alunos a dar voz às personagens numa segunda visualização, ou o professor ler as falas a partir do guião.</li><li>Reforçar oralmente que o vapor de água é invisível (por exemplo: a roupa seca sem vermos o vapor) e registar no quadro as hipóteses sobre a questão-problema.</li></ul></div>
+      <div class="card"><h3>🎯 Objetivos</h3><ul><li>Despertar a curiosidade e apresentar a questão-problema da aula.</li><li>Introduzir o vocabulário: evaporação, condensação e precipitação.</li><li>Reconhecer o papel da energia do Sol e do arrefecimento do ar.</li></ul><h3 style="margin-top:8px">📁 Ficheiro</h3><p>Aula_01/01_Motivacao/video.mp4 (leitor: Aula_01/01_Motivacao/index.html; legendas.srt; guiao.pdf)</p></div>
+      <div class="card"><h3>🛠️ Ferramentas efetivamente utilizadas</h3><ul><li>Blender — personagens e cenários em 3D</li><li>Piper — síntese de voz em português europeu (narração e falas; vozes das personagens com tom ajustado)</li><li>Música e efeitos sonoros originais, gerados digitalmente</li><li>FFmpeg — montagem do vídeo, mistura do som e legendas</li></ul></div>
+      <div class="card"><h3>✅ Avaliação</h3><ul><li>Avaliação diagnóstica: hipóteses dos alunos sobre a questão-problema, registadas no quadro.</li><li>Observação da participação no diálogo após o vídeo.</li></ul><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sec" style="font-size:14px;padding:7px 12px" data-ir="aula1">← Aula 1</button><button class="btn" style="font-size:14px;padding:7px 12px" data-ir="m2">Seguinte →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" id="m2" data-t="Desenvolvimento — Paisagem interativa" aria-label="Desenvolvimento: Paisagem interativa «Explora a viagem da água»">
+  <div class="cont">
+    <div class="mat-cab"><span class="n" style="background:var(--gota)">2 · Desenvolvimento · 20 minutos</span><h1>Explorar: Paisagem interativa «Explora a viagem da água»</h1></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;position:absolute;top:56px;left:0;right:0;height:0">
+    </div>
+    <div class="abas" role="tablist" aria-label="Modo de exploração" style="position:absolute;top:-2px;right:0"><button class="aba" role="tab" data-m="demo" aria-selected="true">▶ Modo demonstração</button><button class="aba" role="tab" data-m="ped" aria-selected="false">📘 Modo pedagógico</button></div>
+    <div class="demo"><div class="acao"><button class="btn sec" data-ir="aula1">← Aula 1</button><a class="btn sec" href="Aula_01/02_Desenvolvimento/index.html" target="_blank" rel="noopener">Abrir numa janela nova ↗</a><button class="btn" data-ir="m3">Seguinte: Assimilação →</button></div><iframe data-src="Aula_01/02_Desenvolvimento/index.html" title="Paisagem interativa «Explora a viagem da água»" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>
+    <div class="ped" hidden>
+      <div class="card"><h3>📝 Descrição e finalidade</h3><p>Aplicação web com uma paisagem ilustrada em 3D (oceano, Sol, atmosfera, nuvens, montanhas, rio, vegetação e precipitação) e três pontos interativos numerados. Cada ponto abre uma janela com uma simulação de partículas manipulável (energia do Sol, temperatura do ar, tipo de precipitação), uma explicação curta com narração opcional, o esquema da mudança de estado, a intervenção de uma personagem e uma pergunta com feedback explicativo para todas as opções. À medida que os processos são explorados, as setas do ciclo aparecem na paisagem. No fim, desbloqueia um desafio de ordenação (Oceano → Evaporação → Condensação → Precipitação), com a ressalva de que o ciclo da água não tem um início obrigatório.</p><p style="margin-top:6px"><b>Finalidade:</b> Permitir a descoberta guiada e autónoma dos três processos, através da manipulação de variáveis e de feedback imediato.</p><p style="margin-top:6px"><b>Público-alvo:</b> Alunos do 5.º ano, em pares (computador ou tablet) ou em grande grupo no quadro interativo.</p></div>
+      <div class="card vt"><h3>👍 Três vantagens</h3><ol><li><b>Permite experimentar relações de causa e efeito invisíveis.</b> Ao aumentar a energia do Sol, os alunos veem as partículas agitarem-se mais e algumas passarem ao estado gasoso; ao arrefecer o ar, veem formar-se gotículas. A manipulação torna concreta a explicação científica.</li><li><b>O erro transforma-se em explicação.</b> Cada opção errada tem um feedback próprio (por exemplo, «o vento ajuda, mas não é a fonte de energia») e o aluno pode tentar outra vez sem ser penalizado.</li><li><b>Constrói o esquema do ciclo na própria paisagem.</b> As setas de evaporação, condensação e precipitação só aparecem depois de cada ponto ser explorado, ligando a experiência dos alunos à representação convencional do ciclo.</li></ol></div>
+      <div class="card dv"><h3>⚠️ Limitações reais</h3><ol><li><b>Os modelos são simplificações.</b> As partículas estão muito ampliadas, não estão à escala e são poucas; se a limitação não for discutida, os alunos podem pensar que a água é feita de «bolinhas» visíveis.</li><li><b>A exploração autónoma pode ser superficial.</b> Alguns alunos podem clicar nas opções até acertar ou percorrer os pontos depressa; em 20 minutos, nem todos os pares completam o desafio final ao mesmo ritmo.</li><li><b>Depende de equipamentos e do som.</b> Exige um dispositivo por par; com vários tablets a narrar ao mesmo tempo pode haver ruído, e arrastar cartões num quadro interativo é menos preciso do que num tablet.</li></ol><h3 style="margin-top:8px">🛟 Como minimizar</h3><ul><li>Discutir com a turma «em que é que este modelo é diferente da realidade?» no fecho do momento.</li><li>Pedir a cada par que registe uma frase por processo antes de responder à pergunta; o professor circula e questiona («e se reduzires a energia do Sol?»).</li><li>Usar auriculares ou desligar a narração; no quadro interativo, usar o modo tocar-e-colocar e conduzir em grande grupo.</li></ul></div>
+      <div class="card"><h3>🎯 Objetivos</h3><ul><li>Identificar e distinguir evaporação, condensação e precipitação.</li><li>Relacionar a evaporação e a condensação com mudanças de estado físico.</li><li>Compreender o papel da energia solar e do arrefecimento do ar.</li><li>Interpretar uma representação do ciclo da água.</li></ul><h3 style="margin-top:8px">📁 Ficheiro</h3><p>Aula_01/02_Desenvolvimento/index.html</p></div>
+      <div class="card"><h3>🛠️ Ferramentas efetivamente utilizadas</h3><ul><li>Aplicação interativa criada à medida (funciona no navegador, sem contas)</li><li>Blender — paisagem 3D e personagens</li><li>Piper — narração em português europeu</li></ul></div>
+      <div class="card"><h3>✅ Avaliação</h3><ul><li>Observação do diálogo entre pares e das estratégias de resposta.</li><li>Número de pontos explorados e acerto à primeira tentativa (visível no ecrã).</li><li>Resolução do desafio final de ordenação.</li></ul><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sec" style="font-size:14px;padding:7px 12px" data-ir="aula1">← Aula 1</button><button class="btn" style="font-size:14px;padding:7px 12px" data-ir="m3">Seguinte →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" id="m3" data-t="Assimilação — Ficha digital interativa" aria-label="Assimilação: Ficha digital interativa «Descobre o que aprendeste»">
+  <div class="cont">
+    <div class="mat-cab"><span class="n" style="background:#2e8fd6">3 · Assimilação · 15 minutos</span><h1>Aplicar: Ficha digital interativa «Descobre o que aprendeste»</h1></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;position:absolute;top:56px;left:0;right:0;height:0">
+    </div>
+    <div class="abas" role="tablist" aria-label="Modo de exploração" style="position:absolute;top:-2px;right:0"><button class="aba" role="tab" data-m="demo" aria-selected="true">▶ Modo demonstração</button><button class="aba" role="tab" data-m="ped" aria-selected="false">📘 Modo pedagógico</button></div>
+    <div class="demo"><div class="acao"><button class="btn sec" data-ir="aula1">← Aula 1</button><a class="btn sec" href="Aula_01/03_Assimilacao/index.html" target="_blank" rel="noopener">Abrir numa janela nova ↗</a><button class="btn" data-ir="m4">Seguinte: Revisão →</button></div><iframe data-src="Aula_01/03_Assimilacao/index.html" title="Ficha digital interativa «Descobre o que aprendeste»" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>
+    <div class="ped" hidden>
+      <div class="card"><h3>📝 Descrição e finalidade</h3><p>Ficha autocorretiva com sete exercícios: identificação de processos em imagens, correspondência entre conceitos e definições (com um distrator), mudanças de estado físico, verdadeiro ou falso com explicação, esquema da paisagem para completar (arrastar ou tocar), duas situações do quotidiano (camisola a secar e copo com água fria) com escolha do processo e explicação aberta, e uma questão de reflexão que prepara a Aula 2. Mostra o progresso, o resultado final (20 pontos nas questões objetivas) e permite imprimir ou guardar em PDF.</p><p style="margin-top:6px"><b>Finalidade:</b> Consolidar individualmente as aprendizagens e dar ao aluno e ao professor informação imediata sobre o que já foi compreendido.</p><p style="margin-top:6px"><b>Público-alvo:</b> Alunos do 5.º ano, trabalho individual (versão digital ou impressa).</p></div>
+      <div class="card vt"><h3>👍 Três vantagens</h3><ol><li><b>Correção imediata das questões objetivas.</b> O aluno sabe de imediato o que acertou e porquê, e o professor fica livre para acompanhar quem tem mais dificuldades.</li><li><b>Equilíbrio entre itens fechados e abertos.</b> As explicações e a reflexão não são corrigidas por palavras-chave: o aluno compara a sua resposta com uma resposta orientadora e o professor aprecia-a com critérios.</li><li><b>Funciona com e sem equipamentos.</b> A versão PDF reproduz os mesmos exercícios para uso em papel e a proposta de correção inclui critérios para as questões abertas.</li></ol></div>
+      <div class="card dv"><h3>⚠️ Limitações reais</h3><ol><li><b>As respostas não chegam ao professor automaticamente.</b> Por opção de privacidade e para funcionar sem contas, a ficha não guarda nem envia respostas; a recolha depende da impressão, do PDF ou da observação do ecrã.</li><li><b>Itens de seleção permitem acertar ao acaso.</b> Ao verificar exercício a exercício, alguns alunos podem recorrer à tentativa-erro em vez de pensar.</li><li><b>Exige leitura autónoma.</b> Os enunciados são curtos, mas alunos com dificuldades de leitura podem precisar de apoio para compreender as definições e as afirmações.</li></ol><h3 style="margin-top:8px">🛟 Como minimizar</h3><ul><li>Pedir que guardem o resultado em PDF (ou o mostrem) antes de sair; recolher as versões em papel quando forem usadas.</li><li>Valorizar as explicações (exercícios 6 e 7) e pedir a justificação oral de algumas respostas.</li><li>Formar pares de apoio, ler os enunciados em voz alta e permitir o uso da versão impressa.</li></ul></div>
+      <div class="card"><h3>🎯 Objetivos</h3><ul><li>Aplicar os conceitos de evaporação, condensação e precipitação.</li><li>Relacionar processos com mudanças de estado físico.</li><li>Explicar situações do quotidiano com vocabulário científico.</li></ul><h3 style="margin-top:8px">📁 Ficheiro</h3><p>Aula_01/03_Assimilacao/index.html; ficha_trabalho.pdf; proposta_correcao.pdf</p></div>
+      <div class="card"><h3>🛠️ Ferramentas efetivamente utilizadas</h3><ul><li>Ficha interativa com correção automática, criada à medida (funciona no navegador, sem contas)</li><li>Blender — ilustrações 3D (copo com água fria, camisola a secar, paisagem)</li><li>Versão imprimível e proposta de correção em PDF</li></ul></div>
+      <div class="card"><h3>✅ Avaliação</h3><ul><li>Pontuação das questões objetivas (20 pontos).</li><li>Apreciação das explicações e da reflexão com os critérios da proposta de correção.</li><li>Identificação de erros frequentes para retomar no início da Aula 2.</li></ul><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sec" style="font-size:14px;padding:7px 12px" data-ir="aula1">← Aula 1</button><button class="btn" style="font-size:14px;padding:7px 12px" data-ir="m4">Seguinte →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" id="m4" data-t="Revisão — Jogo educativo" aria-label="Revisão: Jogo educativo «A missão das três gotas»">
+  <div class="cont">
+    <div class="mat-cab"><span class="n" style="background:var(--folha)">4 · Revisão · 10 minutos</span><h1>Consolidar: Jogo educativo «A missão das três gotas»</h1></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;position:absolute;top:56px;left:0;right:0;height:0">
+    </div>
+    <div class="abas" role="tablist" aria-label="Modo de exploração" style="position:absolute;top:-2px;right:0"><button class="aba" role="tab" data-m="demo" aria-selected="true">▶ Modo demonstração</button><button class="aba" role="tab" data-m="ped" aria-selected="false">📘 Modo pedagógico</button></div>
+    <div class="demo"><div class="acao"><button class="btn sec" data-ir="aula1">← Aula 1</button><a class="btn sec" href="Aula_01/04_Revisao/index.html" target="_blank" rel="noopener">Abrir numa janela nova ↗</a><button class="btn" data-ir="aula2">Seguinte: Aula 2 →</button></div><iframe data-src="Aula_01/04_Revisao/index.html" title="Jogo educativo «A missão das três gotas»" allow="fullscreen; autoplay" allowfullscreen loading="lazy"></iframe></div>
+    <div class="ped" hidden>
+      <div class="card"><h3>📝 Descrição e finalidade</h3><p>Jogo com um mapa sobre a paisagem do projeto e três níveis («O poder do Sol», «Uma nuvem de desafios» e «A viagem de regresso»), cada um com três desafios: escolha múltipla, verdadeiro ou falso, identificação de imagens, associação, seleção múltipla e ordenação. Cada resposta certa faz as personagens avançar no caminho; quando o aluno erra, recebe uma pista e pode tentar de novo. O ecrã final mostra as três personagens junto à superfície terrestre, a mensagem de missão cumprida, os pontos, os desafios concluídos e botões para repetir e voltar ao menu.</p><p style="margin-top:6px"><b>Finalidade:</b> Rever e consolidar as aprendizagens da aula de forma lúdica, com feedback imediato e progressão visível.</p><p style="margin-top:6px"><b>Público-alvo:</b> Alunos do 5.º ano, individualmente, em pares ou em grande grupo (quadro interativo).</p></div>
+      <div class="card vt"><h3>👍 Três vantagens</h3><ol><li><b>Gamificação sem eliminar ninguém.</b> O avanço das personagens no mapa e os pontos por tentativa mantêm todos os alunos em jogo; errar custa pontos, não a participação.</li><li><b>Variedade de formatos para o mesmo conhecimento.</b> Os alunos reconhecem, associam, selecionam e ordenam os mesmos conceitos, o que reforça a compreensão em vez da memorização de uma única resposta.</li><li><b>Pistas em vez de respostas.</b> Cada erro dá acesso a uma pista graduada que orienta o raciocínio; só depois de três tentativas é oferecida a resposta com explicação.</li></ol></div>
+      <div class="card dv"><h3>⚠️ Limitações reais</h3><ol><li><b>A sequência de desafios é fixa.</b> Os nove desafios aparecem sempre pela mesma ordem; ao repetir o jogo, os alunos tendem a lembrar-se das respostas.</li><li><b>A pontuação pode gerar competição e ritmos muito diferentes.</b> Alunos mais rápidos terminam muito antes; a comparação de pontos pode desmotivar quem tem mais dificuldades.</li><li><b>Não há registo para o professor.</b> Os resultados só ficam no ecrã final; e a opção de ver a resposta após três tentativas pode ser usada para avançar sem pensar.</li></ol><h3 style="margin-top:8px">🛟 Como minimizar</h3><ul><li>Jogar em pares, com a regra de discutir antes de responder; em grande grupo, votar com os dedos (A, B, C, D) antes de clicar.</li><li>Valorizar o «certo à primeira» e as pistas usadas, e não apenas a pontuação; dar aos mais rápidos um desafio extra (criar uma pergunta nova para o jogo).</li><li>Pedir uma fotografia ou registo do ecrã final e anotar os desafios em que precisaram de pista.</li></ul></div>
+      <div class="card"><h3>🎯 Objetivos</h3><ul><li>Consolidar os conceitos de evaporação, condensação e precipitação.</li><li>Ordenar os processos do percurso inicial das gotas.</li><li>Mobilizar o conhecimento em diferentes formatos de questão.</li></ul><h3 style="margin-top:8px">📁 Ficheiro</h3><p>Aula_01/04_Revisao/index.html</p></div>
+      <div class="card"><h3>🛠️ Ferramentas efetivamente utilizadas</h3><ul><li>Jogo criado à medida (funciona no navegador, sem contas)</li><li>Blender — personagens, paisagem e ilustrações</li></ul></div>
+      <div class="card"><h3>✅ Avaliação</h3><ul><li>Pontos, desafios concluídos e respostas certas à primeira tentativa (ecrã final).</li><li>Observação das discussões entre pares.</li><li>Autoavaliação final em semáforo (verde, amarelo, vermelho) por objetivo.</li></ul><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sec" style="font-size:14px;padding:7px 12px" data-ir="aula1">← Aula 1</button><button class="btn" style="font-size:14px;padding:7px 12px" data-ir="aula2">Seguinte →</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AULAS POR DESENVOLVER -->
+<section class="pg" id="aula2" data-t="Aula 2" aria-label="Aula 2 — ainda não desenvolvida">
+  <img class="bgimg" src="Recursos/Cenarios/web/superficie_terrestre.webp" alt="" style="opacity:.35">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">2</div><div><h1>Aula 2</h1><div class="sub">Estrutura preparada para integração posterior</div></div></div>
+    <div class="faixa-pend">⏳ Ainda não desenvolvida — sem materiais nesta fase</div>
+    <div class="g2">
+      <div class="card"><h3>Ponto de partida</h3><p style="font-size:19px">A Aula 1 termina com a pergunta: <b>«Será que todas as gotas de água seguem o mesmo caminho?»</b></p><p style="margin-top:10px;font-size:18px">Foco previsto: <b>infiltração</b>, <b>escorrência superficial</b> e <b>absorção da água pelas plantas</b>.</p></div>
+      <div class="card"><h3>Percursos das personagens nas próximas aulas</h3><ul style="font-size:17px;line-height:1.6;padding-left:20px;margin:0"><li><b style="color:var(--pingo)">Pingo</b> — escorrência superficial (zona rochosa inclinada).</li><li><b style="color:var(--gota)">Gota</b> — infiltração e circulação subterrânea (solo permeável).</li><li><b style="color:#2e8fd6">Pinguinha</b> — infiltração, absorção pelas raízes e transpiração das plantas.</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="pg" id="aula3" data-t="Aula 3" aria-label="Aula 3 — ainda não desenvolvida">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">3</div><div><h1>Aula 3</h1><div class="sub">Estrutura preparada para integração posterior</div></div></div>
+    <div class="faixa-pend">⏳ Ainda não desenvolvida — conteúdos e materiais a definir</div>
+    <div class="card" style="max-width:900px"><p style="font-size:19px">Esta página está reservada para a Aula 3. Quando a aula for construída, receberá as mesmas quatro entradas (motivação, desenvolvimento, assimilação e revisão), cada uma com modo demonstração e modo pedagógico.</p></div>
+  </div>
+</section>
+<section class="pg" id="aula4" data-t="Aula 4" aria-label="Aula 4 — ainda não desenvolvida">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">4</div><div><h1>Aula 4</h1><div class="sub">Estrutura preparada para integração posterior</div></div></div>
+    <div class="faixa-pend">⏳ Ainda não desenvolvida — conteúdos e materiais a definir</div>
+    <div class="card" style="max-width:900px"><p style="font-size:19px">Esta página está reservada para a Aula 4, que concluirá a sequência. A estrutura de navegação, a identidade visual e as personagens já estão preparadas para a receber.</p></div>
+  </div>
+</section>
+
+<!-- FERRAMENTAS -->
+<section class="pg" id="ferramentas" data-t="Ferramentas digitais" aria-label="Ferramentas digitais">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">🛠️</div><div><h1>Ferramentas digitais</h1><div class="sub">O que foi efetivamente utilizado em cada material</div></div></div>
+    <table class="tab" id="tabFerr"></table>
+  </div>
+</section>
+
+<!-- AVALIAÇÃO -->
+<section class="pg" id="avaliacao" data-t="Avaliação" aria-label="Avaliação">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">✅</div><div><h1>Avaliação</h1><div class="sub">Avaliação formativa integrada nos quatro momentos</div></div></div>
+    <div class="g2" style="grid-template-columns:1.25fr 1fr">
+      <table class="tab">
+        <tr><th>Momento</th><th>O que se observa / recolhe</th><th>Feedback</th></tr>
+        <tr><td><b>Motivação</b></td><td>Hipóteses sobre a questão-problema (diagnóstico)</td><td>Oral, registo no quadro</td></tr>
+        <tr><td><b>Desenvolvimento</b></td><td>Diálogo dos pares, respostas às 3 perguntas, desafio de ordenação</td><td>Automático e explicativo + questionamento do professor</td></tr>
+        <tr><td><b>Assimilação</b></td><td>Ficha: 20 pontos objetivos + explicações e reflexão</td><td>Correção imediata; resposta orientadora; apreciação do professor</td></tr>
+        <tr><td><b>Revisão</b></td><td>Pontos, desafios concluídos, certos à primeira</td><td>Pistas graduais; síntese final</td></tr>
+      </table>
+      <div class="card">
+        <h3>Autoavaliação (semáforo)</h3>
+        <p style="font-size:15px;margin-bottom:8px">No fim da aula, cada aluno indica como se sente em relação a cada objetivo. Experimente:</p>
+        <div id="semaforo"></div>
+        <p class="ref" style="margin-top:8px">As escolhas ficam apenas neste ecrã; não são guardadas nem enviadas.</p>
+      </div>
+    </div>
+    <button class="btn mais" data-jan="criterios" style="margin-top:14px">Critérios para as respostas abertas</button>
+  </div>
+</section>
+
+<!-- REFLEXÃO -->
+<section class="pg" id="reflexao" data-t="Reflexão final" aria-label="Reflexão final">
+  <img class="bgimg" src="Recursos/Cenarios/web/superficie_terrestre.webp" alt="" style="opacity:.25">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">💭</div><div><h1>Reflexão final</h1><div class="sub">Balanço do trabalho e próximos passos</div></div></div>
+    <div class="g3">
+      <div class="card"><h3>O que pretendi</h3><p>Construir uma aula em que os alunos <b>imaginam o invisível sem ficarem com ideias erradas</b>: o vapor de água é invisível e as nuvens são gotículas. A narrativa dá sentido aos conceitos e o feedback transforma o erro em aprendizagem.</p></div>
+      <div class="card"><h3>Desafios e limitações</h3><p>Os modelos de partículas simplificam a realidade e têm de ser discutidos. As vozes são sintéticas. Os recursos funcionam sem contas e sem recolher dados, o que protege os alunos, mas obriga a recolher resultados por impressão ou observação.</p></div>
+      <div class="card"><h3>Próximos passos</h3><p>Testar a Aula 1 com uma turma e recolher a opinião dos alunos; desenvolver as Aulas 2, 3 e 4 com a mesma estrutura; reconstruir esta apresentação no Genially com o kit de integração preparado.</p></div>
+    </div>
+    <div class="card" style="margin-top:20px;display:flex;gap:16px;align-items:center"><img src="Recursos/Personagens/web/pinguinha_preocupado_flutuar.webp" alt="Pinguinha" style="width:120px"><p style="font-size:20px;font-weight:700;color:var(--oceano)">«Será que vamos continuar todas juntas?» — a pergunta que deixa a turma com vontade de voltar na aula seguinte.</p></div>
+  </div>
+</section>
+
+<!-- ÁREA DO PROFESSOR -->
+<section class="pg" id="professor" data-t="Área do professor" aria-label="Área do professor">
+  <div class="cont">
+    <div class="cab-sec"><div class="ico">🧑‍🏫</div><div><h1>Área do professor</h1><div class="sub" style="color:#7a6237">Documentos de apoio, versões imprimíveis e orientações de utilização</div></div></div>
+    <div class="g3">
+      <div class="ptile"><span class="i">🗓️</span><div><b>Planificação da Aula 1</b><p>Identificação, enquadramento, AE, objetivos, metodologias, tabela de planificação, diferenciação, avaliação e fundamentação.</p><div class="lk"><a href="Professor/Planificacao_Aula_01.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="sec" href="Professor/Planificacao_Aula_01.docx">Word</a></div></div></div>
+      <div class="ptile"><span class="i">🎯</span><div><b>Objetivos</b><p>Os seis objetivos de aprendizagem e a sua ligação aos quatro materiais.</p><div class="lk"><button data-ir="objetivos">Ver objetivos</button></div></div></div>
+      <div class="ptile"><span class="i">🧭</span><div><b>Orientações de utilização</b><p>Preparação da sala, sequência sugerida, gestão do tempo e plano B sem Internet.</p><div class="lk"><button data-jan="orientacoes">Abrir orientações</button></div></div></div>
+      <div class="ptile"><span class="i">📋</span><div><b>Fichas de análise dos recursos</b><p>Uma ficha por material: finalidade, ferramentas, vantagens, limitações e estratégias.</p><div class="lk"><a href="Professor/Analise_dos_recursos.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="sec" href="Professor/Analise_dos_recursos.docx">Word</a></div></div></div>
+      <div class="ptile"><span class="i">🖨️</span><div><b>Ficha de trabalho imprimível</b><p>Versão em papel, equivalente à ficha digital, com espaços para nome, turma e data.</p><div class="lk"><a href="Aula_01/03_Assimilacao/ficha_trabalho.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div>
+      <div class="ptile"><span class="i">✔️</span><div><b>Proposta de correção</b><p>Soluções, explicações, respostas orientadoras e critérios para as respostas abertas.</p><div class="lk"><a href="Aula_01/03_Assimilacao/proposta_correcao.pdf" target="_blank" rel="noopener">Abrir PDF</a></div></div></div>
+      <div class="ptile"><span class="i">🛠️</span><div><b>Ferramentas utilizadas</b><p>Lista honesta das ferramentas efetivamente usadas em cada material.</p><div class="lk"><button data-ir="ferramentas">Ver ferramentas</button></div></div></div>
+      <div class="ptile"><span class="i">🎬</span><div><b>Guião e legendas do vídeo</b><p>Guião completo das seis cenas, legendas SRT e ficheiros de áudio separados.</p><div class="lk"><a href="Aula_01/01_Motivacao/guiao.pdf" target="_blank" rel="noopener">Guião (PDF)</a><a class="sec" href="Aula_01/01_Motivacao/legendas.srt">Legendas SRT</a></div></div></div>
+      <div class="ptile"><span class="i">🧩</span><div><b>Kit de integração no Genially</b><p>Mapa das páginas e ligações, fundos, botões e códigos de incorporação.</p><div class="lk"><a href="Genially_kit/Mapa_e_instrucoes_Genially.pdf" target="_blank" rel="noopener">Abrir PDF</a><a class="sec" href="Genially_kit/codigos_incorporacao.html" target="_blank" rel="noopener">Códigos</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div id="jan" role="dialog" aria-modal="true" aria-labelledby="janTit"><div class="caixa"><div class="jc"><h2 id="janTit"></h2><button class="btn sec" id="janFechar">✕ Fechar</button></div><div class="jb" id="janCorpo"></div></div></div>
+<aside id="notas" aria-label="Notas do apresentador"></aside>
+<nav id="nav" aria-label="Navegação sequencial"><button class="seta" id="bAnt" aria-label="Página anterior">◀</button><span class="num" id="pnum"></span><button class="seta" id="bSeg" aria-label="Página seguinte">▶</button></nav>
+</div></div>
+<div id="rodar">Para uma melhor experiência, roda o dispositivo para a horizontal.</div>
+<template id="jan-tpl"><div data-janela="narrativa" data-titulo="Porquê uma narrativa?"><p>Os processos do ciclo da água são abstratos: o vapor de água não se vê e as mudanças de estado acontecem a uma escala que os alunos não observam. Uma narrativa com personagens dá-lhes um <b>ponto de vista</b> («o que está a acontecer ao Pingo?») e transforma uma lista de conceitos numa <b>sequência com causa e consequência</b>.</p>
+<ul><li>As personagens tornam memorável a ordem dos processos da primeira viagem.</li><li>A pergunta final deixa a história em suspenso e cria expectativa para a Aula 2.</li><li>As mesmas personagens aparecem no vídeo, na paisagem, na ficha e no jogo, dando coerência aos quatro momentos.</li></ul>
+<p>Para evitar conceções erradas, sempre que as personagens aparecem «no estado gasoso» o recurso indica que se trata de uma <b>representação ilustrativa</b> e que o vapor de água é invisível.</p></div>
+<div data-janela="estrutura" data-titulo="Estrutura da sequência"><table class="tab"><tr><th>Aula</th><th>Estado</th><th>Foco</th></tr>
+<tr><td><b>Aula 1 — O início da aventura</b></td><td>Desenvolvida</td><td>Evaporação, condensação e precipitação; energia solar; mudanças de estado. As três gotas viajam juntas.</td></tr>
+<tr><td><b>Aula 2</b></td><td>Ainda não desenvolvida</td><td>Infiltração, escorrência superficial e absorção da água pelas plantas: as gotas separam-se.</td></tr>
+<tr><td><b>Aula 3</b></td><td>Ainda não desenvolvida</td><td>A definir.</td></tr>
+<tr><td><b>Aula 4</b></td><td>Ainda não desenvolvida</td><td>A definir.</td></tr></table>
+<p style="margin-top:12px">Percursos previstos: <b>Pingo</b> — escorrência superficial; <b>Gota</b> — infiltração e circulação subterrânea; <b>Pinguinha</b> — infiltração, absorção pelas raízes e transpiração das plantas.</p></div>
+<div data-janela="ambiente" data-titulo="Este ambiente digital"><p>Esta apresentação funciona ao mesmo tempo como <b>apresentação ao grupo de formação</b>, <b>portefólio</b> dos materiais, <b>ambiente de aprendizagem</b> para os alunos e <b>recurso reutilizável</b> por outros professores.</p>
+<ul><li>É a versão desta apresentação que funciona também sem Internet; a versão principal está no Genially.</li>
+<li>Os materiais abrem dentro das páginas (modo demonstração) e também numa janela própria.</li>
+<li>Funciona a partir da pasta local, sem Internet, e está publicada num endereço público (GitHub Pages), usado também para incorporar os materiais no Genially.</li>
+<li>Teclado: <b>←/→</b> navegar · <b>Home</b> menu · <b>F</b> ecrã inteiro · <b>N</b> notas do apresentador · <b>Esc</b> fechar janelas.</li>
+<li>Não usa publicidade, não pede contas e não recolhe dados dos alunos.</li></ul></div>
+<div data-janela="ae" data-titulo="Articulação curricular e fontes"><h3>Aprendizagens Essenciais — Ciências Naturais, 5.º ano</h3>
+<p>Tema: <b>A água, o ar, as rochas e o solo – materiais terrestres</b>.</p>
+<p>Descritor central desta aula: «Interpretar informação diversificada sobre a disponibilidade e a circulação de água na Terra, valorizando saberes de outras disciplinas (ex.: História e Geografia de Portugal);»</p>
+<p>Descritor do mesmo tema retomado nas aulas seguintes: «Identificar as propriedades da água, relacionando-as com a função da água nos seres vivos;»</p>
+<p>A versão revista das AE publicada pela DGE em março de 2026 mantém estas formulações e sugere, como ação estratégica, a «realização de investigações simples sobre evaporação», articulável com esta aula (por exemplo, comparar a secagem de dois panos ao sol e à sombra).</p>
+<h3>Fontes consultadas</h3>
+<ul><li>DGE — Aprendizagens Essenciais, Ciências Naturais, 5.º ano (julho de 2018): https://dge.mec.pt/sites/default/files/Curriculo/Aprendizagens_Essenciais/2_ciclo/5_ciencias_naturais.pdf</li>
+<li>DGE — Aprendizagens Essenciais, Ciências Naturais, 5.º ano (versão de março de 2026): https://www.dge.mec.pt/sites/default/files/5_ciencias_naturais.pdf</li>
+<li>Perfil dos Alunos à Saída da Escolaridade Obrigatória (Despacho n.º 6478/2017).</li></ul></div>
+<div data-janela="fundamentacao" data-titulo="Fundamentação das opções pedagógicas"><ul>
+<li><b>Conceções alternativas.</b> É frequente os alunos pensarem que as nuvens são feitas de vapor de água ou que a água «desaparece» quando evapora (Bar, 1989). Por isso, todos os materiais insistem que o vapor é invisível e que as nuvens são gotículas e/ou cristais de gelo.</li>
+<li><b>Modelação.</b> As simulações de partículas tornam visível a relação entre energia, agitação das partículas e mudança de estado, sempre identificadas como modelos simplificados.</li>
+<li><b>Multimédia.</b> Imagem e narração curtas, texto no ecrã reduzido e sinalização dos termos-chave seguem princípios da aprendizagem multimédia (Mayer, 2009).</li>
+<li><b>Feedback.</b> O feedback explica porque é que uma resposta está certa ou errada e orienta a tentativa seguinte, em vez de apenas classificar (Hattie &amp; Timperley, 2007).</li>
+<li><b>Gamificação.</b> Elementos de jogo (níveis, pontos, progresso) aplicados a um contexto de aprendizagem (Deterding et al., 2011), sem eliminação nem penalização excessiva do erro.</li>
+<li><b>Aprendizagem ativa.</b> Os alunos manipulam, decidem, explicam e refletem em cada momento, em pares ou individualmente.</li></ul>
+<p class="ref">Bar, V. (1989). Children's views about the water cycle. <i>Science Education</i>, 73(4), 481–500. · Deterding, S., Dixon, D., Khaled, R., &amp; Nacke, L. (2011). From game design elements to gamefulness: Defining "gamification". <i>MindTrek '11</i>. · Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <i>Review of Educational Research</i>, 77(1), 81–112. · Mayer, R. E. (2009). <i>Multimedia learning</i> (2.ª ed.). Cambridge University Press.</p></div>
+<div data-janela="banco" data-titulo="Banco de imagens das personagens"><p>Imagens 3D com fundo transparente (PNG de 1000×1000 px na pasta <b>Recursos/Personagens</b>; versões leves em WebP na subpasta <b>web</b>). Expressões, posições e vistas diferentes, mantendo sempre a mesma aparência.</p><div class="galeria"><figure><img src="Recursos/Personagens/web/gota_a_falar_a_cair.webp" alt="Gota: a falar a cair" loading="lazy"><figcaption>Gota: a falar a cair</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_a_falar_acenar.webp" alt="Gota: a falar acenar" loading="lazy"><figcaption>Gota: a falar acenar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_a_falar_em_pe.webp" alt="Gota: a falar em pe" loading="lazy"><figcaption>Gota: a falar em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_a_falar_flutuar.webp" alt="Gota: a falar flutuar" loading="lazy"><figcaption>Gota: a falar flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_alegre_flutuar.webp" alt="Gota: alegre flutuar" loading="lazy"><figcaption>Gota: alegre flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_alegre_saltar.webp" alt="Gota: alegre saltar" loading="lazy"><figcaption>Gota: alegre saltar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_curioso_pensar.webp" alt="Gota: curioso pensar" loading="lazy"><figcaption>Gota: curioso pensar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_entusiasmado_a_cair.webp" alt="Gota: entusiasmado a cair" loading="lazy"><figcaption>Gota: entusiasmado a cair</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_entusiasmado_acenar.webp" alt="Gota: entusiasmado acenar" loading="lazy"><figcaption>Gota: entusiasmado acenar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_entusiasmado_flutuar.webp" alt="Gota: entusiasmado flutuar" loading="lazy"><figcaption>Gota: entusiasmado flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_feliz_acenar.webp" alt="Gota: feliz acenar" loading="lazy"><figcaption>Gota: feliz acenar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_feliz_apontar.webp" alt="Gota: feliz apontar" loading="lazy"><figcaption>Gota: feliz apontar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_feliz_em_pe.webp" alt="Gota: feliz em pe" loading="lazy"><figcaption>Gota: feliz em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_feliz_em_pe_costas.webp" alt="Gota: feliz em pe costas" loading="lazy"><figcaption>Gota: feliz em pe costas</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_feliz_em_pe_perfil.webp" alt="Gota: feliz em pe perfil" loading="lazy"><figcaption>Gota: feliz em pe perfil</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_feliz_em_pe_tres_quartos_dir.webp" alt="Gota: feliz em pe tres quartos dir" loading="lazy"><figcaption>Gota: feliz em pe tres quartos dir</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_feliz_em_pe_tres_quartos_esq.webp" alt="Gota: feliz em pe tres quartos esq" loading="lazy"><figcaption>Gota: feliz em pe tres quartos esq</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_feliz_flutuar.webp" alt="Gota: feliz flutuar" loading="lazy"><figcaption>Gota: feliz flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_feliz_maos_cintura.webp" alt="Gota: feliz maos cintura" loading="lazy"><figcaption>Gota: feliz maos cintura</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_pensativo_flutuar.webp" alt="Gota: pensativo flutuar" loading="lazy"><figcaption>Gota: pensativo flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_pensativo_pensar.webp" alt="Gota: pensativo pensar" loading="lazy"><figcaption>Gota: pensativo pensar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_preocupado_em_pe.webp" alt="Gota: preocupado em pe" loading="lazy"><figcaption>Gota: preocupado em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_preocupado_flutuar.webp" alt="Gota: preocupado flutuar" loading="lazy"><figcaption>Gota: preocupado flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_surpreendido_a_cair.webp" alt="Gota: surpreendido a cair" loading="lazy"><figcaption>Gota: surpreendido a cair</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_surpreendido_em_pe.webp" alt="Gota: surpreendido em pe" loading="lazy"><figcaption>Gota: surpreendido em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/gota_surpreendido_flutuar.webp" alt="Gota: surpreendido flutuar" loading="lazy"><figcaption>Gota: surpreendido flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_a_falar_a_cair.webp" alt="Pingo: a falar a cair" loading="lazy"><figcaption>Pingo: a falar a cair</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_a_falar_acenar.webp" alt="Pingo: a falar acenar" loading="lazy"><figcaption>Pingo: a falar acenar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_a_falar_em_pe.webp" alt="Pingo: a falar em pe" loading="lazy"><figcaption>Pingo: a falar em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_a_falar_flutuar.webp" alt="Pingo: a falar flutuar" loading="lazy"><figcaption>Pingo: a falar flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_alegre_flutuar.webp" alt="Pingo: alegre flutuar" loading="lazy"><figcaption>Pingo: alegre flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_alegre_saltar.webp" alt="Pingo: alegre saltar" loading="lazy"><figcaption>Pingo: alegre saltar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_curioso_pensar.webp" alt="Pingo: curioso pensar" loading="lazy"><figcaption>Pingo: curioso pensar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_entusiasmado_a_cair.webp" alt="Pingo: entusiasmado a cair" loading="lazy"><figcaption>Pingo: entusiasmado a cair</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_entusiasmado_acenar.webp" alt="Pingo: entusiasmado acenar" loading="lazy"><figcaption>Pingo: entusiasmado acenar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_entusiasmado_flutuar.webp" alt="Pingo: entusiasmado flutuar" loading="lazy"><figcaption>Pingo: entusiasmado flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_feliz_acenar.webp" alt="Pingo: feliz acenar" loading="lazy"><figcaption>Pingo: feliz acenar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_feliz_apontar.webp" alt="Pingo: feliz apontar" loading="lazy"><figcaption>Pingo: feliz apontar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_feliz_em_pe.webp" alt="Pingo: feliz em pe" loading="lazy"><figcaption>Pingo: feliz em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_feliz_em_pe_costas.webp" alt="Pingo: feliz em pe costas" loading="lazy"><figcaption>Pingo: feliz em pe costas</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_feliz_em_pe_perfil.webp" alt="Pingo: feliz em pe perfil" loading="lazy"><figcaption>Pingo: feliz em pe perfil</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_feliz_em_pe_tres_quartos_dir.webp" alt="Pingo: feliz em pe tres quartos dir" loading="lazy"><figcaption>Pingo: feliz em pe tres quartos dir</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_feliz_em_pe_tres_quartos_esq.webp" alt="Pingo: feliz em pe tres quartos esq" loading="lazy"><figcaption>Pingo: feliz em pe tres quartos esq</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_feliz_flutuar.webp" alt="Pingo: feliz flutuar" loading="lazy"><figcaption>Pingo: feliz flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_feliz_maos_cintura.webp" alt="Pingo: feliz maos cintura" loading="lazy"><figcaption>Pingo: feliz maos cintura</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_pensativo_flutuar.webp" alt="Pingo: pensativo flutuar" loading="lazy"><figcaption>Pingo: pensativo flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_pensativo_pensar.webp" alt="Pingo: pensativo pensar" loading="lazy"><figcaption>Pingo: pensativo pensar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_preocupado_em_pe.webp" alt="Pingo: preocupado em pe" loading="lazy"><figcaption>Pingo: preocupado em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_preocupado_flutuar.webp" alt="Pingo: preocupado flutuar" loading="lazy"><figcaption>Pingo: preocupado flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_surpreendido_a_cair.webp" alt="Pingo: surpreendido a cair" loading="lazy"><figcaption>Pingo: surpreendido a cair</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_surpreendido_em_pe.webp" alt="Pingo: surpreendido em pe" loading="lazy"><figcaption>Pingo: surpreendido em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/pingo_surpreendido_flutuar.webp" alt="Pingo: surpreendido flutuar" loading="lazy"><figcaption>Pingo: surpreendido flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_a_falar_a_cair.webp" alt="Pinguinha: a falar a cair" loading="lazy"><figcaption>Pinguinha: a falar a cair</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_a_falar_acenar.webp" alt="Pinguinha: a falar acenar" loading="lazy"><figcaption>Pinguinha: a falar acenar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_a_falar_em_pe.webp" alt="Pinguinha: a falar em pe" loading="lazy"><figcaption>Pinguinha: a falar em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_a_falar_flutuar.webp" alt="Pinguinha: a falar flutuar" loading="lazy"><figcaption>Pinguinha: a falar flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_alegre_flutuar.webp" alt="Pinguinha: alegre flutuar" loading="lazy"><figcaption>Pinguinha: alegre flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_alegre_saltar.webp" alt="Pinguinha: alegre saltar" loading="lazy"><figcaption>Pinguinha: alegre saltar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_curioso_pensar.webp" alt="Pinguinha: curioso pensar" loading="lazy"><figcaption>Pinguinha: curioso pensar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_entusiasmado_a_cair.webp" alt="Pinguinha: entusiasmado a cair" loading="lazy"><figcaption>Pinguinha: entusiasmado a cair</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_entusiasmado_acenar.webp" alt="Pinguinha: entusiasmado acenar" loading="lazy"><figcaption>Pinguinha: entusiasmado acenar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_entusiasmado_flutuar.webp" alt="Pinguinha: entusiasmado flutuar" loading="lazy"><figcaption>Pinguinha: entusiasmado flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_feliz_acenar.webp" alt="Pinguinha: feliz acenar" loading="lazy"><figcaption>Pinguinha: feliz acenar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_feliz_apontar.webp" alt="Pinguinha: feliz apontar" loading="lazy"><figcaption>Pinguinha: feliz apontar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_feliz_em_pe.webp" alt="Pinguinha: feliz em pe" loading="lazy"><figcaption>Pinguinha: feliz em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_feliz_em_pe_costas.webp" alt="Pinguinha: feliz em pe costas" loading="lazy"><figcaption>Pinguinha: feliz em pe costas</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_feliz_em_pe_perfil.webp" alt="Pinguinha: feliz em pe perfil" loading="lazy"><figcaption>Pinguinha: feliz em pe perfil</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_feliz_em_pe_tres_quartos_dir.webp" alt="Pinguinha: feliz em pe tres quartos dir" loading="lazy"><figcaption>Pinguinha: feliz em pe tres quartos dir</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_feliz_em_pe_tres_quartos_esq.webp" alt="Pinguinha: feliz em pe tres quartos esq" loading="lazy"><figcaption>Pinguinha: feliz em pe tres quartos esq</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_feliz_flutuar.webp" alt="Pinguinha: feliz flutuar" loading="lazy"><figcaption>Pinguinha: feliz flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_feliz_maos_cintura.webp" alt="Pinguinha: feliz maos cintura" loading="lazy"><figcaption>Pinguinha: feliz maos cintura</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_pensativo_flutuar.webp" alt="Pinguinha: pensativo flutuar" loading="lazy"><figcaption>Pinguinha: pensativo flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_pensativo_pensar.webp" alt="Pinguinha: pensativo pensar" loading="lazy"><figcaption>Pinguinha: pensativo pensar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_preocupado_em_pe.webp" alt="Pinguinha: preocupado em pe" loading="lazy"><figcaption>Pinguinha: preocupado em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_preocupado_flutuar.webp" alt="Pinguinha: preocupado flutuar" loading="lazy"><figcaption>Pinguinha: preocupado flutuar</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_surpreendido_a_cair.webp" alt="Pinguinha: surpreendido a cair" loading="lazy"><figcaption>Pinguinha: surpreendido a cair</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_surpreendido_em_pe.webp" alt="Pinguinha: surpreendido em pe" loading="lazy"><figcaption>Pinguinha: surpreendido em pe</figcaption></figure><figure><img src="Recursos/Personagens/web/pinguinha_surpreendido_flutuar.webp" alt="Pinguinha: surpreendido flutuar" loading="lazy"><figcaption>Pinguinha: surpreendido flutuar</figcaption></figure></div></div>
+<div data-janela="planDet" data-titulo="Planificação detalhada — Aula 1 (50 min)"><table class="tab"><tr><th>Momento</th><th>Professor</th><th>Alunos</th><th>Material</th></tr>
+<tr><td><b>Motivação</b><br>0–5 min</td><td>Apresenta o título e projeta o vídeo (2 min 10 s). No fim, lança a questão-problema e regista as hipóteses no quadro.</td><td>Visualizam o vídeo, respondem oralmente e formulam hipóteses.</td><td>Vídeo «O início da aventura»</td></tr>
+<tr><td><b>Desenvolvimento</b><br>5–25 min</td><td>Organiza os pares, demonstra o ponto 1 no quadro (2 min), circula e questiona («e se a energia do Sol diminuir?»). Faz a síntese com as setas que surgem na paisagem.</td><td>Exploram os três pontos, manipulam as simulações, respondem às perguntas, resolvem o desafio de ordenação e registam uma frase por processo.</td><td>Paisagem interativa</td></tr>
+<tr><td><b>Assimilação</b><br>15 min (25–40)</td><td>Apresenta a ficha, acompanha individualmente e identifica dificuldades; projeta e comenta um erro frequente.</td><td>Resolvem a ficha individualmente, verificam, corrigem e respondem às questões abertas.</td><td>Ficha digital (ou PDF)</td></tr>
+<tr><td><b>Revisão</b><br>10 min (40–50)</td><td>Lança o jogo, comenta as pistas mais usadas, retoma a pergunta «Será que todas as gotas seguem o mesmo caminho?» e anuncia a Aula 2.</td><td>Jogam em pares, discutem antes de responder e fazem a autoavaliação em semáforo.</td><td>Jogo «A missão das três gotas»</td></tr></table>
+<p style="margin-top:10px">A versão completa (com objetivos específicos, ferramentas e estratégias de avaliação por momento) está na Planificação em Word e PDF.</p></div>
+<div data-janela="criterios" data-titulo="Critérios para as respostas abertas"><h3>Exercício 6 (situações do quotidiano) — por situação</h3>
+<ul><li><b>Identifica o processo</b> (evaporação / condensação) — corrigido automaticamente.</li><li><b>Descreve a mudança de estado</b> (líquido → gasoso; gasoso → líquido).</li><li><b>Indica a causa</b> (energia do Sol/calor; arrefecimento do vapor de água em contacto com o copo frio).</li><li><b>Usa vocabulário científico</b> adequado.</li></ul>
+<h3>Exercício 7 (reflexão)</h3>
+<ul><li>Responde que <b>nem todas as gotas fazem o mesmo percurso</b>.</li><li>Justifica com pelo menos um exemplo (escorrer à superfície, infiltrar-se no solo, ser absorvida pelas raízes…).</li><li>Relaciona o percurso com o local onde a gota cai ou com as condições do ambiente.</li></ul>
+<p>Sugestão de apreciação qualitativa: <b>Muito bom</b> (todos os critérios), <b>Bom</b> (resposta correta com justificação incompleta), <b>A melhorar</b> (sem justificação ou com conceções erradas).</p></div>
+<div data-janela="orientacoes" data-titulo="Orientações de utilização"><h3>Antes da aula</h3><ul><li>Copiar a pasta <b>Uma_gota_muitas_viagens</b> para o computador da sala (funciona sem Internet) ou usar o endereço publicado.</li><li>Abrir <b>index.html</b> num navegador atualizado (Chrome, Edge, Firefox ou Safari) e testar o som.</li><li>Nos tablets dos alunos: abrir diretamente <b>Aula_01/02_Desenvolvimento/index.html</b> e as páginas seguintes (ou o endereço publicado).</li><li>Imprimir a ficha em PDF para alunos sem equipamento.</li></ul>
+<h3>Durante a aula</h3><ul><li>Vídeo em grande grupo, com legendas ligadas; pausar nas mudanças de cena se necessário.</li><li>Paisagem em pares; narração desligada ou com auriculares para evitar ruído.</li><li>Ficha individual; pedir que guardem o resultado em PDF ou o mostrem.</li><li>Jogo em pares ou em grande grupo, com votação antes de responder.</li></ul>
+<h3>Plano B</h3><ul><li>Sem tablets: paisagem e jogo em grande grupo no quadro interativo; ficha em papel.</li><li>Sem projetor: guião do vídeo lido pelo professor e ficha em papel.</li></ul></div></template>
+<script>
+"use strict";
+const MAT={"m1": {"titulo": "Vídeo de animação «O início da aventura»"}, "m2": {"titulo": "Paisagem interativa «Explora a viagem da água»"}, "m3": {"titulo": "Ficha digital interativa «Descobre o que aprendeste»"}, "m4": {"titulo": "Jogo educativo «A missão das três gotas»"}};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// ---------- escala do palco ----------
+function escala(){const s=Math.min(innerWidth/1600,innerHeight/900);$("#stage").style.transform=`scale(${s})`}
+addEventListener("resize",escala); escala();
+// ---------- conteúdos gerados ----------
+const OBJ=[["🔄","Reconhecer a água como um recurso em constante circulação na natureza.","Vídeo · Paisagem"],["☀️","Compreender o papel da energia solar no ciclo da água.","Vídeo · Paisagem · Jogo"],["🔍","Identificar e distinguir evaporação, condensação e precipitação.","Todos os materiais"],["🌡️","Relacionar a evaporação e a condensação com mudanças de estado físico da água.","Paisagem · Ficha"],["🗺️","Interpretar representações do ciclo da água.","Paisagem · Ficha · Jogo"],["🤝","Desenvolver competências de observação, comunicação, raciocínio científico e autonomia.","Pares · Ficha · Jogo"]];
+$("#objGrid").innerHTML=OBJ.map((o,i)=>`<div class="card"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">${o[0]}</span><span class="etiqueta">Objetivo ${i+1}</span></div><p style="font-size:20px;font-weight:700;color:var(--oceano);margin-top:10px">${o[1]}</p><p style="margin-top:8px;color:var(--texto-suave);font-weight:700;font-size:15px">Onde: ${o[2]}</p></div>`).join("");
+const MET=[["📖","Narrativa (storytelling)","Três personagens e uma viagem dão sentido aos conceitos e ligam as quatro aulas.","Vídeo"],["❓","Questão-problema e descoberta guiada","Os alunos levantam hipóteses e exploram a paisagem para lhes responder.","Vídeo · Paisagem"],["🔬","Modelação e simulação","Simulações de partículas em que o aluno controla a energia do Sol ou a temperatura do ar.","Paisagem"],["💬","Feedback formativo imediato","Cada resposta recebe uma explicação; o erro é seguido de nova tentativa.","Paisagem · Ficha · Jogo"],["🎮","Gamificação sem eliminação","Níveis, pontos e progresso no mapa — ninguém é eliminado.","Jogo"],["👥","Trabalho em pares e diferenciação","Pares heterogéneos, narração, legendas, versão em papel e desafios extra.","Todos os momentos"]];
+$("#metGrid").innerHTML=MET.map(m=>`<div class="card"><div style="font-size:34px">${m[0]}</div><h3>${m[1]}</h3><p>${m[2]}</p><p style="margin-top:8px;font-weight:800;color:var(--gota);font-size:14px">${m[3]}</p></div>`).join("");
+const PERS=[["pingo","Pingo","#1E63D6","Gota de água azul","Curioso, aventureiro e entusiasta.","Olhos muito expressivos; é o primeiro a querer partir.","Escorrência superficial (zona rochosa inclinada)","pingo_entusiasmado_acenar.webp"],["gota","Gota","#0F9E93","Gota de água turquesa","Observadora, tranquila e investigadora.","Pequenos óculos redondos.","Infiltração e circulação subterrânea (solo permeável)","gota_curioso_pensar.webp"],["pinguinha","Pinguinha","#2e8fd6","Gota de água azul-clara","Alegre, empática e interessada pela natureza.","Pequena folha verde no topo.","Infiltração, absorção pelas raízes e transpiração das plantas","pinguinha_alegre_saltar.webp"]];
+$("#persGrid").innerHTML=PERS.map(p=>`<div class="card vidro" style="text-align:center;border-top:8px solid ${p[2]}"><img src="Recursos/Personagens/web/${p[7]}" alt="${p[1]}, ${p[3]}" style="width:230px;height:230px;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.2))"><h3 style="font-size:32px;color:${p[2]}">${p[1]}</h3><p style="font-weight:800;color:var(--texto-suave)">${p[3]}</p><p style="margin-top:6px">${p[4]}</p><p style="margin-top:4px"><b>Distintivo:</b> ${p[5]}</p><p style="margin-top:6px;font-size:15px;background:var(--nevoa);border-radius:12px;padding:6px 10px"><b>Nas próximas aulas:</b> ${p[6]}</p></div>`).join("");
+// tabela de ferramentas
+const FERR=[["Personagens e cenários 3D","Blender","Imagens com fundo transparente"],["1 · Vídeo","Blender · Piper (vozes em português europeu) · música e efeitos originais · FFmpeg (montagem e legendas)","Vídeo MP4 Full HD com legendas"],["2 · Paisagem interativa","Aplicação interativa criada à medida · Blender · Piper (narração)","Abre no navegador"],["3 · Ficha digital","Ficha interativa com correção automática · Blender (ilustrações) · versão PDF","Abre no navegador + PDF"],["4 · Jogo","Jogo criado à medida · Blender","Abre no navegador"],["Planificação e fichas de análise","Documentos Word no modelo da formação","Word + PDF"],["Apresentação e portefólio","Genially (com versão equivalente que funciona sem Internet)","Genially + página local"],["Conceção e produção","Projeto concebido pelo formando, com apoio de ferramentas de inteligência artificial","—"]];
+$("#tabFerr").innerHTML="<tr><th style='width:22%'>Material</th><th>Ferramentas utilizadas</th><th style='width:24%'>Formato</th></tr>"+FERR.map(f=>`<tr><td><b>${f[0]}</b></td><td>${f[1]}</td><td>${f[2]}</td></tr>`).join("");
+// semáforo
+$("#semaforo").innerHTML=OBJ.slice(0,5).map((o,i)=>`<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="flex:1;font-size:14.5px;font-weight:700">${o[1].replace(/\.$/,"")}</span><span class="sem" role="group" aria-label="Autoavaliação do objetivo ${i+1}"><button style="background:#2fa65a" aria-label="Já sei" aria-pressed="false"></button><button style="background:#f2c230" aria-label="Ainda tenho dúvidas" aria-pressed="false"></button><button style="background:#e0583a" aria-label="Preciso de ajuda" aria-pressed="false"></button></span></div>`).join("");
+$$(".sem button").forEach(b=>b.onclick=()=>{[...b.parentNode.children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
+// páginas dos materiais
+function lista(a){return "<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>"}
+function vl(a,c){return "<ol class='"+c+"'>"+a.map(x=>`<li><b>${x[0]}.</b> ${x[1]}</li>`).join("")+"</ol>"}
+// ---------- janelas ----------
+const JAN={}; $$("#jan-tpl")[0].content.querySelectorAll("[data-janela]").forEach(d=>JAN[d.dataset.janela]={t:d.dataset.titulo,h:d.innerHTML});
+let focoAntes=null;
+function abrirJan(k){const j=JAN[k];if(!j)return;focoAntes=document.activeElement;$("#janTit").textContent=j.t;$("#janCorpo").innerHTML=j.h;$("#jan").classList.add("on");$("#janFechar").focus();$$("#janCorpo [data-ir]").forEach(b=>b.onclick=()=>{fecharJan();ir(b.dataset.ir)})}
+function fecharJan(){$("#jan").classList.remove("on");focoAntes&&focoAntes.focus()}
+$("#janFechar").onclick=fecharJan; $("#jan").onclick=e=>{if(e.target.id==="jan")fecharJan()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-jan]");if(b){abrirJan(b.dataset.jan)}});
+// ---------- navegação ----------
+const ORDEM=["capa","menu","projeto","curriculo","objetivos","metodologias","personagens","planificacao","aula1","m1","m2","m3","m4","aula2","aula3","aula4","ferramentas","avaliacao","reflexao","professor"];
+const PAI={m1:"aula1",m2:"aula1",m3:"aula1",m4:"aula1"};
+let atual=null;
+function ir(id,push=true){
+  const p=document.getElementById(id); if(!p||!p.classList.contains("pg")) id="capa";
+  if(atual===id) return;
+  $$(".pg").forEach(x=>{const on=x.id===id;x.classList.toggle("on",on);x.setAttribute("aria-hidden",!on);x.inert=!on});
+  // descarregar iframes de páginas que saem (para parar som/vídeo)
+  $$(".pg:not(.on) iframe[data-src]").forEach(f=>{if(f.src&&f.src!=="about:blank")f.src="about:blank"});
+  atual=id; const pg=document.getElementById(id);
+  const tt=pg.dataset.t; $("#migalha").textContent=(PAI[id]?"Aula 1 › ":"")+tt;
+  const i=ORDEM.indexOf(id); $("#pnum").textContent=`${i+1} / ${ORDEM.length}`;
+  $("#bAnt").disabled=i<=0; $("#bSeg").disabled=i>=ORDEM.length-1;
+  $("#top").classList.toggle("oculto",id==="capa"); $("#nav").classList.toggle("escuro",["capa","menu"].includes(id));
+  if(push) history.replaceState(null,"","#"+id);
+  notas(); if(PAI[id]) modo(id, pg.dataset.modo||"demo");
+  const h=pg.querySelector("h1"); if(h){h.tabIndex=-1; setTimeout(()=>h.focus({preventScroll:true}),60)}
+}
+function modo(id,m){const pg=document.getElementById(id);pg.dataset.modo=m;
+  pg.querySelectorAll(".aba").forEach(a=>a.setAttribute("aria-selected",a.dataset.m===m));
+  pg.querySelector(".demo").hidden=m!=="demo"; pg.querySelector(".ped").hidden=m!=="ped";
+  const f=pg.querySelector("iframe"); if(m==="demo"){ if(!f.src||f.src==="about:blank"||!f.src.includes(f.dataset.src.replace("../",""))) f.src=f.dataset.src } else { f.src="about:blank" } }
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b&&!b.closest("#jan")){e.preventDefault();ir(b.dataset.ir)} const a=e.target.closest(".aba");if(a){modo(a.closest(".pg").id,a.dataset.m)}});
+$("#bAnt").onclick=()=>{const i=ORDEM.indexOf(atual);if(i>0)ir(ORDEM[i-1])};
+$("#bSeg").onclick=()=>{const i=ORDEM.indexOf(atual);if(i<ORDEM.length-1)ir(ORDEM[i+1])};
+document.addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("input,textarea,select"))return;
+  if(e.key==="Escape"&&$("#jan").classList.contains("on")){fecharJan();return}
+  if($("#jan").classList.contains("on"))return;
+  if(e.key==="ArrowRight"||e.key==="PageDown")$("#bSeg").click();
+  if(e.key==="ArrowLeft"||e.key==="PageUp")$("#bAnt").click();
+  if(e.key==="Home")ir("menu");
+  if(e.key==="n"||e.key==="N")$("#bNotas").click();
+  if(e.key==="f"||e.key==="F")$("#bEcra").click();
+});
+addEventListener("hashchange",()=>ir(location.hash.slice(1),false));
+$("#bEcra").onclick=()=>{if(!document.fullscreenElement)(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen||(()=>{})).call(document.documentElement)?.catch?.(()=>{});else document.exitFullscreen()};
+// ---------- notas do apresentador ----------
+const NOTAS={"capa": "Apresentar o título e a ideia central: três gotas, uma viagem comum na Aula 1 e caminhos diferentes depois.", "menu": "Explicar que esta apresentação é ao mesmo tempo portefólio e ambiente para os alunos. Mostrar a Área do professor.", "projeto": "Ler a questão-problema. Abrir a janela «Porquê uma narrativa?» se houver tempo.", "curriculo": "Sublinhar o descritor das AE e as áreas do Perfil dos Alunos. Referir que a versão revista de 2026 mantém a formulação.", "objetivos": "Mostrar que cada objetivo é trabalhado em mais de um material.", "metodologias": "Destacar a modelação (simulações) e o feedback que explica o erro.", "personagens": "Apresentar as três personagens e o banco de imagens 3D. Referir que foram modeladas e renderizadas em Blender.", "planificacao": "Mostrar a distribuição 5/20/15/10 e que as Aulas 2 a 4 estão identificadas como não desenvolvidas.", "aula1": "Entrar em cada momento; em cada um, alternar entre modo demonstração e modo pedagógico.", "m1": "Reproduzir 30–40 segundos (cena 2 ou 4). Referir legendas, capítulos e o aviso de que o vapor é invisível.", "m2": "Abrir o ponto 1 e mover o controlo «Energia do Sol». Errar de propósito uma pergunta para mostrar o feedback.", "m3": "Resolver o exercício 5 (arrastar) e mostrar a resposta orientadora do exercício 6.", "m4": "Jogar um desafio, errar para mostrar a pista e mostrar o avanço no mapa.", "aula2": "Explicar a ligação com a pergunta final do vídeo.", "aula3": "Página reservada.", "aula4": "Página reservada.", "ferramentas": "Ser transparente: indicar o que foi efetivamente usado e o que foi substituído por alternativas.", "avaliacao": "Experimentar o semáforo de autoavaliação.", "reflexao": "Partilhar dificuldades, limitações e próximos passos.", "professor": "Mostrar a planificação, as fichas de análise e o kit para o Genially."};
+function notas(){const n=NOTAS[atual]||"Sem notas para esta página.";$("#notas").innerHTML=`<b>Notas do apresentador</b><br>${n}`}
+$("#bNotas").onclick=()=>{const on=!$("#notas").classList.contains("on");$("#notas").classList.toggle("on",on);$("#bNotas").setAttribute("aria-pressed",on)};
+ir(location.hash.slice(1)||"capa",false);
+</script>
+</body>
+</html>
