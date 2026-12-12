@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canção-exemplo «Uma gota, muitas viagens» | Uma gota, muitas viagens</title>
+<link rel="stylesheet" href="../../Recursos/Identidade_visual/tema.css">
+<link rel="icon" href="../../Recursos/Identidade_visual/favicon.png">
+<style>
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at top left,#1d5a93 0%,#0B3B66 55%,#072743 100%);color:#fff;overflow:hidden;font-family:Nunito,system-ui,sans-serif}
+.app{display:grid;grid-template-columns:38% 62%;height:100vh;box-sizing:border-box;padding:3.2vh 2.6vw;gap:2.4vw}
+.esq{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0}
+.esq small{font-weight:800;color:#a9cdeb;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(10px,1.5vw,14px)}
+.esq h1{color:#fff;font-family:var(--f-titulo);font-size:clamp(20px,3.4vw,38px);line-height:1.02;margin:.25em 0 .2em}
+.esq .sub{font-size:clamp(11px,1.45vw,15px);color:#cfe5f6;margin:0 0 .6em}
+.pingo{height:30vh;max-height:240px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));transition:transform .2s}
+.a-tocar .pingo{animation:dan .5s ease-in-out infinite alternate}
+@keyframes dan{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
+.eq{display:flex;gap:4px;height:22px;align-items:flex-end;margin:.5em 0}
+.eq i{width:6px;height:5px;border-radius:3px;background:#5FB4F0}
+.a-tocar .eq i{animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}.eq i:nth-child(5){animation-delay:-.45s!important}.eq i:nth-child(6){animation-delay:-.75s!important}.eq i:nth-child(7){animation-delay:-.2s!important}
+@keyframes eq{0%,100%{height:5px}50%{height:22px}}
+.ctrl{display:flex;align-items:center;gap:.7em;width:100%;max-width:330px}
+.play{flex:none;width:clamp(48px,7vw,66px);height:clamp(48px,7vw,66px);border-radius:50%;border:0;background:#fff;color:var(--pingo);cursor:pointer;box-shadow:0 5px 0 #b9d3ea,0 10px 24px rgba(0,0,0,.3);display:grid;place-items:center}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 #b9d3ea}
+.play svg{width:46%;height:46%}
+.barra{flex:1;display:flex;flex-direction:column;gap:.3em}
+.prog{position:relative;height:10px;border-radius:6px;background:rgba(255,255,255,.18);cursor:pointer}
+.prog b{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#5FB4F0,#0F9E93);width:0}
+.tempo{display:flex;justify-content:space-between;font-size:clamp(10px,1.3vw,13px);color:#cfe5f6;font-weight:700}
+.secs{display:flex;flex-wrap:wrap;gap:.35em;justify-content:center;margin-top:.8em;max-width:360px}
+.secs button{border:0;border-radius:999px;padding:.3em .75em;font-weight:800;font-family:var(--f-titulo);font-size:clamp(10px,1.3vw,13px);background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.secs button.at{background:#fff;color:var(--oceano)}
+.nota{font-size:clamp(9px,1.15vw,12px);color:#a9cdeb;margin-top:.8em;max-width:340px}
+.nota a{color:#fff}
+.dir{position:relative;background:#fff;color:var(--texto);border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden;min-height:0}
+.letra{position:absolute;inset:0;overflow-y:auto;padding:30% 7% 40%;scroll-behavior:smooth;scrollbar-width:thin}
+.letra h2{font-family:var(--f-titulo);color:var(--gota);font-size:clamp(11px,1.45vw,15px);text-transform:uppercase;letter-spacing:.06em;margin:1.1em 0 .2em}
+.letra p{margin:0;padding:.18em .45em;border-radius:10px;font-size:clamp(13px,2vw,22px);font-weight:700;line-height:1.3;color:#8aa3b8;cursor:pointer;transition:color .25s,background .25s,transform .25s;transform-origin:left center}
+.letra p.dita{color:#46637d}
+.letra p.at{color:var(--oceano);background:#EEF6FB;transform:scale(1.03)}
+.letra p .s{color:var(--pingo)}
+.dir:before,.dir:after{content:"";position:absolute;left:0;right:0;height:18%;z-index:1;pointer-events:none}
+.dir:before{top:0;background:linear-gradient(#fff,rgba(255,255,255,0))}
+.dir:after{bottom:0;background:linear-gradient(rgba(255,255,255,0),#fff)}
+@media (max-width:640px){body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.dir{height:70vh}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="esq">
+    <small>Canção-exemplo</small>
+    <h1>Uma gota,<br>muitas viagens</h1>
+    <p class="sub">A viagem do Pingo pelo ciclo da água, em canção</p>
+    <img class="pingo" src="../../Recursos/Personagens/web/gota_entusiasmado_flutuar.webp" alt="O Pingo">
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="ctrl">
+      <button class="play" id="play" aria-label="Ouvir a canção"><svg viewBox="0 0 24 24" fill="currentColor"><path id="ic" d="M7 4.5v15l12.5-7.5z"/></svg></button>
+      <div class="barra">
+        <div class="prog" id="prog" role="slider" aria-label="Posição na canção"><b id="feito"></b></div>
+        <div class="tempo"><span id="ta">0:00</span><span id="tt">1:50</span></div>
+      </div>
+    </div>
+    <div class="secs" id="secs"></div>
+    <p class="nota">Canção criada no Suno a partir da letra modelo. Clique numa linha da letra para ir para essa parte. <a href="Uma_gota_muitas_viagens_cancao.mp3" download>Descarregar (MP3)</a></p>
+  </div>
+  <div class="dir"><div class="letra" id="letra"></div></div>
+</div>
+<audio id="au" preload="auto" src="Uma_gota_muitas_viagens_cancao.mp3"></audio>
+<script>
+const B=[{"nome": "Introdução", "ini": 0.473, "linhas": [[0.473, 4.458, "Yeah… é o Pingo!"], [4.458, 9.75, "Ciclo da água, bora lá!"]]}, {"nome": "Verso 1", "ini": 9.75, "linhas": [[9.75, 12.287, "Estava no oceano, na boa, a flutuar,"], [12.287, 14.489, "o Sol aqueceu tudo e eu comecei a evaporar."], [14.489, 17.056, "Fiquei leve, invisível, vapor a subir no ar,"], [17.056, 20.437, "e das folhas das plantas: transpiração a trabalhar!"]]}, {"nome": "Pré-refrão", "ini": 20.437, "linhas": [[20.437, 25.047, "Lá em cima está frio, sinto o ar a gelar,"], [25.047, 29.588, "junto-me às outras gotas: condensar!"]]}, {"nome": "Refrão", "ini": 29.588, "linhas": [[29.588, 31.846, "Uma gota, muitas viagens (ei!),"], [31.846, 33.85, "mar, nuvem, chuva, outras paragens (ei!),"], [33.85, 36.187, "o Sol é o motor, põe a água a rodar:"], [36.187, 46.187, "é o ciclo da água, ninguém o faz parar!"]]}, {"nome": "Verso 2", "ini": 47.902, "linhas": [[47.902, 50.336, "A nuvem fica pesada, já não aguenta mais:"], [50.336, 53.119, "chuva, neve ou granizo, precipitação, sinais!"], [53.119, 55.158, "Caí num jardim? Entro devagar no chão:"], [55.158, 57.665, "infiltração, a terra bebe, permeabilidade em ação!"], [57.665, 59.996, "Debaixo do chão eu sigo, sem ninguém me ver,"], [59.996, 62.437, "circulação subterrânea até uma nascente aparecer."]]}, {"nome": "Ponte", "ini": 62.437, "linhas": [[62.437, 65.071, "Mas na cidade é diferente: asfalto e cimento,"], [65.071, 67.662, "não consigo entrar, escorro num momento!"], [67.662, 72.105, "Escoamento superficial: sarjeta, rio e mar…"], [72.105, 77.603, "e o Sol volta a aquecer, tudo volta a começar!"]]}, {"nome": "Refrão", "ini": 77.603, "linhas": [[77.603, 79.878, "Uma gota, muitas viagens (ei!),"], [79.878, 81.857, "mar, nuvem, chuva, outras paragens (ei!),"], [81.857, 84.183, "o Sol é o motor, põe a água a rodar:"], [84.183, 88.562, "é o ciclo da água, ninguém o faz parar!"]]}, {"nome": "Final falado", "ini": 88.562, "linhas": [[88.562, 91.729, "Obrigado por me acompanhares nesta aventura!"], [91.729, 98.854, "Até à próxima viagem, cientista!"]]}];
+const PAL=['evaporar','transpiração','condensar','precipitação','infiltração','permeabilidade','circulação subterrânea','escoamento superficial','Escoamento superficial','Sol'];
+const au=document.getElementById('au'),L=document.getElementById('letra'),app=document.getElementById('app');
+const linhas=[],botoes=[];
+function realce(t){let h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;');PAL.forEach(p=>{h=h.replace(new RegExp('('+p+')','g'),'<span class="s">$1</span>')});return h}
+B.forEach((b,i)=>{const h=document.createElement('h2');h.textContent=b.nome;L.appendChild(h);
+  b.linhas.forEach(([a,z,t])=>{const p=document.createElement('p');p.innerHTML=realce(t);p.onclick=()=>ir(a);L.appendChild(p);linhas.push({a,z,p,bi:i})});
+  if(b.nome!=='Introdução'||true){const k=document.createElement('button');k.textContent=b.nome;k.onclick=()=>ir(b.ini);document.getElementById('secs').appendChild(k);botoes.push(k)}});
+function mmss(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function ir(t){au.currentTime=t+0.01;if(au.paused)au.play().catch(()=>{})}
+const ic=document.getElementById('ic');
+document.getElementById('play').onclick=()=>{au.paused?au.play().catch(()=>{}):au.pause()};
+au.onplay=()=>{app.classList.add('a-tocar');ic.setAttribute('d','M6 4.5h4v15H6zM14 4.5h4v15h-4z')};
+au.onpause=au.onended=()=>{app.classList.remove('a-tocar');ic.setAttribute('d','M7 4.5v15l12.5-7.5z')};
+au.onloadedmetadata=()=>{document.getElementById('tt').textContent=mmss(au.duration)};
+const prog=document.getElementById('prog');
+prog.onclick=e=>{const r=prog.getBoundingClientRect();if(au.duration)ir((e.clientX-r.left)/r.width*au.duration)};
+let ult=-1;
+function tique(){const t=au.currentTime;document.getElementById('ta').textContent=mmss(t);
+  if(au.duration)document.getElementById('feito').style.width=(t/au.duration*100)+'%';
+  let k=-1;for(let i=0;i<linhas.length;i++){if(t>=linhas[i].a-0.15)k=i;else break}
+  if(k!==ult){linhas.forEach((l,i)=>{l.p.classList.toggle('at',i===k);l.p.classList.toggle('dita',i<k)});
+    let bi=-1;for(let i=0;i<B.length;i++){if(t>=B[i].ini-0.15)bi=i}
+    botoes.forEach((b,i)=>b.classList.toggle('at',i===bi));
+    if(k>=0){const p=linhas[k].p;L.scrollTop=p.offsetTop-L.clientHeight*0.4}else L.scrollTop=0;ult=k}
+  requestAnimationFrame(tique)}
+requestAnimationFrame(tique);
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();document.getElementById('play').click()}});
+</script>
+</body>
+</html>
