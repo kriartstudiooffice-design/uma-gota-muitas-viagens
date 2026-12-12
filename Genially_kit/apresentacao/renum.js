@@ -13,8 +13,7 @@ for (let i = (R.de || 0); i < Math.min(N, R.ate || N); i++) {
   const c = its.find(t => near(t, 264, 11));
   if (c) {
     const atual = (api.getTextItemDetails(c.id) || {}).text || '';
-    const nome = atual.includes(' · ') ? atual.slice(atual.indexOf(' · ') + 3) : atual;
-    const novo = (i + 1) + '/' + N + ' · ' + nome;
+    const novo = (i + 1) + '/' + N + ' · ' + atual.replace(/^\d+\/\d+ · /, '');
     if (novo !== atual) api.updateTextContent(c.id, novo, { format: 'plain', keepMarks: true });
   }
   const ant = its.find(t => near(t, 1032, 672)), seg = its.find(t => near(t, 1136, 672));

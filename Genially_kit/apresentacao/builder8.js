@@ -24,7 +24,7 @@ for (const k of KINDS) s[k] = (s[k] || []).filter(it => KEEP.some(([x, y]) => at
 for (const k of KINDS) for (const it of s[k]) { it.Id = uid(); it.IdSlide = s.Id; it.interactivities = {}; }
 const txt = (x, y) => s.texts.find(it => at(it, x, y));
 setText(txt(264, 11), 'Próximos passos · ao vivo');
-setText(txt(45, 62), 'Próximos passos ao vivo · Canção-exemplo');
+setText(txt(45, 62), 'Próximos passos ao vivo · A canção do Pingo');
 setText(txt(46, 107), 'Carregue em ▶: a letra acompanha a música. Clique numa linha ou numa parte (Refrão, Ponte…) para saltar para ela.');
 const url = U + 'Professor/Cancao_exemplo/index.html';
 const ifr = '<iframe src="' + url + '" width="960" height="540" style="border:0" allow="autoplay; fullscreen" allowfullscreen></iframe>';
