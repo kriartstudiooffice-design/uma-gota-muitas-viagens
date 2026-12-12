@@ -18,8 +18,14 @@ for (let i = (R.de || 0); i < Math.min(N, R.ate || N); i++) {
     if (novo !== atual) api.updateTextContent(c.id, novo, { format: 'plain', keepMarks: true });
   }
   const ant = its.find(t => near(t, 1032, 672)), seg = its.find(t => near(t, 1136, 672));
-  if (ant && i > 0) api.setGoToSlideInteractivity({ itemId: ant.id, target: { slideId: M[i - 1].id } });
-  if (seg) api.setGoToSlideInteractivity({ itemId: seg.id, target: { slideId: i < N - 1 ? M[i + 1].id : capa } });
+  const liga = (it, alvo) => {
+    const ia = (api.getItemInteractivities(it.id) || []).find(x => x.actionType === 'goToSlide');
+    if (ia && ia.props && ia.props.target && ia.props.target.slideId === alvo) return;
+    if (ia) api.deleteItemInteractivity(it.id, 'goToSlide');
+    api.setGoToSlideInteractivity({ itemId: it.id, target: { slideId: alvo } });
+  };
+  if (ant && i > 0) liga(ant, M[i - 1].id);
+  if (seg) liga(seg, i < N - 1 ? M[i + 1].id : capa);
   feito.push(i + 1);
 }
 await api.saveNow();
