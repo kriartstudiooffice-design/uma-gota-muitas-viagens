@@ -43,7 +43,7 @@ input[type=text]{flex:1;min-width:220px;border-radius:14px;border:2px solid #cfe
   <div class="seg" role="group" aria-label="Pergunta"><button data-q="0" aria-pressed="true">1 · Nuvem de palavras</button><button data-q="1" aria-pressed="false">2 · Votação</button><button data-q="2" aria-pressed="false">3 · Votação</button></div>
 </header>
 <div class="wrap">
-  <div class="menti" id="menti"><p><b>Recolha com telemóveis ou tablets:</b> <span id="mentiTxt">o professor apresenta a versão Mentimeter (conta do professor) e os alunos respondem em menti.com com o código que aparece no ecrã, ou pela ligação abaixo. Esta página serve para registar as ideias sem Internet.</span></p><a class="btn sec" id="mentiLnk" href="#" target="_blank" rel="noopener" hidden>Abrir no Mentimeter ↗</a></div>
+  <div class="menti" id="menti"><p><b>Recolha com telemóveis ou tablets:</b> <span id="mentiTxt">o professor apresenta a sua apresentação Mentimeter e os alunos respondem em menti.com com o código ou o QR code que aparece no ecrã. Esta página serve para registar as ideias sem Internet.</span></p><a class="btn sec" id="mentiLnk" href="#" target="_blank" rel="noopener" hidden>Abrir no Mentimeter ↗</a></div>
   <div class="painel" id="p0">
     <span class="k">Pergunta 1 · nuvem de palavras</span><h1>Para onde vai a água depois de chover?</h1>
     <form id="f0"><label for="i0" class="nota" style="width:100%">Escreva cada ideia dos alunos (uma ou duas palavras) e carregue em Enter. Ideias repetidas ficam maiores.</label><input type="text" id="i0" maxlength="40" placeholder="Ex.: rio, solo, esgoto, mar, ar…" autocomplete="off"><button class="btn">Juntar</button><button class="btn sec" type="button" id="l0">Limpar</button></form>
@@ -56,8 +56,9 @@ input[type=text]{flex:1;min-width:220px;border-radius:14px;border:2px solid #cfe
 </div>
 <script>
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-const MENTI='https://www.menti.com/alk512n68mzj'; // ligação para a apresentação Mentimeter (preenchida quando existir)
-if(MENTI){$('#mentiLnk').href=MENTI;$('#mentiLnk').hidden=false;}
+// Sem ligação fixa: cada professor usa a sua apresentação Mentimeter. Para mostrar o botão com a sua ligação, acrescente ao endereço desta página ?menti=https://www.menti.com/xxxx
+const MENTI=(new URLSearchParams(location.search).get('menti')||'').trim();
+if(/^https:\/\/(www\.)?menti\.com\/[A-Za-z0-9]+$/.test(MENTI)){$('#mentiLnk').href=MENTI;$('#mentiLnk').hidden=false;$('#mentiTxt').textContent='o professor apresenta a sua apresentação Mentimeter e os alunos respondem em menti.com com o código ou o QR code que aparece no ecrã, ou pela ligação ao lado. Esta página serve para registar as ideias sem Internet.';}
 const OPS={1:['Relva de um jardim','Terra de uma horta','Areia de uma praia','Asfalto de uma estrada','Passeio de cimento'],2:['Infiltra-se rapidamente','Escorre pela superfície e pode acumular-se em poças ou seguir para as sarjetas','Desaparece','Transforma-se em gelo']};
 let E={p:[],v:{1:[0,0,0,0,0],2:[0,0,0,0]}};
 try{const s=JSON.parse(localStorage.getItem('a3_hip')||'null');if(s)E=s}catch(e){}
