@@ -42,7 +42,7 @@ const pagina = (n, k, nome, url, dica) => {
 };
 const L = {
  2: [['Vídeo «As transformações da gota»', U + 'Aula_02/01_Motivacao/index.html', 'Carregue em ▶ no vídeo: a gota fica a saber o que acontece quando uma poça seca.', 0]],
- 3: [['Animação «Dois caminhos para a chuva»', U + 'Aula_03/01_Motivacao/index.html', 'Carregue em ▶: o jardim e a rua asfaltada, lado a lado, debaixo da mesma chuva.', 0]],
+ 3: [['Animação «Dois caminhos para a chuva»', U + 'Aula_03/01_Motivacao/index.html', 'Mostre as imagens do jardim e da rua asfaltada e depois carregue em «Animação».', 0]],
  4: [['Mapa de conceitos interativo', U + 'Aula_04/02_Mapa_conceitos/index.html', 'Arraste um conceito para o seu lugar e carregue em «Verificar».', 0]]};
 window.__X5 = {};
 for (const n of [2, 3, 4]) {
