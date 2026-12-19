@@ -380,7 +380,7 @@ function iniciarSim(p){pararSim(); const ctrl=$("#ctrl");
   if(p===2){ ctrl.innerHTML=`<label for="rT">🌡️ Temperatura do ar</label><input id="rT" type="range" min="0" max="100" value="85" style="accent-color:#0F9E93" aria-valuetext="quente"><span id="rTT">quente</span><button class="btn sec" id="bVap" style="padding:.4em .8em">↺ Repor vapor</button>`;
     sim=simCond(); const r=$("#rT"); r.oninput=()=>{sim.T=r.value/100;const t=r.value<35?"frio":r.value<65?"a arrefecer":"quente";$("#rTT").textContent=t;r.setAttribute("aria-valuetext",t)}; r.oninput(); $("#bVap").onclick=()=>{sim.reset();r.value=85;r.oninput()}; }
   if(p===3){ ctrl.innerHTML=`<span>Tipo de precipitação:</span><div class="tipos" role="group" aria-label="Tipo de precipitação"><button aria-pressed="true" data-t="chuva">💧 Chuva</button><button aria-pressed="false" data-t="neve">❄️ Neve</button><button aria-pressed="false" data-t="granizo">⚪ Granizo</button></div>`;
-    sim=simPrec(); $$("#ctrl .tipos button").forEach(b=>b.onclick=()=>{$$("#ctrl .tipos button").forEach(x=>x.setAttribute("aria-pressed",x===b));sim.tipo=b.dataset.t}); }
+    sim=simPrec(); $$("#ctrl .tipos button").forEach(b=>b.onclick=()=>{$$("#ctrl .tipos button").forEach(x=>x.setAttribute("aria-pressed",x===b));sim.mudar(b.dataset.t)}); }
   const loop=()=>{if(!sim)return;sim.step();sim.draw();raf=requestAnimationFrame(loop)}; loop();
 }
 const W=640,H=380, rnd=(a,b)=>a+Math.random()*(b-a);
@@ -393,8 +393,8 @@ function simEvap(){
       for(const p of ps){
         if(!p.g){ p.vx+=rnd(-.5,.5)*v*.35; p.vy+=rnd(-.5,.5)*v*.35; const sp=Math.hypot(p.vx,p.vy)||1, m=v*rnd(.6,1.2); p.vx=p.vx/sp*m; p.vy=p.vy/sp*m;
           p.x+=p.vx; p.y+=p.vy; if(p.x<12){p.x=12;p.vx*=-1} if(p.x>W-12){p.x=W-12;p.vx*=-1} if(p.y>H-10){p.y=H-10;p.vy*=-1}
-          if(p.y<S+9){ if(Math.random()< this.E*this.E*0.05 && p.vy<0){p.g=true;p.vy=-rnd(1,2.2)*(.5+this.E);p.vx=rnd(-2,2)} else {p.y=S+9;p.vy*=-1} } }
-        else { p.vx+=rnd(-.3,.3); p.vy+=rnd(-.25,.15); p.vy=Math.max(-3,Math.min(-.25,p.vy)); p.x+=p.vx; p.y+=p.vy; if(p.x<6||p.x>W-6) p.vx*=-1;
+          if(p.y<S+9){ if(Math.random()< Math.pow(this.E,1.6)*0.3 && p.vy<0){p.g=true;p.vy=-rnd(.6,1.3)*(.5+this.E);p.vx=rnd(-1.5,1.5)} else {p.y=S+9;p.vy*=-1} } }
+        else { p.vx+=rnd(-.3,.3); p.vy+=rnd(-.25,.15); p.vy=Math.max(-1.6,Math.min(-.25,p.vy)); p.x+=p.vx; p.y+=p.vy; if(p.x<6||p.x>W-6) p.vx*=-1;
           if(p.y<8){ p.g=false; p.x=rnd(30,W-30); p.y=rnd(S+40,H-14); } }
       }
     },
@@ -443,14 +443,17 @@ function simCond(){
 }
 function simPrec(){
   const cloudY=95; let gs=[], quedas=[];
-  for(let i=0;i<70;i++) gs.push({x:rnd(90,W-90),y:rnd(40,cloudY+20),r:rnd(2,3.5)});
+  for(let i=0;i<70;i++) gs.push({x:rnd(90,W-90),y:rnd(40,cloudY+20),r:rnd(2,5.5)});
+  const LIM=6, nova=(g,t)=>({x:g.x,y:g.y,r:t==="granizo"?g.r*1.15:g.r,vy:t==="neve"?0.8:1.5,vx:0,tipo:t,rot:rnd(0,6),ss:0});
   const o={tipo:"chuva",t:0,
+    mudar(t){ this.tipo=t; for(const q of quedas){ q.tipo=t; if(t==="neve") q.vy=Math.min(q.vy,1.2) }
+      gs.sort((a,b)=>b.r-a.r); for(let k=0;k<8&&gs.length;k++) quedas.push(nova(gs.shift(),t)) },
     step(){this.t++;
-      if(gs.length<60) gs.push({x:rnd(90,W-90),y:rnd(40,cloudY+20),r:2.5});
-      for(const g of gs){ g.x+=rnd(-.6,.6); g.y+=rnd(-.4,.5); g.y=Math.max(30,Math.min(cloudY+30,g.y)) }
+      if(gs.length<60) gs.push({x:rnd(90,W-90),y:rnd(40,cloudY+20),r:rnd(2,4.5)});
+      for(const g of gs){ g.x+=rnd(-.6,.6); g.y+=rnd(-.4,.5); g.y=Math.max(30,Math.min(cloudY+30,g.y)); g.r+=0.012 }
       // fusão de gotículas
       for(let i=0;i<gs.length;i++) for(let j=i+1;j<gs.length;j++){ const a=gs[i],b=gs[j]; if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+1.5){ a.r=Math.cbrt(a.r**3+b.r**3); gs.splice(j,1); j-- } }
-      for(let i=gs.length-1;i>=0;i--){ if(gs[i].r>7.5){ const g=gs.splice(i,1)[0]; quedas.push({x:g.x,y:g.y,r:g.r,vy:this.tipo==="neve"?0.8:1.5,vx:0,tipo:this.tipo,rot:rnd(0,6),ss:0}) } }
+      for(let i=gs.length-1;i>=0;i--){ if(gs[i].r>LIM){ const g=gs.splice(i,1)[0]; quedas.push(nova(g,this.tipo)) } }
       for(const q of quedas){ if(q.tipo==="neve"){q.vy=Math.min(q.vy+0.02,1.6); q.vx=Math.sin((this.t+q.x)/25)*0.8; q.rot+=0.02} else if(q.tipo==="granizo"){q.vy+=0.22} else {q.vy+=0.16}
         q.x+=q.vx; q.y+=q.vy; if(q.y>H-28){ if(q.tipo==="granizo"&&q.ss<2){q.y=H-28;q.vy*=-0.4;q.ss++} else q.dead=true } }
       quedas=quedas.filter(q=>!q.dead);
